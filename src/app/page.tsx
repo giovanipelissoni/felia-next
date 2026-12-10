@@ -1,37 +1,10 @@
-import { BookingProvider } from "@/components/booking-context";
-import { About } from "@/components/sections/about";
-import { Booking } from "@/components/sections/booking";
-import { Faq } from "@/components/sections/faq";
-import { FinalCta } from "@/components/sections/final-cta";
-import { Hero } from "@/components/sections/hero";
-import { Services } from "@/components/sections/services";
-import { Testimonials } from "@/components/sections/testimonials";
-import { VetAtHome } from "@/components/sections/vet-at-home";
-import { MobileDock, SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { ConsultScroll } from "@/components/deploy/consult-scroll";
+import { MesclaShell } from "@/components/deploy/mescla-shell";
 
+/**
+ * Página inicial da FELIA: a abertura do Poster seguida das seções da versão
+ * anterior, com "Como é uma consulta em casa" e o agendamento em 3 etapas.
+ */
 export default function Home() {
-  return (
-    <BookingProvider>
-      <a
-        href="#conteudo"
-        className="sr-only z-50 rounded-lg bg-petrol px-4 py-2.5 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Pular para o conteúdo
-      </a>
-      <SiteHeader />
-      <main id="conteudo">
-        <Hero />
-        <About />
-        <VetAtHome />
-        <Testimonials />
-        <Services />
-        <Booking />
-        <Faq />
-        <FinalCta />
-      </main>
-      <SiteFooter />
-      <MobileDock />
-    </BookingProvider>
-  );
+  return <MesclaShell consult={<ConsultScroll />} />;
 }

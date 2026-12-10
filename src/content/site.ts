@@ -14,20 +14,6 @@ export function whatsappLink(text?: string) {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
-export const nav = [
-  { href: "#sobre", label: "Sobre nós" },
-  { href: "#veterinaria", label: "Veterinária em casa" },
-  { href: "#depoimentos", label: "Depoimentos" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#duvidas", label: "Dúvidas" },
-] as const;
-
-export const navMobile = [
-  ...nav.slice(0, 4),
-  { href: "#agendamento", label: "Como agendar" },
-  nav[4],
-] as const;
-
 export type Who = "vet" | "care" | "both";
 
 export const services = [
@@ -71,22 +57,8 @@ export const reasons = [
   { title: "Tempo e atenção sem pressa", text: "Observamos comedouro, caixa de areia e a rotina da casa, detalhes que a clínica não vê." },
 ] as const;
 
-export const visitSteps = [
-  { title: "Caixa de areia", text: "Limpeza minuciosa a cada visita." },
-  { title: "Água e ração", text: "Água fresca e refeições nos horários habituais." },
-  { title: "Medicação, se houver", text: "Comprimidos, colírios e aplicações prescritas." },
-  { title: "Companhia e brincadeira", text: "Tempo de qualidade e enriquecimento ambiental." },
-  { title: "Notícias para você", text: "Fotos e vídeos da rotina dele, todos os dias." },
-] as const;
-
-export const bookingSteps = [
-  { title: "Preencha a ficha", text: "Leva menos de 1 minuto. Conte sobre seu gato e o serviço que precisa." },
-  { title: "Confirmamos pelo WhatsApp", text: "Em poucas horas, com o horário alinhado na agenda da Dra. Gabriella e da Giovana." },
-  { title: "Atendemos na sua casa", text: "Com a ficha prévia em mãos, já sabemos o temperamento e o histórico do seu gato." },
-] as const;
-
 /**
- * Seção "Como é uma consulta em casa" do /mescla (src/components/deploy/consult-scroll.tsx).
+ * Seção "Como é uma consulta em casa" (src/components/deploy/consult-scroll.tsx).
  * RASCUNHO: validar as etapas com a Dra. Gabriella antes de publicar.
  */
 export const consultation = {
@@ -175,80 +147,7 @@ export const testimonials = [
   { quote: "Obrigada Dra. Gabi, você sempre foi muito querida e maravilhosa com meus gatinhos! Sempre muito cuidadosa ao interagir com eles.", name: "Julia", detail: "tutora da Bebel e do Marquinhos, Vila Rio" },
 ] as const;
 
-/**
- * Versão "conversa" da landing page (/conversa): a página é um chat em grupo
- * entre o tutor, a Dra. Gabriella e a Giovana. As listas acima são reaproveitadas.
- */
-export const chat = {
-  title: "FELIA",
-  members: "Dra. Gabriella, Giovana e você",
-  status: "online · responde em poucas horas",
-  tagline: "Medicina felina e cat sitting em casa",
-  region: "Guarulhos e São Paulo",
-  facts: ["Manejo Cat Friendly", "Protocolos ISFM", "Fotos e relatos a cada visita"],
-  hours: ["Consultas: segunda a sexta", "Cat sitting: domingo a domingo"],
-  greeting: "Oi! Aqui é a FELIA.",
-  headline: { lead: "Cuidado felino no lugar onde seu gato se sente seguro:", accent: "em casa." },
-  intro:
-    "Consultas, vacinas, exames e cat sitting com olhar clínico, feitos por uma médica veterinária especializada em felinos e uma pós-graduanda em medicina felina, no ritmo do seu gato.",
-  heroPhotoCaption: "Consultório de hoje: o sofá da sala.",
-  heroCta: "Agendar atendimento",
-  heroWhatsapp: "Prefiro conversar no WhatsApp",
-  whatsappHello: "Olá! Vim pelo site da FELIA e gostaria de tirar algumas dúvidas.",
-  vet: {
-    question: "Meu gato fica muito estressado na clínica.",
-    reply: "Por isso eu vou até ele. Em casa, a consulta muda:",
-  },
-  team: {
-    question: "E quem vai cuidar dele?",
-    reply: "Somos duas, e cada uma cuida de uma parte:",
-    quote:
-      "Se o seu gato precisar de acompanhamento médico durante as suas férias, ele estará com quem realmente entende de saúde felina.",
-  },
-  sitting: {
-    question: "E quando eu viajar?",
-    reply: "Aí entro eu. Visito todos os dias e, em cada visita:",
-    reportLabel: "Exemplo de relato do dia",
-    report: "Mingau comeu tudo, usou a caixinha e já está na soneca da tarde. Amanhã eu volto às 9h.",
-    reportTime: "18:42",
-  },
-  services: {
-    question: "O que vocês atendem?",
-    reply: "Toque em um serviço para ele já entrar na sua ficha:",
-    who: { vet: "Dra. Gabriella", care: "Giovana", both: "As duas" },
-    pick: "Escolher",
-  },
-  coverage: {
-    question: "Vocês atendem no meu bairro?",
-    priority: "Guarulhos é a nossa rota prioritária:",
-    onRequest: "Zona Norte e Zona Leste de SP, sob consulta de rota:",
-    hint: "Toque no seu bairro para preencher a ficha.",
-  },
-  testimonials: { divider: "Mensagens de tutores", forwarded: "Encaminhada" },
-  faq: {
-    question: "Tenho mais algumas dúvidas.",
-    reply: "Estas são as que mais recebemos. Toque para abrir:",
-  },
-  booking: {
-    question: "Quero agendar!",
-    reply: "Que bom! Funciona assim:",
-  },
-  typing: "FELIA está esperando a sua mensagem",
-  composer: "Escreva para nós no WhatsApp…",
-  composerCta: "Agendar",
-  outro: "A conversa continua no WhatsApp",
-  quickReplies: [
-    { href: "#veterinaria", label: "Veterinária em casa" },
-    { href: "#sobre", label: "Quem são vocês?" },
-    { href: "#cat-sitting", label: "Cat sitting" },
-    { href: "#servicos", label: "Serviços" },
-    { href: "#bairros", label: "Meu bairro" },
-    { href: "#depoimentos", label: "Depoimentos" },
-    { href: "#duvidas", label: "Dúvidas" },
-  ],
-} as const;
-
-/** Versão "pôster" da landing page (/poster): painéis de cor em tela cheia. */
+/** Abertura da página (no estilo "pôster"): petróleo em tela cheia com o título gigante. */
 export const poster = {
   heroKicker: "Medicina felina em casa · Guarulhos e SP",
   heroLines: ["Seu gato", "não precisa", "sair de casa."],
@@ -256,71 +155,6 @@ export const poster = {
     "Consultas, vacinas, exames e acompanhamento com olhar clínico, feitos por uma médica veterinária especializada em felinos e uma pós-graduanda em medicina felina.",
   heroCta: "Agendar atendimento",
   heroWhatsapp: "Falar no WhatsApp",
-  vetKicker: "Veterinária em casa",
-  vetTitle: "Sem caixa. Sem trânsito. Sem latidos.",
-  teamKicker: "Quem cuida",
-  teamTitle: "Duas pessoas. Um olhar felino.",
-  sittingKicker: "Cat sitting",
-  sittingTitle: "Você viaja. Ele fica em casa.",
-  sittingNote: "Fotos e vídeos todos os dias.",
-  servicesKicker: "Serviços",
-  servicesTitle: "Tudo o que ele precisa, no sofá dele.",
-  servicesPick: "Agendar",
-  coverageKicker: "Onde atendemos",
-  coverageTitle: "Guarulhos todo dia. São Paulo sob consulta.",
-  testimonialsKicker: "Tutores",
-  faqKicker: "Dúvidas",
-  faqTitle: "Perguntas que sempre recebemos.",
-  bookingKicker: "Agendamento",
-  bookingTitle: "Vamos marcar?",
-} as const;
-
-/** Versão "um dia de visita" (/visita): a página é a linha do tempo de um dia. */
-export const visit = {
-  heroKicker: "Medicina felina & cat sitting · Guarulhos e SP",
-  heroTitle: "Um dia de cuidado,",
-  heroAccent: "sem sair de casa.",
-  heroText:
-    "Acompanhe, hora a hora, como é um dia de atendimento da FELIA: a consulta no sofá, a visita de cat sitting e o relato no fim da tarde.",
-  heroCta: "Agendar atendimento",
-  heroScroll: "Começar o dia",
-  stops: {
-    arrival: {
-      time: "09:00",
-      title: "Chegada. Nada de caixa de transporte.",
-      text: "A campainha toca devagar. Quem se desloca somos nós, e o gato continua no território dele.",
-    },
-    consult: {
-      time: "09:20",
-      title: "A consulta acontece no sofá.",
-      text: "A Dra. Gabriella examina no ritmo dele, onde ele escolher ficar.",
-    },
-    services: {
-      time: "10:30",
-      title: "Exames, vacinas e próximos passos.",
-      text: "Tudo o que dá para fazer em casa. Toque em um serviço para já deixá-lo na ficha.",
-      pick: "Escolher",
-    },
-    sitting: {
-      time: "13:00",
-      title: "Enquanto você viaja, a Giovana chega.",
-      text: "Uma visita por dia, com olhar técnico para mudanças de apetite, fezes ou postura.",
-    },
-    report: {
-      time: "18:00",
-      title: "O relato chega no seu celular.",
-      text: "Mingau comeu tudo, usou a caixinha e já está na soneca da tarde. Amanhã eu volto às 9h.",
-      from: "Giovana · cat sitting",
-      testimonialsLabel: "O que os tutores respondem",
-    },
-    coverage: {
-      time: "19:00",
-      title: "A rota do dia.",
-      text: "Guarulhos todos os dias. Zona Norte e Zona Leste de SP sob consulta.",
-    },
-    faq: { time: "20:00", title: "As perguntas de sempre." },
-    booking: { time: "Amanhã", title: "O próximo dia pode ser o do seu gato." },
-  },
 } as const;
 
 export const faq = [

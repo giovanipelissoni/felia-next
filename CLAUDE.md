@@ -2,8 +2,8 @@
 
 # FELIA — landing page (Next.js)
 
-Landing page da FELIA: medicina felina e cat sitting em domicílio, em Guarulhos e São Paulo.
-Profissionais: M.V. Gabriella Paiva (veterinária) e Giovana Madureira (cat sitter e auxiliar veterinária).
+Landing page da FELIA: medicina felina em domicílio, em Guarulhos e São Paulo (a FELIA não oferece mais cat sitting).
+Profissionais: M.V. Gabriella Paiva (veterinária) e Giovana Madureira (pós-graduanda em medicina felina).
 Objetivo da página: levar o tutor a enviar a ficha de pré-agendamento pelo WhatsApp.
 
 ## Stack
@@ -14,13 +14,15 @@ Objetivo da página: levar o tutor a enviar a ficha de pré-agendamento pelo Wha
 ## Onde editar
 - Textos, serviços, bairros, depoimentos, FAQ e contatos: `src/content/site.ts`. Não espalhar copy nos componentes.
 - Número do WhatsApp: `WHATSAPP_NUMBER` em `src/content/site.ts` (ainda é um número de exemplo).
-- Seções: `src/components/sections/*`. Estado compartilhado (serviço e bairro escolhidos): `src/components/booking-context.tsx`.
+- Página: `src/app/page.tsx` monta `MesclaShell` (`src/components/deploy/mescla-shell.tsx`): abertura petróleo + seções em `src/components/deploy/*`.
+- Agendamento (ficha em 3 etapas): `src/components/deploy/booking/*`. Estado compartilhado (serviço e bairro escolhidos): `src/components/booking-context.tsx`.
+- Decisões de layout tomadas com o 21st: `.21st/design.json`. Versões antigas e rascunhos (/poster, /conversa, /visita): branch `backup/mescla`.
 
 ## Identidade visual (arquivos oficiais no Canva)
 - Cores: petróleo `#28536B`, rosa `#D9829B`, blush `#FFDDE5`, água `#A8DADC`, fundo `#FAF9F6`.
   Use as classes `petrol`, `petrol-deep`, `rose`, `rose-text`, `blush`, `blush-soft`, `aqua`, `aqua-soft`, `cream`, `sand`, `ink`, `ink-soft`.
 - O rosa `#D9829B` não tem contraste para texto: em texto use `text-rose-text`.
-- Fontes: Cormorant Garamond nos títulos (`font-serif`) e Outfit no texto (`font-sans`), via `next/font`.
+- Fontes: Instrument Serif só no título gigante da abertura; Cormorant Garamond nos títulos das seções (`font-serif` dentro de `.felia-deploy`); Outfit no texto (`font-sans`). Tudo via `next/font`.
 - Sem padrão ilustrado de gatos: ele foi retirado do site inteiro a pedido do dono (dez/2026). Use fundos lisos (blush, água, creme, petróleo).
 - Botões em pílula: `buttonVariants({ size: "pill" | "pill-sm" | "pill-lg" })`, variantes `default`, `outline-brand`, `light`, `outline-light`.
 - Evitar: emojis como ícones, gradientes decorativos, glassmorphism, cards demais. Ícones: lucide-react.

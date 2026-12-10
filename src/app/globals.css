@@ -28,7 +28,6 @@
   --font-sans: var(--font-outfit), system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), serif;
   --font-heading: var(--font-instrument-serif), serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* shadcn */
   --color-background: var(--background);
@@ -130,47 +129,7 @@
   }
 }
 
-@keyframes felia-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes felia-gentle-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(0.88);
-  }
-}
-
-@layer components {
-  .felia-reveal {
-    animation: felia-fade-up 0.65s var(--ease-editorial) both;
-  }
-
-  .felia-pulse-dot {
-    animation: felia-gentle-pulse 3.2s var(--ease-editorial) infinite;
-  }
-
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* /mescla: seções da versão em deploy com a fonte e as cores originais delas. */
+/* Seções abaixo da abertura: fonte Cormorant e as cores originais da marca. */
 .felia-deploy {
   --font-instrument-serif: var(--font-cormorant), Georgia;
   --felia-petrol-deep: #1b3a4b;
@@ -190,15 +149,4 @@
   color: var(--foreground);
   font-size: 17px;
   line-height: 1.625;
-}
-
-/* /conversa: as mensagens surgem conforme entram na tela (só em navegadores com scroll timeline). */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .chat-in {
-      animation: felia-fade-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
 }
