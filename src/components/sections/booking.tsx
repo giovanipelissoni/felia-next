@@ -14,27 +14,33 @@ export function Booking() {
           <SectionTitle>Três passos até a visita.</SectionTitle>
         </header>
 
-        <ol className="relative mb-[clamp(48px,6vw,72px)] grid gap-6 before:absolute before:top-[22px] before:bottom-[22px] before:left-[22px] before:w-px before:bg-[repeating-linear-gradient(180deg,var(--felia-petrol)_0_6px,transparent_6px_12px)] before:opacity-35 before:content-[''] md:grid-cols-3 md:gap-8 md:before:right-[22px] md:before:bottom-auto md:before:h-px md:before:w-auto md:before:bg-[repeating-linear-gradient(90deg,var(--felia-petrol)_0_6px,transparent_6px_12px)]">
+        <ol className="relative mb-[clamp(48px,6vw,72px)] grid gap-7 border-b border-border/80 pb-10 before:absolute before:top-4 before:bottom-12 before:left-[18px] before:w-px before:bg-[repeating-linear-gradient(180deg,var(--felia-petrol)_0_4px,transparent_4px_9px)] before:opacity-30 before:content-[''] md:grid-cols-3 md:gap-10 md:before:top-[18px] md:before:right-[18px] md:before:bottom-auto md:before:h-px md:before:w-auto md:before:bg-[repeating-linear-gradient(90deg,var(--felia-petrol)_0_5px,transparent_5px_10px)]">
           {bookingSteps.map((step, i) => (
-            <li key={step.title} className="relative pl-[68px] md:pl-0">
+            <li key={step.title} className="relative pl-14 md:pl-0">
               <span
                 aria-hidden
-                className="absolute top-0 left-0 grid size-11 place-items-center rounded-full bg-petrol font-serif text-[22px] font-semibold text-white shadow-[0_0_0_6px_var(--felia-aqua-soft)] md:relative md:mb-[18px]"
+                className="absolute top-0 left-0 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white font-mono text-[12px] font-medium text-petrol shadow-[0_0_0_6px_var(--felia-aqua-soft)] md:relative md:mb-5"
               >
-                {i + 1}
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mb-1.5 font-serif text-2xl font-semibold text-petrol-deep">{step.title}</h3>
-              <p className="max-w-[32ch] text-base text-ink-soft">{step.text}</p>
+              <h3 className="mb-1.5 font-serif text-[26px] leading-[1.15] font-normal text-petrol-deep">
+                {step.title}
+              </h3>
+              <p className="max-w-[34ch] text-[15px] leading-[1.6] text-ink-soft">{step.text}</p>
             </li>
           ))}
         </ol>
 
         <div className="grid items-start gap-[clamp(24px,4vw,48px)] lg:grid-cols-[0.85fr_1.15fr]">
-          <aside className="grid gap-5">
+          <aside className="grid gap-6">
             <Coverage />
-            <div className="rounded-[20px] bg-white p-7">
-              <h3 className="font-serif text-2xl font-semibold text-petrol-deep">Prefere conversar direto?</h3>
-              <p className="mt-1 mb-4 text-[15px] text-ink-soft">Chame no WhatsApp sem preencher a ficha.</p>
+            <div className="rounded-[28px] border border-border/60 bg-white p-7 shadow-soft sm:p-8">
+              <h3 className="font-serif text-[26px] leading-[1.15] font-normal text-petrol-deep">
+                Prefere conversar direto?
+              </h3>
+              <p className="mt-1.5 mb-5 text-[15px] leading-[1.6] text-ink-soft">
+                Chame no WhatsApp sem preencher a ficha.
+              </p>
               <a
                 href={whatsappLink("Olá! Gostaria de agendar um atendimento para o meu gato.")}
                 target="_blank"
@@ -46,7 +52,10 @@ export function Booking() {
             </div>
           </aside>
 
-          <div id="agendamento-form" className="scroll-mt-24 rounded-[20px] bg-white p-[clamp(24px,4vw,44px)] shadow-soft">
+          <div
+            id="agendamento-form"
+            className="scroll-mt-24 rounded-[28px] border border-border/60 bg-white p-[clamp(24px,4vw,44px)] shadow-soft"
+          >
             <LeadForm />
           </div>
         </div>

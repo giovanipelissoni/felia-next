@@ -1,35 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Geist_Mono, Instrument_Serif, Outfit } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
   style: ["normal", "italic"],
 });
 
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "FELIA | Medicina Felina & Cat Sitting em Casa • Guarulhos e SP",
+  title: "FELIA | Medicina Felina em Casa • Guarulhos e SP",
   description:
-    "Veterinária especializada em felinos e cat sitting com olhar clínico, no conforto da sua casa, em Guarulhos e São Paulo. M.V. Gabriella Paiva e Giovana Madureira.",
+    "Veterinária especializada em felinos, com consultas, vacinas e exames no conforto da sua casa, em Guarulhos e São Paulo. M.V. Gabriella Paiva e Giovana Madureira.",
   keywords: [
     "veterinário a domicílio guarulhos",
     "medicina felina são paulo",
-    "cat sitter guarulhos",
+    "veterinária para gatos em casa",
     "veterinária especialista em felinos",
     "consulta felina domiciliar",
   ],
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    title: "FELIA — Medicina Felina & Cat Sitting em Casa",
-    description: "Consultas, vacinas, exames e cat sitting no lugar onde seu gato se sente seguro.",
+    title: "FELIA — Medicina Felina em Casa",
+    description: "Consultas, vacinas e exames no lugar onde seu gato se sente seguro.",
   },
 };
 
@@ -39,8 +46,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${outfit.variable}`}>
-      <body className="min-h-dvh text-[17px] leading-relaxed">{children}</body>
+    <html
+      lang="pt-BR"
+      className={`${instrumentSerif.variable} ${outfit.variable} ${geistMono.variable}`}
+    >
+      <body className="min-h-dvh text-[16px] leading-[1.65] sm:text-[17px]">{children}</body>
     </html>
   );
 }

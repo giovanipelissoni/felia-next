@@ -21,7 +21,7 @@ Objetivo da página: levar o tutor a enviar a ficha de pré-agendamento pelo Wha
   Use as classes `petrol`, `petrol-deep`, `rose`, `rose-text`, `blush`, `blush-soft`, `aqua`, `aqua-soft`, `cream`, `sand`, `ink`, `ink-soft`.
 - O rosa `#D9829B` não tem contraste para texto: em texto use `text-rose-text`.
 - Fontes: Cormorant Garamond nos títulos (`font-serif`) e Outfit no texto (`font-sans`), via `next/font`.
-- Padrão ilustrado de gatos: classe `.felia-pattern` sobre fundo blush ou água (ajuste com `--pattern-size` e `--pattern-opacity`).
+- Sem padrão ilustrado de gatos: ele foi retirado do site inteiro a pedido do dono (dez/2026). Use fundos lisos (blush, água, creme, petróleo).
 - Botões em pílula: `buttonVariants({ size: "pill" | "pill-sm" | "pill-lg" })`, variantes `default`, `outline-brand`, `light`, `outline-light`.
 - Evitar: emojis como ícones, gradientes decorativos, glassmorphism, cards demais. Ícones: lucide-react.
 

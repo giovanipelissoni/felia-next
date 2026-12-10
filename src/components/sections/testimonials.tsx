@@ -18,22 +18,29 @@ export function Testimonials() {
               <figure
                 key={t.quote}
                 className={cn(
-                  "flex flex-col justify-between gap-6 rounded-[20px] p-[clamp(28px,4vw,40px)]",
-                  featured ? "bg-blush-soft md:col-span-2" : "border bg-white",
+                  "flex flex-col justify-between gap-7 rounded-[28px] p-[clamp(28px,4vw,44px)]",
+                  featured
+                    ? "border border-border/50 bg-blush-soft md:col-span-2"
+                    : "border border-border bg-white shadow-soft",
                 )}
               >
                 <blockquote
                   className={cn(
-                    "font-serif leading-snug font-medium text-petrol-deep",
+                    "font-serif leading-[1.3] font-normal text-petrol-deep",
                     featured
-                      ? "max-w-[40ch] text-[clamp(1.5rem,1.1rem+1.3vw,2rem)]"
-                      : "text-[clamp(1.25rem,1rem+0.8vw,1.5rem)]",
+                      ? "max-w-[44ch] text-[clamp(1.625rem,1.2rem+1.3vw,2.25rem)]"
+                      : "text-[clamp(1.375rem,1.1rem+0.8vw,1.625rem)]",
                   )}
                 >
                   “{t.quote}”
                 </blockquote>
-                <figcaption className="text-[15px] text-ink-soft">
-                  <strong className="font-semibold text-ink">{t.name}</strong> · {t.detail}
+                <figcaption className="border-t border-border/70 pt-4">
+                  <strong className="block text-[15px] font-semibold text-petrol-deep">
+                    {t.name}
+                  </strong>
+                  <span className="mt-0.5 block font-mono text-[11px] tracking-[0.12em] text-ink-soft uppercase">
+                    {t.detail}
+                  </span>
                 </figcaption>
               </figure>
             );

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDownIcon, SendIcon } from "lucide-react";
+import { Select } from "@base-ui/react/select";
+import { CheckCircle2Icon, CheckIcon, ChevronDownIcon, SendIcon } from "lucide-react";
 import { SERVICE_FIELD_ID, useBooking } from "@/components/booking-context";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,7 +35,7 @@ const initialFields: Fields = {
 };
 
 const fieldClass =
-  "h-12 rounded-xl border-input bg-cream px-3.5 text-base md:text-base focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15";
+  "h-12 rounded-[14px] border-input bg-cream px-3.5 text-base text-ink transition-colors duration-200 focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/14 md:text-base";
 
 function formatPhone(raw: string) {
   const d = raw.replace(/\D/g, "").slice(0, 11);
@@ -131,20 +132,31 @@ export function LeadForm() {
 
   if (sentLink) {
     return (
-      <div className="grid gap-3.5 text-center" role="status">
-        <h3 ref={successRef} tabIndex={-1} className="font-serif text-[32px] font-semibold text-petrol-deep outline-none">
+      <div className="grid justify-items-center gap-4 py-6 text-center" role="status">
+        <span className="grid size-12 place-items-center rounded-full bg-aqua-soft text-petrol">
+          <CheckCircle2Icon className="size-6" strokeWidth={1.5} aria-hidden />
+        </span>
+        <p className="font-mono text-[0.72rem] tracking-[0.16em] text-rose-text uppercase">
+          Pré-agendamento preparado
+        </p>
+        <h3
+          ref={successRef}
+          tabIndex={-1}
+          className="font-serif text-[34px] leading-tight font-normal text-petrol-deep outline-none"
+        >
           Ficha pronta!
         </h3>
-        <p className="text-ink-soft">
-          Obrigado, <strong className="text-ink">{fields.tutorName.trim()}</strong>! Toque abaixo para
-          enviar a ficha de <strong className="text-ink">{fields.catName.trim()}</strong> ({service}) no
+        <p className="max-w-[44ch] text-base leading-[1.65] text-ink-soft">
+          Obrigado, <strong className="font-semibold text-ink">{fields.tutorName.trim()}</strong>!
+          Toque abaixo para enviar a ficha de{" "}
+          <strong className="font-semibold text-ink">{fields.catName.trim()}</strong> ({service}) no
           WhatsApp das profissionais.
         </p>
         <a
           href={sentLink}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(buttonVariants({ size: "pill-lg" }), "w-full")}
+          className={cn(buttonVariants({ size: "pill-lg" }), "mt-2 w-full")}
         >
           Confirmar no WhatsApp
         </a>
@@ -156,42 +168,71 @@ export function LeadForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="grid gap-[18px]">
-      <div className="mb-1.5">
-        <h3 className="font-serif text-[30px] font-semibold text-petrol-deep">Ficha de pré-agendamento</h3>
-        <p className="mt-0.5 text-sm text-ink-soft">Campos com * são obrigatórios.</p>
+    <form noValidate onSubmit={handleSubmit} className="grid gap-5">
+      <div className="mb-1">
+        <p className="mb-1.5 font-mono text-[0.72rem] tracking-[0.16em] text-rose-text uppercase">
+          Pré-agendamento
+        </p>
+        <h3 className="font-serif text-[30px] leading-[1.15] font-normal text-petrol-deep">
+          Ficha de pré-agendamento
+        </h3>
+        <p className="mt-1 text-sm text-ink-soft">Campos com * são obrigatórios.</p>
       </div>
 
-      <Field label="Seu nome *" error={errors.tutorName} {...ids("tutorName")}>
-        {(p) => (
-          <Input {...p} className={fieldClass} autoComplete="name" placeholder="Ex: Ana Clara Rodrigues"
-            value={fields.tutorName} onChange={(e) => set("tutorName", e.target.value)} />
-        )}
-      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Seu nome *" error={errors.tutorName} {...ids("tutorName")}>
+          {(p) => (
+            <Input
+              {...p}
+              className={fieldClass}
+              autoComplete="name"
+              placeholder="Ex: Ana Clara Rodrigues"
+              value={fields.tutorName}
+              onChange={(e) => set("tutorName", e.target.value)}
+            />
+          )}
+        </Field>
 
-      <Field label="WhatsApp *" error={errors.whatsapp} {...ids("whatsapp")}>
-        {(p) => (
-          <Input {...p} className={fieldClass} type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 98765-4321"
-            value={fields.whatsapp} onChange={(e) => set("whatsapp", formatPhone(e.target.value))} />
-        )}
-      </Field>
+        <Field label="WhatsApp *" error={errors.whatsapp} {...ids("whatsapp")}>
+          {(p) => (
+            <Input
+              {...p}
+              className={fieldClass}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="(11) 98765-4321"
+              value={fields.whatsapp}
+              onChange={(e) => set("whatsapp", formatPhone(e.target.value))}
+            />
+          )}
+        </Field>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Cidade *" {...ids("city")}>
           {(p) => (
-            <NativeSelect {...p} value={fields.city} onChange={(e) => set("city", e.target.value)}>
-              {cities.map((c) => <option key={c} value={c}>{c}</option>)}
-            </NativeSelect>
+            <EditorialSelect
+              {...p}
+              value={fields.city}
+              onValueChange={(next) => set("city", next)}
+              options={cities.map((c) => ({ value: c, label: c }))}
+            />
           )}
         </Field>
         <Field label="Bairro *" error={errors.neighborhood} {...ids("neighborhood")}>
           {(p) => (
-            <Input {...p} className={fieldClass} placeholder="Ex: Centro" autoComplete="address-level3"
+            <Input
+              {...p}
+              className={fieldClass}
+              placeholder="Ex: Bosque Maia"
+              autoComplete="address-level3"
               value={neighborhood}
               onChange={(e) => {
                 setNeighborhood(e.target.value);
                 if (errors.neighborhood) setErrors((er) => ({ ...er, neighborhood: undefined }));
-              }} />
+              }}
+            />
           )}
         </Field>
       </div>
@@ -199,20 +240,27 @@ export function LeadForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Nome do(s) gato(s) *" error={errors.catName} {...ids("catName")}>
           {(p) => (
-            <Input {...p} className={fieldClass} placeholder="Ex: Mingau e Nina"
-              value={fields.catName} onChange={(e) => set("catName", e.target.value)} />
+            <Input
+              {...p}
+              className={fieldClass}
+              placeholder="Ex: Mingau e Nina"
+              value={fields.catName}
+              onChange={(e) => set("catName", e.target.value)}
+            />
           )}
         </Field>
         <Field label="Serviço *" error={errors.service} {...ids("service")}>
           {(p) => (
-            <NativeSelect {...p} value={service}
-              onChange={(e) => {
-                setService(e.target.value as ServiceId);
+            <EditorialSelect
+              {...p}
+              value={service}
+              placeholder="Selecione…"
+              onValueChange={(next) => {
+                setService(next as ServiceId);
                 if (errors.service) setErrors((er) => ({ ...er, service: undefined }));
-              }}>
-              <option value="" disabled>Selecione…</option>
-              {services.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-            </NativeSelect>
+              }}
+              options={services.map((s) => ({ value: s.id, label: s.label }))}
+            />
           )}
         </Field>
       </div>
@@ -220,32 +268,48 @@ export function LeadForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Data de preferência" {...ids("date")}>
           {(p) => (
-            <Input {...p} ref={dateRef} className={fieldClass} type="date"
-              value={fields.date} onChange={(e) => set("date", e.target.value)} />
+            <Input
+              {...p}
+              ref={dateRef}
+              className={fieldClass}
+              type="date"
+              value={fields.date}
+              onChange={(e) => set("date", e.target.value)}
+            />
           )}
         </Field>
         <Field label="Melhor período" {...ids("shift")}>
           {(p) => (
-            <NativeSelect {...p} value={fields.shift} onChange={(e) => set("shift", e.target.value)}>
-              {shifts.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-            </NativeSelect>
+            <EditorialSelect
+              {...p}
+              value={fields.shift}
+              onValueChange={(next) => set("shift", next)}
+              options={shifts.map((s) => ({ value: s.value, label: s.label }))}
+            />
           )}
         </Field>
       </div>
 
       <Field label="Conte mais sobre seu gato" {...ids("notes")}>
         {(p) => (
-          <Textarea {...p} rows={3} className={cn(fieldClass, "h-auto min-h-24 py-3")}
-            placeholder="Ex: Ele é assustado com estranhos; ou vou viajar de 15 a 20 e preciso de 1 visita por dia."
-            value={fields.notes} onChange={(e) => set("notes", e.target.value)} />
+          <Textarea
+            {...p}
+            rows={3}
+            className={cn(fieldClass, "h-auto min-h-24 py-3")}
+            placeholder="Ex: Ele é assustado com estranhos e toma remédio todo dia."
+            value={fields.notes}
+            onChange={(e) => set("notes", e.target.value)}
+          />
         )}
       </Field>
 
       <Button type="submit" size="pill-lg" className="w-full">
-        <SendIcon aria-hidden />
+        <SendIcon aria-hidden strokeWidth={1.5} />
         Enviar pré-agendamento
       </Button>
-      <p className="text-center text-[13px] text-ink-soft">Seus dados são usados somente para este atendimento.</p>
+      <p className="text-center text-[13px] text-ink-soft">
+        Seus dados são usados somente para este atendimento.
+      </p>
     </form>
   );
 }
@@ -267,26 +331,75 @@ function Field({
 }) {
   return (
     <div className="grid gap-1.5">
-      <Label htmlFor={id} className="text-sm font-medium text-ink">{label}</Label>
+      <Label htmlFor={id} className="text-sm font-medium text-petrol-deep">
+        {label}
+      </Label>
       {children({ id, ...(error ? { "aria-invalid": true, "aria-describedby": errorId } : {}) })}
       {error && (
-        <p id={errorId} className="text-[13px] font-medium text-destructive">{error}</p>
+        <p id={errorId} className="text-[13px] font-medium text-destructive">
+          {error}
+        </p>
       )}
     </div>
   );
 }
 
-function NativeSelect({ className, ...props }: React.ComponentProps<"select">) {
+function EditorialSelect({
+  id,
+  value,
+  onValueChange,
+  options,
+  placeholder,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
+}: FieldA11yProps & {
+  value: string;
+  onValueChange: (value: string) => void;
+  options: readonly { value: string; label: string }[];
+  placeholder?: string;
+}) {
   return (
-    <div className="relative">
-      <select
-        className={cn(
-          "h-12 w-full appearance-none rounded-xl border border-input bg-cream pr-10 pl-3.5 text-base text-ink outline-none transition-colors focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15 aria-invalid:border-destructive",
-          className,
-        )}
-        {...props}
-      />
-      <ChevronDownIcon aria-hidden className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-petrol" />
-    </div>
+    <Select.Root
+      value={value || null}
+      items={options}
+      onValueChange={(next) => {
+        if (typeof next === "string") onValueChange(next);
+      }}
+    >
+      <Select.Trigger
+        id={id}
+        aria-invalid={ariaInvalid}
+        aria-describedby={ariaDescribedBy}
+        className="flex h-12 w-full items-center justify-between gap-2 rounded-[14px] border border-input bg-cream px-3.5 text-left text-base text-ink outline-none transition-colors duration-200 focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/14 aria-invalid:border-destructive data-popup-open:border-petrol data-popup-open:bg-white"
+      >
+        <Select.Value
+          placeholder={placeholder}
+          className="truncate data-placeholder:text-ink-soft"
+        />
+        <Select.Icon className="shrink-0 text-petrol">
+          <ChevronDownIcon aria-hidden strokeWidth={1.5} className="size-4" />
+        </Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-50">
+          <Select.Popup className="max-h-72 min-w-[var(--anchor-width)] overflow-y-auto rounded-2xl border border-border bg-white p-1.5 shadow-soft outline-none">
+            <Select.List className="grid gap-0.5">
+              {options.map((opt) => (
+                <Select.Item
+                  key={opt.value}
+                  value={opt.value}
+                  className="flex min-h-[42px] cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-[15px] text-ink outline-none select-none data-highlighted:bg-aqua-soft data-highlighted:text-petrol-deep data-selected:font-medium data-selected:text-petrol-deep"
+                >
+                  <Select.ItemText>{opt.label}</Select.ItemText>
+                  <Select.ItemIndicator className="shrink-0 text-petrol">
+                    <CheckIcon aria-hidden strokeWidth={1.75} className="size-4" />
+                  </Select.ItemIndicator>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
   );
 }

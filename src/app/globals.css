@@ -3,15 +3,15 @@
 @import "shadcn/tailwind.css";
 
 /*
-  FELIA — tokens da marca (arquivos oficiais no Canva)
-  #28536B petróleo · #D9829B rosa · #FFDDE5 blush · #A8DADC água · #FAF9F6 fundo
-  As variáveis do shadcn (primary, border, ring…) apontam para essas cores,
-  então qualquer componente novo do shadcn/21st já nasce com a identidade da FELIA.
+  FELIA — Design System Editorial (DESIGN.md)
+  Warm Linen Canvas #FAF8F4 · Deep Petrol Ink #183240 · Felia Petrol #28536B
+  Dusty Rose Editorial #A4506A · Blush Paper Tint #FAF0F2 · Pale Sea Glass #ECF4F4
 */
 
 @theme inline {
   /* Marca */
   --color-petrol: var(--felia-petrol);
+  --color-petrol-hover: var(--felia-petrol-hover);
   --color-petrol-deep: var(--felia-petrol-deep);
   --color-ink: var(--felia-ink);
   --color-ink-soft: var(--felia-ink-soft);
@@ -26,8 +26,9 @@
 
   /* Tipografia */
   --font-sans: var(--font-outfit), system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-heading: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-instrument-serif), serif;
+  --font-heading: var(--font-instrument-serif), serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* shadcn */
   --color-background: var(--background);
@@ -57,22 +58,25 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  --shadow-soft: 0 1px 2px rgb(27 58 75 / 0.06), 0 12px 32px -12px rgb(27 58 75 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(24 50 64 / 0.05), 0 18px 40px -18px rgb(24 50 64 / 0.14);
 }
 
 :root {
   --felia-petrol: #28536b;
-  --felia-petrol-deep: #1b3a4b;
-  --felia-ink: #1d3442;
-  --felia-ink-soft: #536977;     /* texto secundário, AA sobre o fundo creme */
+  --felia-petrol-hover: #1e4155;
+  --felia-petrol-deep: #183240;
+  --felia-ink: #183240;
+  --felia-ink-soft: #526774; /* texto secundário, contraste WCAG AA sobre superfícies claras */
   --felia-rose: #d9829b;
-  --felia-rose-text: #a4506a;    /* rosa escurecido só para texto (AA) */
-  --felia-blush: #ffdde5;
-  --felia-blush-soft: #fff0f3;
-  --felia-aqua: #a8dadc;
-  --felia-aqua-soft: #e6f4f4;
-  --felia-cream: #faf9f6;
-  --felia-sand: #f3f0ea;
+  --felia-rose-text: #a4506a; /* tinta editorial de assinatura (WCAG AA) */
+  --felia-blush: #f5dde2;
+  --felia-blush-soft: #faf0f2; /* Blush Paper Tint */
+  --felia-aqua: #a8dadc; /* Pale Aqua Ink */
+  --felia-aqua-soft: #ecf4f4; /* Pale Sea Glass */
+  --felia-cream: #faf8f4; /* Warm Linen Canvas */
+  --felia-sand: #f2efe9; /* Soft Sand Wash */
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
   --background: var(--felia-cream);
   --foreground: var(--felia-ink);
@@ -82,7 +86,7 @@
   --popover-foreground: var(--felia-ink);
   --primary: var(--felia-petrol);
   --primary-foreground: #ffffff;
-  --secondary: var(--felia-blush);
+  --secondary: var(--felia-blush-soft);
   --secondary-foreground: var(--felia-petrol-deep);
   --muted: var(--felia-sand);
   --muted-foreground: var(--felia-ink-soft);
@@ -91,7 +95,7 @@
   --destructive: #b3261e;
   --border: rgb(40 83 107 / 0.14);
   --input: #d5dce0;
-  --ring: var(--felia-rose);
+  --ring: var(--felia-petrol);
   --radius: 0.75rem;
 }
 
@@ -106,9 +110,10 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
   }
   :focus-visible {
-    outline: 3px solid var(--felia-rose);
+    outline: 2px solid var(--felia-petrol);
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -119,25 +124,81 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
-@layer components {
-  /* Padrão ilustrado de gatos (Canva) sobre um fundo colorido */
-  .felia-pattern {
-    position: relative;
-    isolation: isolate;
+@keyframes felia-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
-  .felia-pattern::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: url("/pattern.png") center / var(--pattern-size, 340px) repeat;
-    mix-blend-mode: multiply;
-    opacity: var(--pattern-opacity, 0.5);
-    pointer-events: none;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes felia-gentle-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+}
+
+@layer components {
+  .felia-reveal {
+    animation: felia-fade-up 0.65s var(--ease-editorial) both;
+  }
+
+  .felia-pulse-dot {
+    animation: felia-gentle-pulse 3.2s var(--ease-editorial) infinite;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* /mescla: seções da versão em deploy com a fonte e as cores originais delas. */
+.felia-deploy {
+  --font-instrument-serif: var(--font-cormorant), Georgia;
+  --felia-petrol-deep: #1b3a4b;
+  --felia-ink: #1d3442;
+  --felia-ink-soft: #536977;
+  --felia-blush: #ffdde5;
+  --felia-blush-soft: #fff0f3;
+  --felia-aqua-soft: #e6f4f4;
+  --felia-cream: #faf9f6;
+  --felia-sand: #f3f0ea;
+  --background: var(--felia-cream);
+  --foreground: var(--felia-ink);
+  --popover: var(--felia-cream);
+  --secondary: var(--felia-blush);
+  --ring: var(--felia-rose);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 17px;
+  line-height: 1.625;
+}
+
+/* /conversa: as mensagens surgem conforme entram na tela (só em navegadores com scroll timeline). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chat-in {
+      animation: felia-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
   }
 }

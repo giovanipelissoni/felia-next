@@ -1,7 +1,6 @@
 import { BookingProvider } from "@/components/booking-context";
 import { About } from "@/components/sections/about";
 import { Booking } from "@/components/sections/booking";
-import { CatSitting } from "@/components/sections/cat-sitting";
 import { Faq } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Hero } from "@/components/sections/hero";
@@ -25,10 +24,9 @@ export default function Home() {
         <Hero />
         <About />
         <VetAtHome />
-        <CatSitting />
+        <Testimonials />
         <Services />
         <Booking />
-        <Testimonials />
         <Faq />
         <FinalCta />
       </main>

@@ -23,21 +23,21 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b bg-cream/90 backdrop-blur-md transition-colors",
+        "sticky top-0 z-40 border-b bg-cream/92 backdrop-blur-md transition-colors duration-300",
         scrolled ? "border-border" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-6 px-5">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <a href="#inicio" aria-label="FELIA Medicina Felina — início" className="shrink-0">
-          <Image src={logo} alt="FELIA Medicina Felina" className="h-11 w-auto" priority />
+          <Image src={logo} alt="FELIA Medicina Felina" className="h-10 w-auto sm:h-11" priority />
         </a>
 
-        <nav aria-label="Navegação principal" className="hidden gap-7 lg:flex">
+        <nav aria-label="Navegação principal" className="hidden gap-8 lg:flex">
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="relative py-1.5 text-[15px] font-medium text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-rose after:transition-transform after:content-[''] hover:after:scale-x-100"
+              className="relative py-2 text-[15px] font-medium text-ink transition-colors duration-300 hover:text-petrol after:absolute after:inset-x-0 after:bottom-1 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-rose-text after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] hover:after:scale-x-100"
             >
               {item.label}
             </a>
@@ -52,9 +52,9 @@ export function SiteHeader() {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               aria-label="Abrir menu"
-              className="grid size-11 place-items-center rounded-full border bg-white text-petrol-deep lg:hidden"
+              className="grid size-11 place-items-center rounded-full border border-border bg-white text-petrol-deep transition-colors hover:border-petrol lg:hidden"
             >
-              <MenuIcon className="size-5" />
+              <MenuIcon className="size-5" strokeWidth={1.5} />
             </SheetTrigger>
             <SheetContent side="right" showCloseButton={false} className="w-[min(340px,88vw)] gap-6 bg-cream p-6">
               <div className="flex items-center justify-between">
@@ -62,9 +62,9 @@ export function SiteHeader() {
                 <Image src={logo} alt="FELIA" className="h-10 w-auto" />
                 <SheetClose
                   aria-label="Fechar menu"
-                  className="grid size-11 place-items-center rounded-full text-petrol-deep hover:bg-muted"
+                  className="grid size-11 place-items-center rounded-full text-petrol-deep transition-colors hover:bg-muted"
                 >
-                  <XIcon className="size-5" />
+                  <XIcon className="size-5" strokeWidth={1.5} />
                 </SheetClose>
               </div>
               <nav aria-label="Navegação móvel" className="flex flex-1 flex-col">
@@ -73,7 +73,7 @@ export function SiteHeader() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="border-b py-3 font-serif text-2xl font-semibold text-petrol-deep"
+                    className="flex min-h-[52px] items-center border-b border-border font-serif text-[26px] font-normal text-petrol-deep transition-colors hover:text-rose-text"
                   >
                     {item.label}
                   </a>
