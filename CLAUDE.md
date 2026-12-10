@@ -1,0 +1,33 @@
+@AGENTS.md
+
+# FELIA — landing page (Next.js)
+
+Landing page da FELIA: medicina felina e cat sitting em domicílio, em Guarulhos e São Paulo.
+Profissionais: M.V. Gabriella Paiva (veterinária) e Giovana Madureira (cat sitter e auxiliar veterinária).
+Objetivo da página: levar o tutor a enviar a ficha de pré-agendamento pelo WhatsApp.
+
+## Stack
+- Next.js 16 (App Router, Cache Components ligado por padrão), React 19, TypeScript.
+- Tailwind CSS v4 (tokens em `src/app/globals.css`) e shadcn/ui com Base UI (`src/components/ui`).
+- Comandos: `npm run dev`, `npm run build`, `npx eslint`, `npx tsc --noEmit`.
+
+## Onde editar
+- Textos, serviços, bairros, depoimentos, FAQ e contatos: `src/content/site.ts`. Não espalhar copy nos componentes.
+- Número do WhatsApp: `WHATSAPP_NUMBER` em `src/content/site.ts` (ainda é um número de exemplo).
+- Seções: `src/components/sections/*`. Estado compartilhado (serviço e bairro escolhidos): `src/components/booking-context.tsx`.
+
+## Identidade visual (arquivos oficiais no Canva)
+- Cores: petróleo `#28536B`, rosa `#D9829B`, blush `#FFDDE5`, água `#A8DADC`, fundo `#FAF9F6`.
+  Use as classes `petrol`, `petrol-deep`, `rose`, `rose-text`, `blush`, `blush-soft`, `aqua`, `aqua-soft`, `cream`, `sand`, `ink`, `ink-soft`.
+- O rosa `#D9829B` não tem contraste para texto: em texto use `text-rose-text`.
+- Fontes: Cormorant Garamond nos títulos (`font-serif`) e Outfit no texto (`font-sans`), via `next/font`.
+- Padrão ilustrado de gatos: classe `.felia-pattern` sobre fundo blush ou água (ajuste com `--pattern-size` e `--pattern-opacity`).
+- Botões em pílula: `buttonVariants({ size: "pill" | "pill-sm" | "pill-lg" })`, variantes `default`, `outline-brand`, `light`, `outline-light`.
+- Evitar: emojis como ícones, gradientes decorativos, glassmorphism, cards demais. Ícones: lucide-react.
+
+## Regras
+- Não instalar GA4, Meta Pixel ou outras tags no código: o dono do projeto configura tudo pelo GTM.
+- Valores instáveis em Server Components (ex.: `new Date()`) precisam de `"use cache"` por causa do Cache Components.
+- Conferir no navegador em 1280px e 375px antes de entregar: sem rolagem lateral, menu do celular e formulário funcionando.
+- O Tailwind v4 não lê arquivos ignorados pelo git: um padrão amplo no `.gitignore` (ex.: `test*`) faz classes sumirem do CSS e o arquivo não ir para o deploy. Prefira padrões com barra (`/test*`).
+- Num clone novo, `npx tsc` sozinho falha com `LayoutProps` não encontrado: rode `npm run build` (ou `npx next typegen`) antes, pois esses tipos são gerados em `.next/`.

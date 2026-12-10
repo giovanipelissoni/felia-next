@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  FELIA — tokens da marca (arquivos oficiais no Canva)
+  #28536B petróleo · #D9829B rosa · #FFDDE5 blush · #A8DADC água · #FAF9F6 fundo
+  As variáveis do shadcn (primary, border, ring…) apontam para essas cores,
+  então qualquer componente novo do shadcn/21st já nasce com a identidade da FELIA.
+*/
+
+@theme inline {
+  /* Marca */
+  --color-petrol: var(--felia-petrol);
+  --color-petrol-deep: var(--felia-petrol-deep);
+  --color-ink: var(--felia-ink);
+  --color-ink-soft: var(--felia-ink-soft);
+  --color-rose: var(--felia-rose);
+  --color-rose-text: var(--felia-rose-text);
+  --color-blush: var(--felia-blush);
+  --color-blush-soft: var(--felia-blush-soft);
+  --color-aqua: var(--felia-aqua);
+  --color-aqua-soft: var(--felia-aqua-soft);
+  --color-cream: var(--felia-cream);
+  --color-sand: var(--felia-sand);
+
+  /* Tipografia */
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-heading: var(--font-cormorant), Georgia, serif;
+
+  /* shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-soft: 0 1px 2px rgb(27 58 75 / 0.06), 0 12px 32px -12px rgb(27 58 75 / 0.18);
+}
+
+:root {
+  --felia-petrol: #28536b;
+  --felia-petrol-deep: #1b3a4b;
+  --felia-ink: #1d3442;
+  --felia-ink-soft: #536977;     /* texto secundário, AA sobre o fundo creme */
+  --felia-rose: #d9829b;
+  --felia-rose-text: #a4506a;    /* rosa escurecido só para texto (AA) */
+  --felia-blush: #ffdde5;
+  --felia-blush-soft: #fff0f3;
+  --felia-aqua: #a8dadc;
+  --felia-aqua-soft: #e6f4f4;
+  --felia-cream: #faf9f6;
+  --felia-sand: #f3f0ea;
+
+  --background: var(--felia-cream);
+  --foreground: var(--felia-ink);
+  --card: #ffffff;
+  --card-foreground: var(--felia-ink);
+  --popover: var(--felia-cream);
+  --popover-foreground: var(--felia-ink);
+  --primary: var(--felia-petrol);
+  --primary-foreground: #ffffff;
+  --secondary: var(--felia-blush);
+  --secondary-foreground: var(--felia-petrol-deep);
+  --muted: var(--felia-sand);
+  --muted-foreground: var(--felia-ink-soft);
+  --accent: var(--felia-aqua-soft);
+  --accent-foreground: var(--felia-petrol-deep);
+  --destructive: #b3261e;
+  --border: rgb(40 83 107 / 0.14);
+  --input: #d5dce0;
+  --ring: var(--felia-rose);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--felia-rose);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Padrão ilustrado de gatos (Canva) sobre um fundo colorido */
+  .felia-pattern {
+    position: relative;
+    isolation: isolate;
+  }
+  .felia-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/pattern.png") center / var(--pattern-size, 340px) repeat;
+    mix-blend-mode: multiply;
+    opacity: var(--pattern-opacity, 0.5);
+    pointer-events: none;
+  }
+}
