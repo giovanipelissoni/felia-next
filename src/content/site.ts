@@ -3,9 +3,10 @@
  * Para trocar textos, serviços, bairros ou contatos, edite só este arquivo.
  */
 
-// TODO: trocar pelo número real (só dígitos, com DDI 55 e DDD).
-export const WHATSAPP_NUMBER = "5511999999999";
-export const WHATSAPP_DISPLAY = "(11) 99999-9999";
+// Número real da FELIA (só dígitos, com DDI 55 e DDD). O link wa.me/<número>?text= é o que
+// permite levar a ficha preenchida; o link curto wa.me/message/... não aceita texto pronto.
+export const WHATSAPP_NUMBER = "5511947626501";
+export const WHATSAPP_DISPLAY = "(11) 94762-6501";
 export const INSTAGRAM = { handle: "@feliapetcare", url: "https://instagram.com/feliapetcare" };
 export const EMAIL = "feliaspetcare@gmail.com";
 
@@ -49,6 +50,14 @@ export const team = [
     points: ["Medicamentos, colírios e fluidoterapia sem estresse", "Manejo Cat Friendly, sem contenção agressiva", "Orientação sobre enriquecimento ambiental e bem-estar"],
   },
 ] as const;
+
+/** Seção "Sobre nós" (src/components/deploy/about.tsx). */
+export const aboutUi = {
+  eyebrow: "Sobre nós",
+  title: "Duas profissionais, um só cuidado.",
+  lead: "A FELIA leva a medicina felina até a sua casa, com duas profissionais dedicadas só a gatos: uma médica veterinária especializada e uma pós-graduanda em medicina felina.",
+  quote: "Seu gato atendido por quem realmente entende de saúde felina, no lugar onde ele se sente seguro.",
+} as const;
 
 export const reasons = [
   { title: "Sem caixa de transporte", text: "Nada de trânsito nem caixa. A consulta acontece no território dele, onde ele dita o ritmo." },

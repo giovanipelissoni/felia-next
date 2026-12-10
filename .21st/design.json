@@ -47,6 +47,19 @@
         "https://21st.dev/@olewandowski1/components/onboarding-3"
       ],
       "notes": "Etapas: Seu gato → Onde e quando → Seus dados. Bairros dentro da etapa 2; Zona Norte/Leste ajustam a cidade e pedem o bairro digitado. A mensagem do WhatsApp mantém o formato original."
+    },
+    {
+      "date": "2026-12-10",
+      "section": "Sobre nós (#sobre)",
+      "chosen": "Modelo 2 · Polaroid + vitrine (src/components/deploy/about.tsx)",
+      "discarded": [
+        "Modelo 1 · Dupla em arco + zigue-zague",
+        "Modelo 3 · Colagem com retratos sobrepostos",
+        "Faixa de cores (meio a meio)",
+        "Primeiras rodadas: vitrine em formas, zigue-zague, cartões"
+      ],
+      "references": ["21st Creative Team Showcase (retratos sobre formas coloridas)"],
+      "notes": "Polaroid da dupla ao lado do título e da citação; abaixo, cartões iguais com retrato em arco (blush para a Dra. Gabriella, água para a Giovana). Sem forma de nuvem e sem mix-blend multiply (deixava a pele rosada). Fotos ainda sem retoque de pele/dentes: trocar pelas versões tratadas no Canva com o mesmo nome em src/assets/."
     }
   ]
 }
