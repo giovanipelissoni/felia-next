@@ -85,6 +85,44 @@ export const bookingSteps = [
   { title: "Atendemos na sua casa", text: "Com a ficha prévia em mãos, já sabemos o temperamento e o histórico do seu gato." },
 ] as const;
 
+/**
+ * Seção "Como é uma consulta em casa" do /mescla (src/components/deploy/consult-scroll.tsx).
+ * RASCUNHO: validar as etapas com a Dra. Gabriella antes de publicar.
+ */
+export const consultation = {
+  eyebrow: "Como é uma consulta em casa",
+  title: "Do toque da campainha ao plano de cuidados.",
+  lead: "Cada etapa respeita o ritmo do seu gato. É assim que a Dra. Gabriella conduz a consulta na sua casa.",
+  cta: "Agendar consulta em casa",
+  steps: [
+    {
+      short: "Chegada",
+      title: "Chegamos sem pressa",
+      text: "A Dra. Gabriella chega no horário combinado e conversa primeiro com você, enquanto o gato observa de longe, no tempo dele.",
+    },
+    {
+      short: "Aproximação",
+      title: "Aproximação Cat Friendly",
+      text: "Nada de contenção à força: petiscos, feromônios sintéticos e aproximação progressiva até ele aceitar o toque.",
+    },
+    {
+      short: "Exame",
+      title: "Exame onde ele estiver",
+      text: "No sofá, na cama ou embaixo da mesa: o exame físico completo acontece no lugar em que ele se sente seguro.",
+    },
+    {
+      short: "Vacina e coleta",
+      title: "Vacina e coleta, se precisar",
+      text: "Vacinas importadas com protocolo individualizado e coleta de exames na própria consulta, analisados por laboratórios parceiros.",
+    },
+    {
+      short: "Orientações",
+      title: "Orientações e próximos passos",
+      text: "Você recebe as orientações na hora, com o plano de cuidados, a prescrição quando necessária e a data do próximo retorno.",
+    },
+  ],
+} as const;
+
 /** Bairros com rota prioritária em Guarulhos. */
 export const priorityNeighborhoods = [
   "Bosque Maia", "Centro", "Vila Augusta", "Macedo", "Vila Galvão",

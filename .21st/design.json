@@ -1,0 +1,37 @@
+{
+  "project": "FELIA landing page (Next.js 16, Tailwind v4, shadcn/Base UI)",
+  "context": {
+    "page": "/mescla (src/components/deploy/mescla-shell.tsx)",
+    "fonts": { "headings": "Cormorant Garamond", "body": "Outfit", "posterHero": "Instrument Serif" },
+    "colors": {
+      "petrol": "#28536B",
+      "petrolDeep": "#1B3A4B",
+      "rose": "#D9829B",
+      "roseText": "#A4506A",
+      "blush": "#FFDDE5",
+      "blushSoft": "#FFF0F3",
+      "aqua": "#A8DADC",
+      "aquaSoft": "#E6F4F4",
+      "cream": "#FAF9F6"
+    },
+    "rules": [
+      "Sem padrão ilustrado de gatos: fundos lisos",
+      "Sem emojis como ícones; ícones lucide-react",
+      "Textos em src/content/site.ts",
+      "Conferir em 1280px e 375px, sem rolagem lateral"
+    ]
+  },
+  "decisions": [
+    {
+      "date": "2026-12-10",
+      "section": "Como é uma consulta em casa (#consulta)",
+      "chosen": "C · Rolagem com foto fixa (src/components/deploy/consult-scroll.tsx)",
+      "discarded": ["A · Trilha da visita (linha do tempo horizontal)", "B · Uma etapa por vez (abas)"],
+      "references": [
+        "https://21st.dev/@felipemenezes098/components/scroll-01",
+        "https://21st.dev/@hyperiux/components/sticky-content-wrapper"
+      ],
+      "notes": "Etapas em rascunho, a validar com a Dra. Gabriella. Hoje só há 2 fotos: trocar por fotos reais das consultas quando houver."
+    }
+  ]
+}
