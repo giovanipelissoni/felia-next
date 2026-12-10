@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { ChevronDownIcon } from "lucide-react";
+import { Button, buttonVariants } from "@/components/deploy/button";
+import { Label } from "@/components/ui/label";
+import { bookingUi, onRequestRegions, priorityNeighborhoods } from "@/content/site";
+import { cn } from "@/lib/utils";
+
+export const fieldClass =
+  "h-12 rounded-xl border-input bg-cream px-3.5 text-base md:text-base focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15";
+
+export type FieldA11yProps = { id: string; "aria-invalid"?: true; "aria-describedby"?: string };
+
+export function Field({
+  label,
+  id,
+  error,
+  className,
+  labelClassName,
+  children,
+}: {
+  label: React.ReactNode;
+  id: string;
+  error?: string;
+  className?: string;
+  labelClassName?: string;
+  children: (props: FieldA11yProps) => React.ReactNode;
+}) {
+  const errorId = `${id}-error`;
+  return (
+    <div className={cn("grid gap-1.5", className)}>
+      <Label htmlFor={id} className={cn("text-sm font-medium text-ink", labelClassName)}>{label}</Label>
+      {children({ id, ...(error ? { "aria-invalid": true, "aria-describedby": errorId } : {}) })}
+      {error && <p id={errorId} className="text-[13px] font-medium text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+export function NativeSelect({ className, ...props }: React.ComponentProps<"select">) {
+  return (
+    <div className="relative">
+      <select
+        className={cn(
+          "h-12 w-full appearance-none rounded-xl border border-input bg-cream pr-10 pl-3.5 text-base text-ink outline-none transition-colors focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15 aria-invalid:border-destructive",
+          className,
+        )}
+        {...props}
+      />
+      <ChevronDownIcon aria-hidden className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-petrol" />
+    </div>
+  );
+}
+
+/** Pílula selecionável (bairros, períodos, serviços). */
+export function Chip({
+  active,
+  className,
+  ...props
+}: React.ComponentProps<"button"> & { active?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      className={cn(
+        "min-h-10 rounded-full border px-3.5 text-[14px] font-medium transition-colors",
+        active ? "border-petrol bg-petrol text-white" : "border-border bg-cream text-ink hover:border-petrol",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * Bairros como atalho: tocar num bairro de Guarulhos preenche o campo.
+ * Zona Norte/Leste e "Outro bairro" acertam a cidade e pedem o bairro digitado.
+ */
+export function NeighborhoodChips({
+  value,
+  city,
+  onPick,
+  compact,
+}: {
+  value: string;
+  city?: string;
+  onPick: (value: string) => void;
+  compact?: boolean;
+}) {
+  return (
+    <div className="grid gap-3">
+      <div>
+        {!compact && <p className="mb-2 text-[13px] font-medium text-ink-soft">{bookingUi.priorityLabel}</p>}
+        <div role="group" aria-label={bookingUi.priorityLabel} className="flex flex-wrap gap-2">
+          {priorityNeighborhoods.map((n) => (
+            <Chip key={n} active={value === n} onClick={() => onPick(n)}>{n}</Chip>
+          ))}
+        </div>
+      </div>
+      <div>
+        {!compact && <p className="mb-2 text-[13px] font-medium text-ink-soft">{bookingUi.onRequestLabel}</p>}
+        <div role="group" aria-label={bookingUi.onRequestLabel} className="flex flex-wrap gap-2">
+          {onRequestRegions.map((r) => (
+            <Chip
+              key={r.id}
+              active={
+                r.id === "Zona Norte SP" ? city === "São Paulo - Zona Norte"
+                : r.id === "Zona Leste SP" ? city === "São Paulo - Zona Leste"
+                : false
+              }
+              onClick={() => onPick(r.id)}
+            >
+              {r.label}
+            </Chip>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Tela de "ficha pronta" com o botão que abre o WhatsApp. */
+export function SuccessCard({
+  link,
+  tutorName,
+  catName,
+  service,
+  onReset,
+}: {
+  link: string;
+  tutorName: string;
+  catName: string;
+  service: string;
+  onReset: () => void;
+}) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <div className="grid gap-3.5 text-center" role="status">
+      <h3 ref={ref} tabIndex={-1} className="font-serif text-[32px] font-semibold text-petrol-deep outline-none">
+        Ficha pronta!
+      </h3>
+      <p className="text-ink-soft">
+        Obrigado, <strong className="text-ink">{tutorName}</strong>! Toque abaixo para enviar a ficha de{" "}
+        <strong className="text-ink">{catName}</strong> ({service}) no WhatsApp das profissionais.
+      </p>
+      <a href={link} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "pill-lg" }), "w-full")}>
+        Confirmar no WhatsApp
+      </a>
+      <Button type="button" variant="ghost" size="pill" className="w-full text-ink-soft" onClick={onReset}>
+        Preencher outra ficha
+      </Button>
+    </div>
+  );
+}

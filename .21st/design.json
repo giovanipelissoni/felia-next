@@ -32,6 +32,21 @@
         "https://21st.dev/@hyperiux/components/sticky-content-wrapper"
       ],
       "notes": "Etapas em rascunho, a validar com a Dra. Gabriella. Hoje só há 2 fotos: trocar por fotos reais das consultas quando houver."
+    },
+    {
+      "date": "2026-12-10",
+      "section": "Agendamento (#agendamento)",
+      "chosen": "A · Ficha em 3 etapas (src/components/deploy/booking/booking-wizard.tsx)",
+      "discarded": [
+        "B · Ficha direta (painel petróleo + ficha inteira)",
+        "C · Monte sua mensagem (perguntas + prévia do WhatsApp)",
+        "Layout anterior (passos + card de bairros + card WhatsApp + ficha)"
+      ],
+      "references": [
+        "https://21st.dev/@ddoemonn/components/wizard-steps",
+        "https://21st.dev/@olewandowski1/components/onboarding-3"
+      ],
+      "notes": "Etapas: Seu gato → Onde e quando → Seus dados. Bairros dentro da etapa 2; Zona Norte/Leste ajustam a cidade e pedem o bairro digitado. A mensagem do WhatsApp mantém o formato original."
     }
   ]
 }

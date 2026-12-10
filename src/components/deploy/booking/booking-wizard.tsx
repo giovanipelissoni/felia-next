@@ -1,0 +1,281 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, MessageCircleIcon, SendIcon } from "lucide-react";
+import { SERVICE_FIELD_ID } from "@/components/booking-context";
+import { Button } from "@/components/deploy/button";
+import { Container, Eyebrow, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { bookingUi, cities, services, shifts, whatsappLink, type ServiceId } from "@/content/site";
+import { cn } from "@/lib/utils";
+import { Field, NativeSelect, NeighborhoodChips, SuccessCard, fieldClass } from "./ui";
+import { formatDate, formatPhone, useLeadForm, type FieldKey } from "./use-lead-form";
+
+const stepKeys: ("catName" | "service" | "neighborhood" | "tutorName" | "whatsapp")[][] = [
+  ["catName", "service"],
+  ["neighborhood"],
+  ["tutorName", "whatsapp"],
+];
+
+/**
+ * Agendamento do /mescla · "Ficha em 3 etapas" (opção A, escolhida em dez/2026).
+ * A ficha vira um passo a passo curto, com a checagem de bairro dentro dela.
+ * Referências 21st: Wizard Steps (@ddoemonn) e Multi-Step Setup Wizard (@olewandowski1).
+ */
+export function BookingWizard() {
+  const form = useLeadForm();
+  const { fields, set, errors, clearError, service, setService, neighborhood, setNeighborhood } = form;
+  const [step, setStep] = useState(0);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+
+  useEffect(() => {
+    // Ao trocar de etapa (não no carregamento), leva o foco para o título da etapa.
+    if (moved.current) headingRef.current?.focus();
+  }, [step]);
+
+  const fieldId = (key: FieldKey) => (key === "service" ? SERVICE_FIELD_ID : `wizard-${key}`);
+
+  function next() {
+    const found = form.validate(stepKeys[step]);
+    const first = stepKeys[step].find((k) => found[k]);
+    if (first) {
+      document.getElementById(fieldId(first))?.focus();
+      return;
+    }
+    if (step < 2) {
+      moved.current = true;
+      setStep(step + 1);
+      return;
+    }
+    form.submit();
+  }
+
+  return (
+    <Section id="agendamento" className="bg-aqua-soft">
+      <Container className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="lg:sticky lg:top-24">
+          <Eyebrow>{bookingUi.eyebrow}</Eyebrow>
+          <SectionTitle>{bookingUi.title}</SectionTitle>
+          <SectionLead>{bookingUi.lead}</SectionLead>
+
+          <ol className="mt-8 grid gap-1 max-lg:hidden">
+            {bookingUi.wizardSteps.map((s, i) => {
+              const done = form.sentLink ? true : i < step;
+              const current = !form.sentLink && i === step;
+              return (
+                <li
+                  key={s.title}
+                  aria-current={current ? "step" : undefined}
+                  className={cn(
+                    "flex items-start gap-4 rounded-2xl px-4 py-3.5 transition-colors",
+                    current && "bg-white shadow-soft",
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "grid size-9 shrink-0 place-items-center rounded-full font-serif text-lg font-semibold",
+                      done ? "bg-petrol text-white" : current ? "bg-rose text-white" : "bg-white text-petrol",
+                    )}
+                  >
+                    {done ? <CheckIcon className="size-4" strokeWidth={2.5} /> : i + 1}
+                  </span>
+                  <span>
+                    <strong className="block font-serif text-[22px] leading-tight font-semibold text-petrol-deep">{s.title}</strong>
+                    <span className="text-[15px] text-ink-soft">{s.text}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+
+          <a
+            href={whatsappLink(bookingUi.whatsappHello)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-petrol underline decoration-petrol/35 underline-offset-4 hover:decoration-petrol"
+          >
+            <MessageCircleIcon aria-hidden className="size-[18px]" />
+            {bookingUi.whatsappTitle} {bookingUi.whatsappCta}
+          </a>
+        </div>
+
+        <div id="agendamento-form" className="scroll-mt-24 rounded-[24px] bg-white p-[clamp(22px,4vw,44px)] shadow-soft">
+          {form.sentLink ? (
+            <SuccessCard
+              link={form.sentLink}
+              tutorName={fields.tutorName.trim()}
+              catName={fields.catName.trim()}
+              service={service}
+              onReset={() => { form.reset(); moved.current = false; setStep(0); }}
+            />
+          ) : (
+            <form noValidate onSubmit={(e) => { e.preventDefault(); next(); }} className="grid gap-5">
+              <div>
+                <div className="flex items-center justify-between text-[13px] font-medium text-ink-soft">
+                  <span>Etapa {step + 1} de 3</span>
+                  <span>{bookingUi.required}</span>
+                </div>
+                <div className="mt-2.5 flex gap-1.5" aria-hidden>
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className={cn("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-petrol" : "bg-petrol/15")} />
+                  ))}
+                </div>
+                <h3 ref={headingRef} tabIndex={-1} className="mt-5 font-serif text-[30px] leading-tight font-semibold text-petrol-deep outline-none">
+                  {bookingUi.wizardSteps[step].title}
+                </h3>
+                <p className="text-[15px] text-ink-soft">{bookingUi.wizardSteps[step].text}</p>
+              </div>
+
+              {step > 0 && (
+                // Recebe o foco quando o tutor escolhe um serviço na lista de Serviços com a ficha já avançada.
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-aqua-soft px-4 py-2.5 text-[15px] text-ink">
+                  <span className="text-ink-soft">Serviço:</span>
+                  <strong className="font-semibold text-petrol-deep">{services.find((s) => s.id === service)?.label}</strong>
+                  <button
+                    type="button"
+                    id={SERVICE_FIELD_ID}
+                    onClick={() => setStep(0)}
+                    className="ml-auto min-h-9 text-[14px] font-medium text-petrol underline underline-offset-4"
+                  >
+                    Alterar
+                  </button>
+                </p>
+              )}
+
+              {step === 0 && (
+                <>
+                  <Field label="Nome do(s) gato(s) *" id={fieldId("catName")} error={errors.catName}>
+                    {(p) => (
+                      <Input {...p} className={fieldClass} placeholder="Ex: Mingau e Nina"
+                        value={fields.catName} onChange={(e) => set("catName", e.target.value)} />
+                    )}
+                  </Field>
+                  <fieldset className="grid gap-2">
+                    <legend className="mb-1.5 text-sm font-medium text-ink">Serviço *</legend>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {services.map((s, i) => {
+                        const checked = service === s.id;
+                        const carriesId = checked || (!service && i === 0);
+                        return (
+                          <label
+                            key={s.id}
+                            className={cn(
+                              "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-[15px] transition-colors has-focus-visible:ring-4 has-focus-visible:ring-petrol/15",
+                              checked ? "border-petrol bg-aqua-soft text-petrol-deep" : "border-border bg-cream hover:border-petrol",
+                            )}
+                          >
+                            <input
+                              type="radio"
+                              name="wizard-service"
+                              value={s.id}
+                              id={carriesId ? SERVICE_FIELD_ID : undefined}
+                              checked={checked}
+                              aria-describedby={errors.service ? "wizard-service-error" : undefined}
+                              onChange={() => { setService(s.id as ServiceId); clearError("service"); }}
+                              className="size-4 shrink-0 accent-petrol"
+                            />
+                            {s.label}
+                          </label>
+                        );
+                      })}
+                    </div>
+                    {errors.service && <p id="wizard-service-error" className="text-[13px] font-medium text-destructive">{errors.service}</p>}
+                  </fieldset>
+                </>
+              )}
+
+              {step === 1 && (
+                <>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Cidade *" id={fieldId("city")}>
+                      {(p) => (
+                        <NativeSelect {...p} value={fields.city} onChange={(e) => set("city", e.target.value)}>
+                          {cities.map((c) => <option key={c} value={c}>{c}</option>)}
+                        </NativeSelect>
+                      )}
+                    </Field>
+                    <Field label="Bairro *" id={fieldId("neighborhood")} error={errors.neighborhood}>
+                      {(p) => (
+                        <Input {...p} className={fieldClass} placeholder="Digite ou toque abaixo" autoComplete="address-level3"
+                          value={neighborhood} onChange={(e) => { setNeighborhood(e.target.value); clearError("neighborhood"); }} />
+                      )}
+                    </Field>
+                  </div>
+                  <NeighborhoodChips
+                    value={neighborhood}
+                    city={fields.city}
+                    onPick={(v) => {
+                      if (form.pickNeighborhood(v)) document.getElementById(fieldId("neighborhood"))?.focus();
+                    }}
+                  />
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Data de preferência" id={fieldId("date")}>
+                      {(p) => (
+                        <Input {...p} className={fieldClass} type="date" onFocus={form.applyMinDate}
+                          value={fields.date} onChange={(e) => set("date", e.target.value)} />
+                      )}
+                    </Field>
+                    <Field label="Melhor período" id={fieldId("shift")}>
+                      {(p) => (
+                        <NativeSelect {...p} value={fields.shift} onChange={(e) => set("shift", e.target.value)}>
+                          {shifts.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                        </NativeSelect>
+                      )}
+                    </Field>
+                  </div>
+                </>
+              )}
+
+              {step === 2 && (
+                <>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Seu nome *" id={fieldId("tutorName")} error={errors.tutorName}>
+                      {(p) => (
+                        <Input {...p} className={fieldClass} autoComplete="name" placeholder="Ex: Ana Clara Rodrigues"
+                          value={fields.tutorName} onChange={(e) => set("tutorName", e.target.value)} />
+                      )}
+                    </Field>
+                    <Field label="WhatsApp *" id={fieldId("whatsapp")} error={errors.whatsapp}>
+                      {(p) => (
+                        <Input {...p} className={fieldClass} type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 98765-4321"
+                          value={fields.whatsapp} onChange={(e) => set("whatsapp", formatPhone(e.target.value))} />
+                      )}
+                    </Field>
+                  </div>
+                  <Field label="Conte mais sobre seu gato" id={fieldId("notes")}>
+                    {(p) => (
+                      <Textarea {...p} rows={3} className={cn(fieldClass, "h-auto min-h-24 py-3")}
+                        placeholder="Ex: Ele é assustado com estranhos e toma remédio todo dia."
+                        value={fields.notes} onChange={(e) => set("notes", e.target.value)} />
+                    )}
+                  </Field>
+                  <dl className="grid gap-x-6 gap-y-2 rounded-2xl bg-aqua-soft px-5 py-4 text-[15px] sm:grid-cols-2">
+                    <div><dt className="text-[13px] text-ink-soft">Gato</dt><dd className="font-medium text-petrol-deep">{fields.catName}</dd></div>
+                    <div><dt className="text-[13px] text-ink-soft">Bairro</dt><dd className="font-medium text-petrol-deep">{neighborhood} · {fields.city}</dd></div>
+                    <div><dt className="text-[13px] text-ink-soft">Quando</dt><dd className="font-medium text-petrol-deep">{formatDate(fields.date)} · {fields.shift.split(" (")[0]}</dd></div>
+                  </dl>
+                </>
+              )}
+
+              <div className="flex items-center gap-3 pt-1">
+                {step > 0 && (
+                  <Button type="button" variant="outline-brand" size="pill" onClick={() => setStep(step - 1)} aria-label="Voltar para a etapa anterior">
+                    <ArrowLeftIcon aria-hidden />
+                    <span className="max-sm:sr-only">Voltar</span>
+                  </Button>
+                )}
+                <Button type="submit" size="pill" className="flex-1">
+                  {step < 2 ? <>Continuar <ArrowRightIcon aria-hidden /></> : <><SendIcon aria-hidden /> {bookingUi.submit}</>}
+                </Button>
+              </div>
+              {step === 2 && <p className="text-center text-[13px] text-ink-soft">{bookingUi.privacy}</p>}
+            </form>
+          )}
+        </div>
+      </Container>
+    </Section>
+  );
+}

@@ -123,6 +123,26 @@ export const consultation = {
   ],
 } as const;
 
+/** Textos da seção de agendamento do /mescla: ficha em 3 etapas (src/components/deploy/booking). */
+export const bookingUi = {
+  eyebrow: "Como agendar",
+  title: "Três passos até a visita.",
+  lead: "Preencha a ficha, a gente confirma pelo WhatsApp e atende na sua casa.",
+  required: "Campos com * são obrigatórios.",
+  privacy: "Seus dados são usados somente para este atendimento.",
+  submit: "Enviar pré-agendamento",
+  whatsappTitle: "Prefere conversar direto?",
+  whatsappCta: "Falar no WhatsApp",
+  whatsappHello: "Olá! Gostaria de agendar um atendimento para o meu gato.",
+  priorityLabel: "Rota prioritária em Guarulhos",
+  onRequestLabel: "Sob consulta de rota",
+  wizardSteps: [
+    { title: "Seu gato", text: "Quem vamos atender e do que ele precisa." },
+    { title: "Onde e quando", text: "Bairro, data e o melhor período." },
+    { title: "Seus dados", text: "Para confirmarmos pelo WhatsApp." },
+  ],
+} as const;
+
 /** Bairros com rota prioritária em Guarulhos. */
 export const priorityNeighborhoods = [
   "Bosque Maia", "Centro", "Vila Augusta", "Macedo", "Vila Galvão",
