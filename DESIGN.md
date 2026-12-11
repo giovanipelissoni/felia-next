@@ -36,7 +36,7 @@ Editorial e com respiro, sem cara de "template de pet shop".
 
 `blush`, `blush-soft` e `aqua-soft` continuam no `globals.css` mas estão **fora de uso**.
 
-**Rosa escuro como regra (dez/2026):** em fundo claro, todo rosa passa a ser o `#A4506A` (contraste ≈5,1:1 no creme, contra 2,6:1 do `#D9829B`). Já aplicado no Sobre nós; as demais seções claras (Consulta, Serviços, Dúvidas e o que estiver dentro de cartões brancos, como os nomes dos recados) mudam quando passarem pelo polimento. Seção nova já nasce com o `#A4506A`.
+**Rosa escuro como regra (dez/2026):** em fundo claro, todo rosa passa a ser o `#A4506A` (contraste ≈5,1:1 no creme, contra 2,6:1 do `#D9829B`). Já aplicado no Sobre nós, Por que em casa e Serviços (estado padrão); as demais seções claras (Consulta, Dúvidas e o que estiver dentro de cartões brancos, como os nomes dos recados) mudam quando passarem pelo polimento. Seção nova já nasce com o `#A4506A`.
 
 ### 2.2 Regras
 
@@ -87,26 +87,26 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 - **Figtree**: todo o resto (texto, botões, formulário). Corpo 17px no desktop, nunca abaixo de 16px no celular.
 - Acentos e ç: os dois arquivos usam o subconjunto `latin`, que já cobre o português.
 - Eyebrows: Figtree 13px, caixa alta, espaçamento 0.14em, sempre em rosa `#D9829B` (componente `Eyebrow`).
-- Itálico em rosa: só na última linha dos títulos da abertura e do fechamento.
+- Itálico em rosa: na última linha dos títulos display da abertura, da seção **Por que em casa** (*"Em casa, ele se mostra."*) e do fechamento.
 
 ---
 
 ## 4. Componentes
 
 ### Cabeçalho fixo (`site-header.tsx`)
-- Sobre a abertura: faixa petróleo, logo oficial (`logo-medicina-felina.png`) em branco e botão **Agendar** branco.
-- Depois da abertura: fundo transparente, logo na cor original e botão petróleo. Sobre as outras faixas
-  petróleo (`data-surface="dark"`), logo e botão voltam a ficar brancos.
-- Celular: o botão do cabeçalho não aparece; a barra de baixo (WhatsApp + Agendar) só entra depois da abertura.
-  A abertura no celular mostra no máximo 2 botões.
+- Barra editorial sólida adaptativa: acompanha a seção abaixo (`bg-petrol-deep` com logo branca e botão **Agendar** branco sobre a abertura e demais faixas `data-surface="dark"`; `bg-cream` com logo na cor original e botão petróleo nas faixas claras), evitando sobreposição com títulos ao rolar.
+- Desktop (`>= lg`): links de navegação das seções (`Sobre`, `Em casa`, `Consulta`, `Depoimentos`, `Serviços`, `Dúvidas`) com sublinhado rosa acompanhando a seção ativa (scroll-spy) + linha fina de progresso de leitura (`2px`) na borda inferior.
+- Celular/tablet (`< lg`): botão **Seções** no topo direito abre uma gaveta lateral (`Sheet`) com os capítulos numerados (`01–07`); abaixo de `sm`, o botão **Agendar** do cabeçalho some e a barra de baixo (`WhatsApp + Agendar`) entra depois da abertura. A abertura no celular mostra no máximo 2 CTAs principais.
 
 ### Botões
 - Sempre em pílula: `buttonVariants({ size: "pill" | "pill-sm" | "pill-lg" })`.
 - Variantes: `default` (petróleo), `outline-brand`, `light` (sobre o escuro), `outline-light`.
+- Efeito interativo: preenchimento deslizante de baixo para cima via `::before` em `380ms` (`cubic-bezier(0.22, 1, 0.36, 1)`), respeitando `prefers-reduced-motion`.
 - No máximo 1 botão cheio e 1 de contorno por bloco.
 
 ### Cartões
 - Branco, cantos 24–32px, sombra suave `shadow-soft` (tingida de petróleo) ou anel `ring-petrol/8`.
+- Cartões interativos (Serviços, Sobre nós, Depoimentos e etapas/opções do Agendamento) invertem para petróleo escuro `#183240` com texto creme e realce rosa `#D9829B` no hover, foco ou seleção.
 - Só quando agrupam algo de verdade (ficha, recados, serviço, profissional). Listas informativas usam linhas finas de 1px.
 
 ### Retratos
@@ -116,10 +116,10 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 
 ### Seções
 - **Sobre nós**: polaroid das duas + um cartão para cada uma com avatar redondo e assinatura (nome e cargo), bio alinhada à esquerda; citação com linha petróleo.
-- **Por que em casa**: foto grande de um gato tranquilo em casa de um lado; do outro, título, os 4 motivos com ícone rosa e o botão branco.
+- **Por que em casa** (`#veterinaria`): manchete display em Fraunces (*"Na clínica, ele se defende. / Em casa, ele se mostra."* em itálico rosa) abrindo o contraste em 2 colunas — à esquerda, bloco contido sobre o petróleo com as 4 dores na clínica comum (`XIcon`) e frase de fechamento na base; à direita, cartão branco elevado com foto dos gatos no sofá (`gatos-sofa.jpg`, enquadramento `object-[center_35%]`), selo de `Check`, os 4 benefícios em casa e botão `Agendar consulta em casa`.
 - **Consulta em casa**: foto fixa + etapas que rolam, números em petróleo (validar o texto com a Dra. Gabriella).
 - **Depoimentos**: "celular" branco com os recados em balões creme (`sand`), nomes e ícone em petróleo, como chegam pelo WhatsApp.
-- **Serviços**: mosaico. Consulta clínica em cartão petróleo grande com foto; demais em cartões brancos com ícone petróleo; consultoria online em faixa larga. Cada cartão abre a ficha com o serviço já marcado.
+- **Serviços** (`#servicos`): estrutura em 3 andares (Rota D). Consulta clínica no topo (imagem sobreposta com véu petróleo no celular; banner em 2 colunas com foto à direita no desktop), 6 serviços presenciais em grade `3×2` e Consultoria online em faixa cheia. Os cartões brancos mantêm cápsula `sand` + `#A4506A` e invertem para `#183240` com `#D9829B` no hover, foco, clique ou serviço selecionado (`data-selected`). Cada cartão abre a ficha com o serviço já marcado.
 - **Agendamento**: ficha branca em 3 etapas sobre o petróleo; à esquerda, os passos (etapa atual em rosa) e o link do WhatsApp. Na ficha, a opção marcada fica em petróleo bem suave.
 - **Dúvidas**: acordeão com linhas finas.
 - **Fechamento + rodapé** (`site-footer.tsx`): espelho da abertura. Título pequeno "Pronto para agendar?", título gigante em 3 linhas com a última em itálico rosa, linha fina, texto + os dois botões; embaixo, a logo oficial em branco (a mesma do cabeçalho), contatos, horários e créditos.
@@ -142,15 +142,15 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 
 - Suave e curto (200–700ms), curva `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Animar só `transform`, `opacity`, cor e filtro.
-- Exemplos: seta do serviço desliza 4px, polaroid desentorta no hover, cabeçalho troca de cor ao sair da abertura.
-- Entrada ao rolar: `<Reveal />` dentro da seção + atributo `data-reveal` nos blocos (fade + subida de 24px em 0,7s quando entram na tela; atraso opcional com `--reveal-delay`). O que já está visível ao carregar não anima; sem JS ou com `prefers-reduced-motion`, tudo aparece pronto. Hoje só no Sobre nós.
+- Exemplos: preenchimento deslizante dos botões, inversão para `#183240` nos cartões interativos, seta do serviço desliza 4px, polaroid desentorta no hover, sublinhado scroll-spy + barra de progresso e troca de superfície do cabeçalho conforme a seção.
+- Entrada ao rolar: `<Reveal />` dentro da seção + atributo `data-reveal` nos blocos (fade + subida de 24px em 0,7s quando entram na tela; atraso opcional com `--reveal-delay`). O que já está visível ao carregar não anima; sem JS ou com `prefers-reduced-motion`, tudo aparece pronto (nunca colocar transição de hover no mesmo elemento de `data-reveal`). Ativo em Sobre nós, Por que em casa e Serviços.
 
 ---
 
 ## 7. Nunca fazer
 
 - Fundos de seção em rosa bebê, azul bebê, areia ou um segundo tom de petróleo.
-- Rosa em botões, fundos de seção, molduras ou hover. Rosa bebê em qualquer lugar.
+- Rosa como preenchimento de botões, fundo de seção ou moldura de retrato. Rosa bebê em qualquer lugar. (Em cartões escuros ou invertidos para `#183240` no hover/seleção, `#D9829B` entra apenas em ícones, setas e numeração.)
 - Repetir no fechamento a mensagem da abertura: o fechamento convida, não repete.
 - Padrão ilustrado de gatos (retirado a pedido do dono, dez/2026).
 - Emojis como ícones, gradientes decorativos, glassmorphism, cards demais.

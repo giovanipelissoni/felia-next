@@ -51,6 +51,13 @@ export function ChooseServiceButton({
   service,
   ...props
 }: Omit<React.ComponentProps<"button">, "onClick" | "type"> & { service: ServiceId }) {
-  const { chooseService } = useBooking();
-  return <button type="button" onClick={() => chooseService(service)} {...props} />;
+  const { service: selected, chooseService } = useBooking();
+  return (
+    <button
+      type="button"
+      data-selected={selected === service ? "" : undefined}
+      onClick={() => chooseService(service)}
+      {...props}
+    />
+  );
 }

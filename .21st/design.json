@@ -188,6 +188,49 @@
       ],
       "references": [],
       "notes": "Comparado em /boxes (#a, #b, #c, rota já removida). Aplicado em src/components/deploy/services.tsx, about.tsx (com wrapper data-reveal separado da transição de hover), testimonials.tsx (balões de recado), booking/ui.tsx (Chip) e booking/booking-wizard.tsx (opções de serviço)."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Nossos serviços (#servicos) — nova estrutura",
+      "chosen": "Rota D · 3 andares (desktop) + destaque com foto sobreposta (mobile), boxes brancas invertendo para petróleo no hover/clique (src/components/deploy/services.tsx)",
+      "discarded": [
+        "Rota A · Mosaico 4 colunas com boxes petróleo por padrão",
+        "Rota B · Editorial com destaque fixo + catálogo numerado (@ibrandify/editorial-service-list)",
+        "Rota C · 3 andares com boxes petróleo por padrão e opacidade nos vizinhos"
+      ],
+      "references": [
+        "https://21st.dev/@uilayout.contact/components/feature-bento"
+      ],
+      "notes": "Comparado em /servicos/a, b, c e d (rotas já removidas). Andar 1 (Consulta clínica) usa foto sobreposta clean no mobile (< lg) e banner 2 colunas com foto limpa à direita no desktop (>= lg). Andar 2 (6 serviços presenciais) em grade 3×2 com anatomia completa em todos os tamanhos (cápsula de ícone, número 02–07, título, descrição, divisória e CTA 'Selecionar serviço →'). Andar 3 (Consultoria online) em faixa cheia. Fundo branco padrão seguindo DESIGN.md, invertendo para #183240 + #D9829B apenas no hover, foco, clique ou serviço selecionado (data-selected em ChooseServiceButton), sem escurecer vizinhos."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Navegação das seções no cabeçalho (site-header.tsx)",
+      "chosen": "B · Barra editorial sólida adaptativa + sublinhado rosa + linha de progresso de leitura + gaveta lateral no mobile (src/components/deploy/site-header.tsx)",
+      "discarded": [
+        "A · Cápsula pílula central flutuante (@diarmuradi/header-2)",
+        "C · Trilho lateral de capítulos à direita (@aloksivastava1025/cue-scrollspy-line-navigation)"
+      ],
+      "references": [
+        "https://21st.dev/@laziekiki/components/morphing-scroll-navbar",
+        "https://21st.dev/community/sites?site=www.vellum.ai&section=01-section"
+      ],
+      "notes": "Comparado em /navegacao/a, b e c com a página completa (rotas já removidas). Cabeçalho sólido que alterna entre bg-petrol-deep (faixas escuras) e bg-cream (faixas claras), eliminando sobreposição de logo com títulos. Links desktop: Sobre, Em casa, Consulta, Depoimentos, Serviços e Dúvidas com scroll-spy e linha de progresso de 2px na base. Mobile/tablet: botão Seções abrindo Sheet lateral numerado (01–07) mantendo o MobileDock inferior."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Por que atender o seu gato em casa? (#veterinaria) — nova estrutura dor × benefício",
+      "chosen": "Rota A · Contraste lado a lado (Na clínica comum × Em casa, com a FELIA) com polimento /impeccable polish (src/components/deploy/vet-at-home.tsx)",
+      "discarded": [
+        "Rota B · Tabela comparativa de 4 frentes",
+        "Rota C · Narrativa editorial com 4 pares dor → solução",
+        "Anterior: foto grande ao lado de 4 motivos simples sem explicitar as dores da clínica"
+      ],
+      "references": [
+        "https://21st.dev/@mohammadshehadeh/components/comparison-03",
+        "https://21st.dev/@olewandowski1/components/comparison-2"
+      ],
+      "notes": "Comparado em /veterinaria/a, b e c (rotas já removidas). Título editorial em Fraunces display ('Na clínica, ele se defende. Em casa, ele se mostra.' com itálico rosa). Coluna esquerda escura lista 4 dores da clínica comum com contraste WCAG AA (sem line-through) e frase de fechamento na base (vetAtHomeUi.clinicClosing); coluna direita branca elevada traz a foto gatos-sofa.jpg com enquadramento seguro para as orelhas (aspect-[16/9] sm:aspect-[2/1] + object-[center_35%]), os 4 benefícios em casa, ícone Check alinhado no topo direito em mobile e desktop (flex sem wrap + min-w-0) e CTA de agendamento de Consulta Clínica Domiciliar."
     }
   ]
 }

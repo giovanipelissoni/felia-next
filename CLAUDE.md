@@ -16,9 +16,9 @@ Objetivo da página: levar o tutor a enviar a ficha de pré-agendamento pelo Wha
 - Número do WhatsApp: `WHATSAPP_NUMBER` em `src/content/site.ts` ((11) 94762-6501). Use sempre `whatsappLink()`: o link curto `wa.me/message/...` não leva a ficha preenchida.
 - Fotos das profissionais e da dupla: `src/assets/` e o mapa `photos`/`duoPhoto` em `src/components/deploy/team-photo.tsx`. Sobre nós: `src/components/deploy/about.tsx` (polaroid da dupla + cartões com avatar redondo). Não usar `mix-blend-multiply` nas fotos: deixa a pele rosada.
 - Página: `src/app/page.tsx` monta `MesclaShell` (`src/components/deploy/mescla-shell.tsx`): abertura petróleo + seções em `src/components/deploy/*`.
-- Cabeçalho fixo e barra do celular (WhatsApp + Agendar): `src/components/deploy/site-header.tsx`. Sobre a abertura: petróleo com logo branca; depois: fundo transparente, logo e botão petróleo.
+- Cabeçalho fixo e barra do celular (WhatsApp + Agendar): `src/components/deploy/site-header.tsx`. Barra editorial sólida adaptativa (`bg-petrol-deep` nas faixas `data-surface="dark"`, `bg-cream` nas claras), navegação desktop com scroll-spy + linha de progresso de `2px`, gaveta lateral `Seções` no mobile/tablet e barra inferior depois da abertura.
 - Agendamento (ficha em 3 etapas): `src/components/deploy/booking/*`. Estado compartilhado (serviço e bairro escolhidos): `src/components/booking-context.tsx`.
-- Decisões de layout tomadas com o 21st: `.21st/design.json`. Versões antigas e rascunhos (/poster, /conversa, /visita): branch `backup/mescla`.
+- Documentação de produto e decisões visuais: `PRODUCT.md`, `DESIGN.md` e `.21st/design.json`. Versões antigas e rascunhos (/poster, /conversa, /visita): branch `backup/mescla`.
 
 ## Identidade visual (arquivos oficiais no Canva)
 - Cores: petróleo `#28536B`, rosa `#D9829B`, blush `#FFDDE5`, água `#A8DADC`, fundo `#FAF9F6`.

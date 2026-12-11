@@ -76,9 +76,23 @@ export const aboutUi = {
 export const vetAtHomeUi = {
   eyebrow: "Veterinária a domicílio",
   title: "Por que atender o seu gato em casa?",
+  displayLead: "Na clínica, ele se defende.",
+  displayAccent: "Em casa, ele se mostra.",
   lead: "Porque ele é atendido de acordo com as necessidades dele, no lugar onde se sente mais seguro, sem traumas desnecessários.",
+  clinicTitle: "Na clínica comum",
+  clinicSubtitle: "O que gera estresse antes e durante o exame",
+  clinicClosing: "Em casa, eliminamos cada uma dessas barreiras antes mesmo do exame começar.",
+  homeTitle: "Em casa, com a FELIA",
+  homeSubtitle: "Medicina felina no lugar onde ele se sente seguro",
   cta: "Agendar consulta em casa",
 } as const;
+
+export const clinicPains = [
+  { title: "Caixa de transporte e trânsito", text: "Luta para colocar o gato na caixa, estresse no carro e medo antes mesmo de chegar." },
+  { title: "Sala de espera com latidos e cheiros", text: "Contato com cães, outros animais e cheiros desconhecidos que colocam o felino em alerta." },
+  { title: "Estresse que mascara o quadro real", text: "Assustado, o gato esconde dor, trava na mesa e pode ter alterações em exames por estresse." },
+  { title: "Consulta corrida fora da rotina", text: "Pouco tempo na mesa clínica, sem enxergar onde ele dorme, come ou usa a caixa de areia." },
+] as const;
 
 export const reasons = [
   { title: "Sem caixa de transporte", text: "Nada de trânsito nem caixa. A consulta acontece no território dele, onde ele dita o ritmo." },
