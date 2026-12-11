@@ -27,13 +27,16 @@ Editorial e com respiro, sem cara de "template de pet shop".
 | `petrol-deep` | `#183240` | **Fundo escuro único** (abertura, faixas escuras, rodapé) |
 | `cream` | `#FAF9F6` | **Fundo claro padrão** das seções |
 | `white` | `#FFFFFF` | **Só dentro de cartões** (ficha, recados, serviços, Sobre nós) |
-| `rose` | `#D9829B` | **Rótulos e assinatura**, em qualquer fundo: eyebrows (inclusive o da abertura), cargos das profissionais, "Etapa X de 5", "Campos com *…", link "Chame no WhatsApp", títulos do rodapé, etapa atual da ficha, nomes e cabeçalho da conversa dos Depoimentos, ícones e setas dos Serviços e o itálico dos títulos da abertura e do fechamento |
+| `rose-text` | `#A4506A` | **Rosa da marca em fundo claro** (creme e branco): eyebrows, cargos, legendas, links, nomes e ícones. Substitui o `#D9829B` nesses fundos (regra de dez/2026) |
+| `rose` | `#D9829B` | **Rosa da marca em fundo petróleo**: eyebrows das faixas escuras, títulos do rodapé, etapa atual da ficha, o itálico dos títulos da abertura e do fechamento. No petróleo o `#A4506A` some (≈2,4:1), por isso o claro fica só ali |
 | `petrol` | `#28536B` | **Destaque em fundo claro**: botões, números da consulta, citação, anel dos avatares |
 | `aqua` | `#A8DADC` | Fora de uso como destaque |
 | `sand` | `#F3F0EA` | Detalhe neutro dentro de cartões (balões dos recados). Nunca fundo de seção |
 | `ink` / `ink-soft` | `#1D3442` / `#536977` | Texto principal e secundário em fundo claro |
 
-`blush`, `blush-soft`, `rose-text` e `aqua-soft` continuam no `globals.css` mas estão **fora de uso**.
+`blush`, `blush-soft` e `aqua-soft` continuam no `globals.css` mas estão **fora de uso**.
+
+**Rosa escuro como regra (dez/2026):** em fundo claro, todo rosa passa a ser o `#A4506A` (contraste ≈5,1:1 no creme, contra 2,6:1 do `#D9829B`). Já aplicado no Sobre nós; as demais seções claras (Consulta, Serviços, Dúvidas e o que estiver dentro de cartões brancos, como os nomes dos recados) mudam quando passarem pelo polimento. Seção nova já nasce com o `#A4506A`.
 
 ### 2.2 Regras
 
@@ -41,10 +44,10 @@ Editorial e com respiro, sem cara de "template de pet shop".
 2. **Um petróleo escuro só** (`#183240`). Não criar outro tom de petróleo para fundo.
 3. **Alternar escuro e claro.** Duas seções vizinhas não repetem o mesmo fundo.
 4. **Branco só em cartões**, nunca como fundo de seção.
-5. **Rosa `#D9829B` = cor de destaque da marca**: rótulos (títulos pequenos, cargos, legendas), ícones de serviço e o itálico dos títulos gigantes, em qualquer fundo. Não usar rosa em botões, fundos de seção ou molduras.
+5. **Rosa = cor de destaque da marca**: rótulos (títulos pequenos, cargos, legendas), ícones de serviço e o itálico dos títulos gigantes. **Em fundo claro, `#A4506A`; em fundo petróleo, `#D9829B`.** Não usar rosa em botões, fundos de seção ou molduras.
 6. **Botões e links de ação em petróleo `#28536B`** (fundo claro) ou brancos (fundo petróleo). Rosa bebê (`blush`) fora de uso.
 7. Sobre o petróleo: títulos e números em branco, texto em `white/80`, eyebrow em rosa, botão `light`.
-8. **Contraste:** o rosa `#D9829B` sobre o creme tem contraste baixo (≈2,6:1, abaixo do mínimo de 4,5:1 para texto pequeno). Foi escolha do dono para os rótulos; se precisar de mais leitura em fundo claro, a alternativa é o `rose-text` `#A4506A`.
+8. **Contraste:** texto pequeno precisa de 4,5:1. Por isso o rosa claro `#D9829B` não é usado em fundo claro (2,6:1); lá vale o `#A4506A`.
 9. Sem gradientes decorativos, glassmorphism, sombras pesadas ou preto puro.
 
 ### 2.3 Ordem das seções
@@ -128,6 +131,7 @@ Toda faixa petróleo leva `data-surface="dark"`: é assim que o cabeçalho sabe 
 - Suave e curto (200–700ms), curva `cubic-bezier(0.22, 1, 0.36, 1)`.
 - Animar só `transform`, `opacity`, cor e filtro.
 - Exemplos: seta do serviço desliza 4px, polaroid desentorta no hover, cabeçalho troca de cor ao sair da abertura.
+- Entrada ao rolar: `<Reveal />` dentro da seção + atributo `data-reveal` nos blocos (fade + subida de 24px em 0,7s quando entram na tela; atraso opcional com `--reveal-delay`). O que já está visível ao carregar não anima; sem JS ou com `prefers-reduced-motion`, tudo aparece pronto. Hoje só no Sobre nós.
 
 ---
 

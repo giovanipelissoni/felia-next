@@ -69,6 +69,7 @@ export const aboutUi = {
   title: "Duas profissionais, um só cuidado.",
   lead: "A FELIA leva a medicina felina até a sua casa, com duas profissionais dedicadas só a gatos: uma médica veterinária especializada e uma pós-graduanda em medicina felina.",
   quote: "Seu gato atendido por quem realmente entende de saúde felina, no lugar onde ele se sente seguro.",
+  duoCaption: "Dra. Gabriella e Giovana",
 } as const;
 
 /** Seção "Por que atender o seu gato em casa?" (src/components/deploy/vet-at-home.tsx). */
@@ -95,6 +96,8 @@ export const consultation = {
   title: "Do toque da campainha ao plano de cuidados.",
   lead: "Cada etapa respeita o ritmo do seu gato. É assim que a Dra. Gabriella conduz a consulta na sua casa.",
   cta: "Agendar consulta em casa",
+  /** Fotos que se alternam ao lado das etapas (a segunda é decorativa na troca). */
+  photoAlts: ["Gato tranquilo numa poltrona clara, em casa", "Gato laranja e branco descansando numa manta perto da janela"],
   steps: [
     {
       short: "Chegada",

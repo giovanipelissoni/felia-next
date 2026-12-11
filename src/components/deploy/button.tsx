@@ -20,9 +20,12 @@ const buttonVariants = cva(
         // FELIA
         "outline-brand":
           "border-primary text-primary hover:bg-primary hover:text-primary-foreground",
-        light: "bg-white text-petrol-deep hover:bg-cream",
+        // light e outline-light ficam sobre o petróleo: o foco é um contorno branco (o anel
+        // petróleo padrão some no fundo escuro).
+        light:
+          "bg-white text-petrol-deep hover:bg-cream focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-white",
         "outline-light":
-          "border-white/60 text-white hover:border-white hover:bg-white/10",
+          "border-white/60 text-white hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-white",
       },
       size: {
         // O arredondado fica em cada tamanho (e não na base) para a pílula não perder para o rounded-lg.

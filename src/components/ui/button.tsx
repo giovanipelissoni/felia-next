@@ -20,9 +20,11 @@ const buttonVariants = cva(
         // FELIA
         "outline-brand":
           "border-primary text-primary hover:bg-primary hover:text-primary-foreground",
-        light: "bg-cream text-petrol-deep hover:bg-white",
+        // light e outline-light ficam sobre o petróleo: foco em contorno claro, visível no escuro.
+        light:
+          "bg-cream text-petrol-deep hover:bg-white focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-cream",
         "outline-light":
-          "border-cream/45 text-cream hover:border-cream hover:bg-cream/10",
+          "border-cream/45 text-cream hover:border-cream hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-cream",
       },
       size: {
         default:

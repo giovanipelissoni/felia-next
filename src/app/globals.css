@@ -130,6 +130,24 @@
   }
 }
 
+/*
+  Entrada ao rolar (componente <Reveal /> + atributo data-reveal): fade + subida de 24px
+  quando o elemento entra na tela. Só esconde depois que o JS marcou a seção como pronta
+  (data-reveal-ready), e nunca para quem pediu menos movimento.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-ready] [data-reveal] {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal-ready] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
 /* Seções abaixo da abertura: fonte Cormorant. As cores vêm de :root (um petróleo só). */
 .felia-deploy {
   --font-instrument-serif: var(--font-cormorant), Georgia;
