@@ -15,7 +15,7 @@ export function Faq() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-petrol underline underline-offset-4"
+              className="font-medium text-rose underline underline-offset-4"
             >
               Chame no WhatsApp
             </a>

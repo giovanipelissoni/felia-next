@@ -70,7 +70,7 @@ export function Services() {
               />
               <span aria-hidden className="absolute inset-0 -z-10 bg-petrol-deep/45" />
               <span className="mb-auto inline-flex w-fit items-center gap-2 rounded-full bg-cream/15 px-3 py-1.5 text-[13px] font-medium">
-                <FeaturedIcon aria-hidden strokeWidth={1.5} className="size-4" />
+                <FeaturedIcon aria-hidden strokeWidth={1.5} className="size-4 text-rose" />
                 {servicesUi.featuredBadge}
               </span>
               <strong className="block font-serif text-[clamp(2rem,1.6rem+1.6vw,2.75rem)] leading-[1.05] font-semibold">
@@ -93,10 +93,10 @@ export function Services() {
                   className="group flex h-full w-full flex-col rounded-[24px] bg-white p-5 text-left ring-1 ring-petrol/8 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 sm:min-h-[200px] sm:p-6"
                 >
                   <span className="flex items-start justify-between">
-                    <Icon aria-hidden strokeWidth={1.5} className="size-7 text-petrol" />
+                    <Icon aria-hidden strokeWidth={1.5} className="size-7 text-rose" />
                     <ArrowRightIcon
                       aria-hidden
-                      className="size-4 text-petrol transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+                      className="size-4 text-rose transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
                     />
                   </span>
                   <strong className="mt-auto block pt-4 font-serif text-[22px] leading-tight font-semibold text-petrol-deep sm:pt-6">
@@ -113,7 +113,7 @@ export function Services() {
               service={last.id}
               className="group flex h-full w-full flex-col gap-4 rounded-[24px] bg-white p-5 ring-1 ring-petrol/8 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 sm:flex-row sm:items-center sm:gap-5 sm:p-6"
             >
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-cream text-petrol">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-cream text-rose">
                 <LastIcon aria-hidden strokeWidth={1.5} className="size-6" />
               </span>
               <span className="flex-1">
@@ -124,7 +124,7 @@ export function Services() {
               </span>
               <ArrowRightIcon
                 aria-hidden
-                className="size-5 shrink-0 text-petrol transition-transform group-hover:translate-x-1 max-sm:hidden"
+                className="size-5 shrink-0 text-rose transition-transform group-hover:translate-x-1 max-sm:hidden"
               />
             </ChooseServiceButton>
           </li>

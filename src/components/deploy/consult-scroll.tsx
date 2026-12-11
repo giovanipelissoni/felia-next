@@ -68,8 +68,8 @@ export function ConsultScroll() {
                 />
               ))}
             </div>
-            <p className="mt-3 text-[14px] text-ink-soft">
-              Etapa {active + 1} de {steps.length} · <span className="text-petrol-deep">{steps[active].short}</span>
+            <p className="mt-3 text-[14px] text-rose">
+              Etapa {active + 1} de {steps.length} · <span className="font-medium">{steps[active].short}</span>
             </p>
           </div>
         </div>

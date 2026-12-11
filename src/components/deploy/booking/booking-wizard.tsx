@@ -57,7 +57,7 @@ export function BookingWizard() {
     <Section id="agendamento" data-surface="dark" className="bg-petrol-deep text-white">
       <Container className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-24">
-          <Eyebrow tone="aqua">{bookingUi.eyebrow}</Eyebrow>
+          <Eyebrow>{bookingUi.eyebrow}</Eyebrow>
           <SectionTitle className="text-white">{bookingUi.title}</SectionTitle>
           <SectionLead className="text-white/80">{bookingUi.lead}</SectionLead>
 
@@ -81,7 +81,7 @@ export function BookingWizard() {
                       done
                         ? "bg-white text-petrol-deep"
                         : current
-                          ? "bg-aqua text-petrol-deep"
+                          ? "bg-rose text-white"
                           : "text-white ring-1 ring-white/35",
                     )}
                   >
@@ -121,7 +121,7 @@ export function BookingWizard() {
               <div>
                 <div className="flex items-center justify-between text-[13px] font-medium text-ink-soft">
                   <span>Etapa {step + 1} de 3</span>
-                  <span>{bookingUi.required}</span>
+                  <span className="text-rose">{bookingUi.required}</span>
                 </div>
                 <div className="mt-2.5 flex gap-1.5" aria-hidden>
                   {[0, 1, 2].map((i) => (

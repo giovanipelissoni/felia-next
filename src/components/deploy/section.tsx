@@ -8,19 +8,11 @@ export function Section({ className, ...props }: React.ComponentProps<"section">
   return <section className={cn("py-[clamp(72px,8vw,120px)]", className)} {...props} />;
 }
 
-export function Eyebrow({
-  tone = "petrol",
-  className,
-  ...props
-}: React.ComponentProps<"p"> & { tone?: "petrol" | "aqua" }) {
+/** Título pequeno acima do título da seção. Sempre em rosa #D9829B, em fundo claro ou petróleo. */
+export function Eyebrow({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn(
-        "mb-3.5 text-[13px] font-semibold tracking-[0.14em] uppercase",
-        // petrol: fundos claros · aqua: fundos petróleo
-        tone === "petrol" ? "text-petrol" : "text-aqua",
-        className,
-      )}
+      className={cn("mb-3.5 text-[13px] font-semibold tracking-[0.14em] text-rose uppercase", className)}
       {...props}
     />
   );

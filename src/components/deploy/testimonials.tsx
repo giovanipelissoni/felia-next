@@ -17,7 +17,7 @@ export function Testimonials() {
     <Section id="depoimentos" data-surface="dark" className="bg-petrol-deep text-white">
       <Container className="grid items-center gap-[clamp(40px,6vw,96px)] lg:grid-cols-[0.85fr_1.15fr]">
         <header>
-          <Eyebrow tone="aqua">{testimonialsCopy.eyebrow}</Eyebrow>
+          <Eyebrow>{testimonialsCopy.eyebrow}</Eyebrow>
           <SectionTitle className="text-white">{testimonialsCopy.title}</SectionTitle>
           <SectionLead className="text-white/80">{testimonialsCopy.lead}</SectionLead>
           <ChooseServiceButton
@@ -30,11 +30,11 @@ export function Testimonials() {
 
         <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[32px] bg-white text-ink shadow-soft">
           <div className="flex items-center gap-3 border-b px-5 py-4">
-            <span className="grid size-10 place-items-center rounded-full bg-petrol text-white" aria-hidden>
+            <span className="grid size-10 place-items-center rounded-full bg-rose text-white" aria-hidden>
               <MessageCircleHeartIcon className="size-5" strokeWidth={1.5} />
             </span>
             <p className="leading-tight">
-              <strong className="block font-semibold text-petrol-deep">FELIA</strong>
+              <strong className="block font-semibold text-rose">FELIA</strong>
               <span className="text-sm text-ink-soft">{testimonialsCopy.chatHeader}</span>
             </p>
           </div>
@@ -44,7 +44,7 @@ export function Testimonials() {
               <li key={t.quote}>
                 <figure>
                   <figcaption className="mb-1.5 ml-3 text-[13px] text-ink-soft">
-                    <strong className="font-semibold text-petrol">{t.name}</strong> · {t.detail}
+                    <strong className="font-semibold text-rose">{t.name}</strong> · {t.detail}
                   </figcaption>
                   <blockquote className="rounded-[20px] rounded-tl-[6px] bg-sand px-5 py-4 text-[16px] leading-[1.55] text-ink">
                     {t.quote}

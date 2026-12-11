@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  */
 const photos: Record<string, { src: StaticImageData; alt: string; cutout?: StaticImageData }> = {
   GP: { src: draGabriella, alt: "Dra. Gabriella Paiva sorrindo com um gato siamês no colo" },
-  GM: { src: giovana, alt: "Giovana Madureira sorrindo, de óculos e pijama cirúrgico verde" },
+  GM: { src: giovana, alt: "Giovana Madureira sorrindo, de óculos e pijama cirúrgico verde, com um gato rajado no ombro" },
 };
 
 /** Foto das duas juntas (tratada: recorte, luz e cor). Trocar pela versão retocada quando chegar. */

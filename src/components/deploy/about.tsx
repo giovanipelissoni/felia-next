@@ -39,13 +39,18 @@ export function About() {
             <article key={person.name} className="rounded-[28px] bg-white p-[clamp(24px,3vw,40px)] shadow-soft">
               <div className="flex items-center gap-4">
                 <div className="relative size-[88px] shrink-0 overflow-hidden rounded-full bg-sand ring-2 ring-petrol ring-offset-4 ring-offset-white">
-                  <TeamPhoto initials={person.initials} sizes="88px" monogramClassName="text-[28px]" />
+                  <TeamPhoto
+                    initials={person.initials}
+                    sizes="88px"
+                    monogramClassName="text-[28px]"
+                    imageClassName="object-[center_20%]"
+                  />
                 </div>
                 <div>
                   <h3 className="font-serif text-[clamp(1.75rem,1.5rem+0.8vw,2.1rem)] leading-tight font-semibold text-petrol-deep">
                     {person.name}
                   </h3>
-                  <p className="mt-1 text-[13px] font-semibold tracking-[0.08em] text-petrol uppercase">{person.role}</p>
+                  <p className="mt-1 text-[13px] font-semibold tracking-[0.08em] text-rose uppercase">{person.role}</p>
                 </div>
               </div>
               <p className="mt-6 border-t pt-6 text-[15.5px] leading-[1.65] text-ink-soft">{person.bio}</p>

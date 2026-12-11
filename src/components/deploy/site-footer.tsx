@@ -26,7 +26,7 @@ export async function SiteFooter() {
   return (
     <footer data-surface="dark" className="bg-petrol-deep pt-[clamp(80px,10vw,140px)] pb-7 text-cream max-sm:pb-28">
       <div className={wrap}>
-        <p className="mb-5 text-[13px] font-medium tracking-[0.18em] text-aqua uppercase">{closingUi.kicker}</p>
+        <p className="mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">{closingUi.kicker}</p>
         <h2 className="font-serif text-[clamp(3rem,1.4rem+7vw,8.5rem)] leading-[0.92] font-normal tracking-[-0.02em]">
           {closingUi.titleLines.map((line, i) => (
             <span key={line} className={cn("block", i === closingUi.titleLines.length - 1 && "text-rose italic")}>
@@ -98,7 +98,7 @@ export async function SiteFooter() {
 function FooterList({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="mb-3 text-[13px] font-medium tracking-[0.18em] text-aqua uppercase">{title}</h3>
+      <h3 className="mb-3 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">{title}</h3>
       <ul className="grid gap-2 text-[16px]">{children}</ul>
     </div>
   );

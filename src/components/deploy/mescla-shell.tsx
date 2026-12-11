@@ -64,7 +64,7 @@ function PosterHero() {
       className="relative isolate flex min-h-dvh items-end overflow-hidden bg-petrol-deep pt-28 pb-14 text-cream sm:pb-20"
     >
       <div className={wrap}>
-        <p className="mb-5 text-[13px] font-medium tracking-[0.18em] text-aqua uppercase">
+        <p className="mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">
           {poster.heroKicker}
         </p>
         <h1 className="font-serif text-[clamp(3.4rem,1.6rem+9vw,10.5rem)] leading-[0.92] font-normal tracking-[-0.02em]">
