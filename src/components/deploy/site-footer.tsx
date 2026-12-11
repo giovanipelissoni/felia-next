@@ -2,6 +2,7 @@ import Image from "next/image";
 import { cacheLife } from "next/cache";
 import { ArrowRightIcon } from "lucide-react";
 import wordmark from "@/assets/logo-medicina-felina.png";
+import { Reveal } from "@/components/deploy/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { closingUi, EMAIL, INSTAGRAM, poster, WHATSAPP_DISPLAY, whatsappLink } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -26,21 +27,37 @@ export async function SiteFooter() {
   return (
     <footer data-surface="dark" className="bg-petrol-deep pt-[clamp(80px,10vw,140px)] pb-7 text-cream max-sm:pb-28">
       <div className={wrap}>
-        <p className="mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">{closingUi.kicker}</p>
+        {/* Entrada ao rolar, como uma cortina: rótulo, as 3 linhas do título, texto + botões e, por fim, o rodapé. */}
+        <Reveal />
+        <p data-reveal className="mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">{closingUi.kicker}</p>
         <h2 className="font-display text-[clamp(2.65rem,1.25rem+6.15vw,7.5rem)] leading-[0.95] font-light tracking-[-0.025em]">
           {closingUi.titleLines.map((line, i) => (
-            <span key={line} className={cn("block", i === closingUi.titleLines.length - 1 && "text-rose italic")}>
+            <span
+              key={line}
+              data-reveal
+              style={delay(100 + i * 120)}
+              className={cn("block", i === closingUi.titleLines.length - 1 && "text-rose italic")}
+            >
               {line}
             </span>
           ))}
         </h2>
 
-        <div className="mt-10 grid gap-8 border-t border-cream/20 pt-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div
+          data-reveal
+          style={delay(480)}
+          className="mt-10 grid gap-8 border-t border-cream/20 pt-8 md:grid-cols-[1fr_auto] md:items-end"
+        >
           <p className="max-w-[46ch] text-[17px] leading-[1.6] text-cream/80 sm:text-[19px]">{closingUi.text}</p>
           <div className="flex flex-wrap gap-3">
             <a href="#agendamento" className={cn(buttonVariants({ variant: "light", size: "pill-lg" }), "max-sm:w-full")}>
               {poster.heroCta}
-              <ArrowRightIcon aria-hidden strokeWidth={1.5} />
+              {/* Seta desliza 4px no hover, igual à abertura (espelho). */}
+              <ArrowRightIcon
+                aria-hidden
+                strokeWidth={1.5}
+                className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/button:translate-x-1 motion-reduce:transition-none"
+              />
             </a>
             <a
               href={whatsappLink(closingUi.whatsappHello)}
@@ -53,41 +70,47 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-[clamp(64px,8vw,112px)] grid gap-10 border-t border-cream/15 pt-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div
+          data-reveal
+          className="mt-[clamp(64px,8vw,112px)] grid gap-10 border-t border-cream/20 pt-12 md:grid-cols-[1.4fr_1fr_1fr]"
+        >
           <div>
             <Image
               src={wordmark}
-              alt="FELIA Medicina Felina"
+              alt={closingUi.brand}
               sizes="170px"
               className="h-auto w-[150px] brightness-0 invert sm:w-[170px]"
             />
             <p className="mt-4 text-[15px] text-cream/70">{closingUi.tagline}</p>
           </div>
-          <FooterList title="Contato">
+          {/* No celular cada contato ocupa 44px de altura (toque confortável); no computador, lista compacta. */}
+          <FooterList title={closingUi.contactTitle} listClassName="max-sm:gap-0">
             <li>
-              <a className="text-cream hover:underline" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                WhatsApp {WHATSAPP_DISPLAY}
+              <a className={contactLink} href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                {closingUi.whatsappLabel} {WHATSAPP_DISPLAY}
               </a>
             </li>
             <li>
-              <a className="text-cream hover:underline" href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
+              <a className={contactLink} href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer">
                 {INSTAGRAM.handle}
               </a>
             </li>
             <li>
-              <a className="text-cream hover:underline" href={`mailto:${EMAIL}`}>
+              <a className={contactLink} href={`mailto:${EMAIL}`}>
                 {EMAIL}
               </a>
             </li>
           </FooterList>
-          <FooterList title="Horários">
+          <FooterList title={closingUi.hoursTitle}>
             <li className="text-cream">{closingUi.hours[0]}</li>
-            <li className="text-[14px] text-cream/60">{closingUi.hours[1]}</li>
+            <li className="text-[15px] text-cream/60">{closingUi.hours[1]}</li>
           </FooterList>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-cream/15 pt-5 text-[13px] text-cream/60">
-          <p>© {year} FELIA Medicina Felina</p>
+        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-cream/20 pt-5 text-[13px] text-cream/60">
+          <p>
+            © {year} {closingUi.brand}
+          </p>
           <p>{closingUi.credits}</p>
         </div>
       </div>
@@ -95,11 +118,28 @@ export async function SiteFooter() {
   );
 }
 
-function FooterList({ title, children }: { title: string; children: React.ReactNode }) {
+const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
+
+/**
+ * Links de contato: sublinhado leve que se firma no hover; foco em contorno creme (o petróleo
+ * padrão some no fundo escuro); 44px de altura no celular.
+ */
+const contactLink =
+  "inline-flex items-center rounded-sm text-cream underline decoration-cream/30 underline-offset-4 transition-colors hover:decoration-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream focus-visible:outline-solid max-sm:min-h-11";
+
+function FooterList({
+  title,
+  listClassName,
+  children,
+}: {
+  title: string;
+  listClassName?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
       <h3 className="mb-3 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">{title}</h3>
-      <ul className="grid gap-2 text-[16px]">{children}</ul>
+      <ul className={cn("grid gap-2 text-[16px]", listClassName)}>{children}</ul>
     </div>
   );
 }

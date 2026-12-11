@@ -196,6 +196,10 @@ export const poster = {
     "Consultas, vacinas, exames e acompanhamento com olhar clínico, feitos por uma médica veterinária especializada em felinos e uma pós-graduanda em medicina felina.",
   heroCta: "Agendar atendimento",
   heroWhatsapp: "Falar no WhatsApp",
+  /** Mensagem que já vem escrita no WhatsApp ao tocar em "Falar no WhatsApp" da abertura. */
+  heroWhatsappHello: "Olá! Vim pelo site da FELIA e gostaria de tirar algumas dúvidas.",
+  /** Link escondido para quem navega pelo teclado (aparece ao apertar Tab). */
+  skipLink: "Pular para o conteúdo",
 } as const;
 
 /**
@@ -210,6 +214,12 @@ export const closingUi = {
   hours: ["Consultas: segunda a sexta", "Mediante disponibilidade"],
   credits: "M.V. Gabriella Paiva · Giovana Madureira",
   whatsappHello: "Olá! Gostaria de agendar um atendimento para o meu gato.",
+  contactTitle: "Contato",
+  hoursTitle: "Horários",
+  /** Vem antes do número no link de contato: "WhatsApp (11) 94762-6501". */
+  whatsappLabel: "WhatsApp",
+  /** Nome no © e descrição da logo para leitores de tela. */
+  brand: "FELIA Medicina Felina",
 } as const;
 
 /** Textos da seção "Dúvidas frequentes" (src/components/deploy/faq.tsx). As perguntas ficam em `faq`. */

@@ -154,6 +154,47 @@
   }
 }
 
+/*
+  Entrada da abertura (#inicio), ao carregar a página: só CSS, sem depender de JS.
+  `--hero-delay` escalona rótulo, linhas do título, linha fina, texto e botões.
+  As linhas do título partem de opacidade 0.001 (não 0): visualmente igual, mas o navegador
+  já conta o título como pintado e a métrica de carregamento (LCP) não atrasa.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .felia-hero-in {
+    animation: felia-hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+  .felia-hero-line {
+    animation-name: felia-hero-line;
+  }
+  .felia-hero-rule::before {
+    transform-origin: left center;
+    animation: felia-hero-rule 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+}
+
+@keyframes felia-hero-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes felia-hero-line {
+  from {
+    opacity: 0.001;
+    translate: 0 0.28em;
+  }
+}
+
+@keyframes felia-hero-rule {
+  from {
+    scale: 0 1;
+  }
+}
+
 @keyframes felia-step-in {
   from {
     opacity: 0;
