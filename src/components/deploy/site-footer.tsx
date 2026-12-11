@@ -12,8 +12,8 @@ async function getCurrentYear() {
 export async function SiteFooter() {
   const year = await getCurrentYear();
   return (
-    <footer className="bg-petrol-deep pt-16 pb-7 text-[15px] text-white/80 max-sm:pb-28">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer data-surface="dark" className="bg-petrol-deep pb-7 text-[15px] text-white/80 max-sm:pb-28">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-10 border-t border-white/15 px-5 pt-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image src={emblem} alt="FELIA" className="mb-4 h-auto w-[88px] opacity-90 brightness-0 invert" sizes="88px" />
           <p>Medicina felina em casa, em Guarulhos e São Paulo.</p>

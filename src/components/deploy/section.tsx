@@ -9,15 +9,16 @@ export function Section({ className, ...props }: React.ComponentProps<"section">
 }
 
 export function Eyebrow({
-  tone = "rose",
+  tone = "petrol",
   className,
   ...props
-}: React.ComponentProps<"p"> & { tone?: "rose" | "aqua" }) {
+}: React.ComponentProps<"p"> & { tone?: "petrol" | "aqua" }) {
   return (
     <p
       className={cn(
         "mb-3.5 text-[13px] font-semibold tracking-[0.14em] uppercase",
-        tone === "rose" ? "text-rose-text" : "text-aqua",
+        // petrol: fundos claros · aqua: fundos petróleo
+        tone === "petrol" ? "text-petrol" : "text-aqua",
         className,
       )}
       {...props}

@@ -168,6 +168,15 @@ export const testimonials = [
   { quote: "Obrigada Dra. Gabi, você sempre foi muito querida e maravilhosa com meus gatinhos! Sempre muito cuidadosa ao interagir com eles.", name: "Julia", detail: "tutora da Bebel e do Marquinhos, Vila Rio" },
 ] as const;
 
+/** Textos da seção de Depoimentos (as mensagens aparecem como uma conversa). */
+export const testimonialsCopy = {
+  eyebrow: "O que dizem sobre nós",
+  title: "Mensagens que recebemos depois das visitas.",
+  lead: "Recados que os tutores mandaram pelo WhatsApp depois das visitas, do jeito que chegaram.",
+  chatHeader: "Recados dos tutores",
+  cta: "Agendar uma visita",
+} as const;
+
 /** Abertura da página (no estilo "pôster"): petróleo em tela cheia com o título gigante. */
 export const poster = {
   heroKicker: "Medicina felina em casa · Guarulhos e SP",

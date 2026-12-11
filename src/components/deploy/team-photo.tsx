@@ -32,14 +32,17 @@ export function TeamPhoto({
   initials,
   sizes,
   monogramClassName,
+  imageClassName,
 }: {
   initials: string;
   sizes: string;
   monogramClassName?: string;
+  /** Ex.: `object-[center_20%]` para não cortar a cabeça em recortes mais baixos. */
+  imageClassName?: string;
 }) {
   const photo = photos[initials];
   if (photo) {
-    return <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" />;
+    return <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className={cn("object-cover", imageClassName)} />;
   }
   return (
     <span
@@ -90,13 +93,13 @@ export function Portrait({
 }: {
   initials: string;
   shape: PortraitShape;
-  tone: "blush" | "aqua" | "sand";
+  tone: "petrol" | "blush" | "aqua" | "sand";
   sizes: string;
   className?: string;
   monogramClassName?: string;
 }) {
   const photo = photos[initials];
-  const bg = tone === "blush" ? "bg-blush" : tone === "aqua" ? "bg-aqua" : "bg-sand";
+  const bg = { petrol: "bg-petrol", blush: "bg-blush", aqua: "bg-aqua", sand: "bg-sand" }[tone];
   return (
     <div className={cn("relative isolate overflow-hidden", bg, shapeClass[shape], className)}>
       {photo?.cutout ? (

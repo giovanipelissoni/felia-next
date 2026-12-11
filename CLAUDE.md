@@ -23,7 +23,7 @@ Objetivo da página: levar o tutor a enviar a ficha de pré-agendamento pelo Wha
 ## Identidade visual (arquivos oficiais no Canva)
 - Cores: petróleo `#28536B`, rosa `#D9829B`, blush `#FFDDE5`, água `#A8DADC`, fundo `#FAF9F6`.
   Use as classes `petrol`, `petrol-deep`, `rose`, `rose-text`, `blush`, `blush-soft`, `aqua`, `aqua-soft`, `cream`, `sand`, `ink`, `ink-soft`.
-- O rosa `#D9829B` não tem contraste para texto: em texto use `text-rose-text`.
+- Hierarquia de cor (detalhes em `DESIGN.md`): fundos de seção só petróleo `#183240` ou creme, alternando; destaque em petróleo `#28536B` nos fundos claros e água `#A8DADC` nos petróleo; rosa só na abertura.
 - Fontes: Instrument Serif só no título gigante da abertura; Cormorant Garamond nos títulos das seções (`font-serif` dentro de `.felia-deploy`); Outfit no texto (`font-sans`). Tudo via `next/font`.
 - Sem padrão ilustrado de gatos: ele foi retirado do site inteiro a pedido do dono (dez/2026). Use fundos lisos (blush, água, creme, petróleo).
 - Botões em pílula: `buttonVariants({ size: "pill" | "pill-sm" | "pill-lg" })`, variantes `default`, `outline-brand`, `light`, `outline-light`.

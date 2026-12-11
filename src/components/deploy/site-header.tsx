@@ -10,34 +10,57 @@ import { cn } from "@/lib/utils";
 
 const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
 
-/** `true` enquanto o cabeçalho (~90px) está sobre a abertura petróleo (#inicio). */
-function useOverHero() {
+/**
+ * `overHero`: o cabeçalho (~90px) está sobre a abertura (#inicio).
+ * `overDark`: o cabeçalho está sobre qualquer faixa escura (seções com `data-surface="dark"`),
+ * para a logo e o botão ficarem brancos também nas faixas petróleo do meio da página.
+ */
+function useHeaderSurface() {
   const [overHero, setOverHero] = useState(true);
+  const [overDark, setOverDark] = useState(true);
   useEffect(() => {
     const hero = document.getElementById("inicio");
-    if (!hero) return;
     const observer = new IntersectionObserver(([entry]) => setOverHero(entry.isIntersecting), {
       rootMargin: "-90px 0px 0px 0px",
     });
-    observer.observe(hero);
-    return () => observer.disconnect();
+    if (hero) observer.observe(hero);
+
+    const check = () => {
+      // O que está logo abaixo da linha do meio do cabeçalho (ignorando o próprio cabeçalho).
+      const below = document
+        .elementsFromPoint(8, 44)
+        .find((el) => !el.closest("[data-site-header]") && !el.closest("[data-mobile-dock]"));
+      const surface = below?.closest<HTMLElement>("[data-surface]");
+      setOverDark(surface?.dataset.surface === "dark");
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, []);
-  return overHero;
+  return { overHero, overDark };
 }
 
 /**
  * Cabeçalho fixo (opção A · "Troca de cor", escolhida em dez/2026).
  * - Sobre a abertura: faixa petróleo, logo oficial em branco (filtro brightness-0 + invert)
  *   e botão Agendar branco.
- * - Depois dela: fundo transparente, logo na cor original e botão petróleo.
+ * - Depois dela: fundo transparente, logo na cor original e botão petróleo. Sobre as outras
+ *   faixas escuras (`data-surface="dark"`), logo e botão voltam a ficar brancos.
  * - Celular: o botão do cabeçalho não aparece (a abertura já tem os dois botões) e a barra
  *   de baixo (WhatsApp + Agendar) só entra quando a abertura sai da tela.
  */
 export function SiteHeader() {
-  const overHero = useOverHero();
+  const { overHero, overDark } = useHeaderSurface();
+  const light = overHero || overDark;
   return (
     <>
       <header
+        data-site-header
         className={cn(
           "fixed inset-x-0 top-0 z-30 transition-colors duration-300 motion-reduce:transition-none",
           overHero ? "bg-petrol-deep" : "bg-transparent",
@@ -56,14 +79,14 @@ export function SiteHeader() {
               sizes="112px"
               className={cn(
                 "h-auto w-[96px] transition-[filter] duration-300 motion-reduce:transition-none sm:w-[112px]",
-                overHero ? "brightness-0 invert" : "brightness-100 invert-0",
+                light ? "brightness-0 invert" : "brightness-100 invert-0",
               )}
             />
           </a>
           <a
             href="#agendamento"
             className={cn(
-              buttonVariants({ variant: overHero ? "light" : "default", size: "pill-sm" }),
+              buttonVariants({ variant: light ? "light" : "default", size: "pill-sm" }),
               "shadow-soft transition-colors duration-300 max-sm:hidden",
             )}
           >
@@ -81,6 +104,7 @@ export function SiteHeader() {
 function MobileDock({ visible }: { visible: boolean }) {
   return (
     <nav
+      data-mobile-dock
       aria-label="Ações rápidas"
       aria-hidden={!visible}
       inert={!visible}

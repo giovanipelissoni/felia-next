@@ -23,6 +23,7 @@ const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
  * O "Sobre nós" é o modelo Polaroid + vitrine (about.tsx), escolhido em dez/2026.
  * "Nossos serviços" é o Destaque + mosaico (services.tsx), escolhido em dez/2026.
  * Cabeçalho e barra do celular: site-header.tsx (opção A · Troca de cor, dez/2026).
+ * Depoimentos: testimonials.tsx (opção B · Recados recebidos, dez/2026).
  */
 export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
   return (
@@ -61,6 +62,7 @@ function PosterHero() {
   return (
     <section
       id="inicio"
+      data-surface="dark"
       className="relative isolate flex min-h-dvh items-end overflow-hidden bg-petrol-deep pt-28 pb-14 text-cream sm:pb-20"
     >
       <div className={wrap}>

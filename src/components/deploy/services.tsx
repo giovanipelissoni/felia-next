@@ -33,7 +33,6 @@ const serviceIcon: Record<ServiceId, LucideIcon> = {
 const [featured, ...rest] = services;
 const middle = rest.slice(0, -1);
 const last = rest[rest.length - 1];
-const tints = ["bg-blush-soft", "bg-aqua-soft", "bg-white", "bg-aqua-soft", "bg-white", "bg-blush-soft"];
 
 /**
  * Nossos serviços (opção B · "Destaque + mosaico", escolhida em dez/2026): o primeiro
@@ -85,16 +84,13 @@ export function Services() {
             </ChooseServiceButton>
           </li>
 
-          {middle.map((service, i) => {
+          {middle.map((service) => {
             const Icon = serviceIcon[service.id];
             return (
               <li key={service.id}>
                 <ChooseServiceButton
                   service={service.id}
-                  className={cn(
-                    "group flex h-full w-full flex-col rounded-[24px] p-5 text-left ring-1 ring-petrol/8 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 sm:min-h-[200px] sm:p-6",
-                    tints[i],
-                  )}
+                  className="group flex h-full w-full flex-col rounded-[24px] bg-white p-5 text-left ring-1 ring-petrol/8 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 sm:min-h-[200px] sm:p-6"
                 >
                   <span className="flex items-start justify-between">
                     <Icon aria-hidden strokeWidth={1.5} className="size-7 text-petrol" />
@@ -115,7 +111,7 @@ export function Services() {
           <li className="sm:col-span-2">
             <ChooseServiceButton
               service={last.id}
-              className="group flex h-full w-full flex-col gap-4 rounded-[24px] bg-aqua p-5 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 sm:flex-row sm:items-center sm:gap-5 sm:p-6"
+              className="group flex h-full w-full flex-col gap-4 rounded-[24px] bg-white p-5 ring-1 ring-petrol/8 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 sm:flex-row sm:items-center sm:gap-5 sm:p-6"
             >
               <span className="grid size-14 shrink-0 place-items-center rounded-full bg-cream text-petrol">
                 <LastIcon aria-hidden strokeWidth={1.5} className="size-6" />
@@ -124,7 +120,7 @@ export function Services() {
                 <strong className="block font-serif text-[22px] leading-tight font-semibold text-petrol-deep">
                   {last.label}
                 </strong>
-                <span className="mt-1.5 block text-[14.5px] leading-[1.55] text-petrol-deep/80">{last.desc}</span>
+                <span className="mt-1.5 block text-[14.5px] leading-[1.55] text-ink-soft">{last.desc}</span>
               </span>
               <ArrowRightIcon
                 aria-hidden

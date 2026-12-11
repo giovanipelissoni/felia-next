@@ -5,7 +5,7 @@ import { reasons } from "@/content/site";
 
 export function VetAtHome() {
   return (
-    <Section id="veterinaria" className="bg-petrol-deep text-white">
+    <Section id="veterinaria" data-surface="dark" className="bg-petrol-deep text-white">
       <Container className="grid items-start gap-[clamp(40px,6vw,96px)] lg:grid-cols-[0.9fr_1.1fr]">
         <header className="lg:sticky lg:top-28">
           <Eyebrow tone="aqua">Veterinária a domicílio</Eyebrow>

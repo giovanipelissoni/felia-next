@@ -3,9 +3,10 @@
 @import "shadcn/tailwind.css";
 
 /*
-  FELIA — Design System Editorial (DESIGN.md)
-  Warm Linen Canvas #FAF8F4 · Deep Petrol Ink #183240 · Felia Petrol #28536B
-  Dusty Rose Editorial #A4506A · Blush Paper Tint #FAF0F2 · Pale Sea Glass #ECF4F4
+  FELIA — tokens de cor (regras de uso em DESIGN.md)
+  Fundos de seção: só petróleo escuro #183240 e creme #FAF9F6. Branco só em cartões.
+  Destaque: petróleo #28536B em fundo claro, água #A8DADC em fundo petróleo.
+  Rosa #D9829B só na abertura (o "sair de casa." do título).
 */
 
 @theme inline {
@@ -68,12 +69,12 @@
   --felia-ink-soft: #526774; /* texto secundário, contraste WCAG AA sobre superfícies claras */
   --felia-rose: #d9829b;
   --felia-rose-text: #a4506a; /* tinta editorial de assinatura (WCAG AA) */
-  --felia-blush: #f5dde2;
-  --felia-blush-soft: #faf0f2; /* Blush Paper Tint */
-  --felia-aqua: #a8dadc; /* Pale Aqua Ink */
-  --felia-aqua-soft: #ecf4f4; /* Pale Sea Glass */
-  --felia-cream: #faf8f4; /* Warm Linen Canvas */
-  --felia-sand: #f2efe9; /* Soft Sand Wash */
+  --felia-blush: #ffdde5; /* rosa bebê: fora de uso (rosa só na abertura, ver DESIGN.md) */
+  --felia-blush-soft: #fff0f3;
+  --felia-aqua: #a8dadc; /* água: só texto pequeno sobre o petróleo */
+  --felia-aqua-soft: #e6f4f4;
+  --felia-cream: #faf9f6; /* fundo padrão das seções claras */
+  --felia-sand: #f3f0ea;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -85,7 +86,7 @@
   --popover-foreground: var(--felia-ink);
   --primary: var(--felia-petrol);
   --primary-foreground: #ffffff;
-  --secondary: var(--felia-blush-soft);
+  --secondary: var(--felia-sand);
   --secondary-foreground: var(--felia-petrol-deep);
   --muted: var(--felia-sand);
   --muted-foreground: var(--felia-ink-soft);
@@ -129,22 +130,16 @@
   }
 }
 
-/* Seções abaixo da abertura: fonte Cormorant e as cores originais da marca. */
+/* Seções abaixo da abertura: fonte Cormorant. As cores vêm de :root (um petróleo só). */
 .felia-deploy {
   --font-instrument-serif: var(--font-cormorant), Georgia;
-  --felia-petrol-deep: #1b3a4b;
   --felia-ink: #1d3442;
   --felia-ink-soft: #536977;
-  --felia-blush: #ffdde5;
-  --felia-blush-soft: #fff0f3;
-  --felia-aqua-soft: #e6f4f4;
-  --felia-cream: #faf9f6;
-  --felia-sand: #f3f0ea;
   --background: var(--felia-cream);
   --foreground: var(--felia-ink);
   --popover: var(--felia-cream);
-  --secondary: var(--felia-blush);
-  --ring: var(--felia-rose);
+  --secondary: var(--felia-sand);
+  --ring: var(--felia-petrol);
   background: var(--background);
   color: var(--foreground);
   font-size: 17px;

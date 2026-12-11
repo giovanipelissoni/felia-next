@@ -53,12 +53,13 @@ export function BookingWizard() {
   }
 
   return (
-    <Section id="agendamento" className="bg-aqua-soft">
+    // Fundo petróleo (dez/2026): o momento de decisão da página, com a ficha branca em destaque.
+    <Section id="agendamento" data-surface="dark" className="bg-petrol-deep text-white">
       <Container className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-24">
-          <Eyebrow>{bookingUi.eyebrow}</Eyebrow>
-          <SectionTitle>{bookingUi.title}</SectionTitle>
-          <SectionLead>{bookingUi.lead}</SectionLead>
+          <Eyebrow tone="aqua">{bookingUi.eyebrow}</Eyebrow>
+          <SectionTitle className="text-white">{bookingUi.title}</SectionTitle>
+          <SectionLead className="text-white/80">{bookingUi.lead}</SectionLead>
 
           <ol className="mt-8 grid gap-1 max-lg:hidden">
             {bookingUi.wizardSteps.map((s, i) => {
@@ -70,21 +71,25 @@ export function BookingWizard() {
                   aria-current={current ? "step" : undefined}
                   className={cn(
                     "flex items-start gap-4 rounded-2xl px-4 py-3.5 transition-colors",
-                    current && "bg-white shadow-soft",
+                    current && "bg-white/10",
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
                       "grid size-9 shrink-0 place-items-center rounded-full font-serif text-lg font-semibold",
-                      done ? "bg-petrol text-white" : current ? "bg-rose text-white" : "bg-white text-petrol",
+                      done
+                        ? "bg-white text-petrol-deep"
+                        : current
+                          ? "bg-aqua text-petrol-deep"
+                          : "text-white ring-1 ring-white/35",
                     )}
                   >
                     {done ? <CheckIcon className="size-4" strokeWidth={2.5} /> : i + 1}
                   </span>
                   <span>
-                    <strong className="block font-serif text-[22px] leading-tight font-semibold text-petrol-deep">{s.title}</strong>
-                    <span className="text-[15px] text-ink-soft">{s.text}</span>
+                    <strong className="block font-serif text-[22px] leading-tight font-semibold text-white">{s.title}</strong>
+                    <span className="text-[15px] text-white/70">{s.text}</span>
                   </span>
                 </li>
               );
@@ -95,14 +100,14 @@ export function BookingWizard() {
             href={whatsappLink(bookingUi.whatsappHello)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-petrol underline decoration-petrol/35 underline-offset-4 hover:decoration-petrol"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
           >
             <MessageCircleIcon aria-hidden className="size-[18px]" />
             {bookingUi.whatsappTitle} {bookingUi.whatsappCta}
           </a>
         </div>
 
-        <div id="agendamento-form" className="scroll-mt-24 rounded-[24px] bg-white p-[clamp(22px,4vw,44px)] shadow-soft">
+        <div id="agendamento-form" className="scroll-mt-24 rounded-[24px] bg-white text-ink p-[clamp(22px,4vw,44px)] shadow-soft">
           {form.sentLink ? (
             <SuccessCard
               link={form.sentLink}
@@ -131,7 +136,7 @@ export function BookingWizard() {
 
               {step > 0 && (
                 // Recebe o foco quando o tutor escolhe um serviço na lista de Serviços com a ficha já avançada.
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-aqua-soft px-4 py-2.5 text-[15px] text-ink">
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-cream px-4 py-2.5 text-[15px] text-ink">
                   <span className="text-ink-soft">Serviço:</span>
                   <strong className="font-semibold text-petrol-deep">{services.find((s) => s.id === service)?.label}</strong>
                   <button
@@ -164,7 +169,7 @@ export function BookingWizard() {
                             key={s.id}
                             className={cn(
                               "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-[15px] transition-colors has-focus-visible:ring-4 has-focus-visible:ring-petrol/15",
-                              checked ? "border-petrol bg-aqua-soft text-petrol-deep" : "border-border bg-cream hover:border-petrol",
+                              checked ? "border-petrol bg-petrol/8 text-petrol-deep" : "border-border bg-cream hover:border-petrol",
                             )}
                           >
                             <input
@@ -252,7 +257,7 @@ export function BookingWizard() {
                         value={fields.notes} onChange={(e) => set("notes", e.target.value)} />
                     )}
                   </Field>
-                  <dl className="grid gap-x-6 gap-y-2 rounded-2xl bg-aqua-soft px-5 py-4 text-[15px] sm:grid-cols-2">
+                  <dl className="grid gap-x-6 gap-y-2 rounded-2xl bg-cream px-5 py-4 text-[15px] sm:grid-cols-2">
                     <div><dt className="text-[13px] text-ink-soft">Gato</dt><dd className="font-medium text-petrol-deep">{fields.catName}</dd></div>
                     <div><dt className="text-[13px] text-ink-soft">Bairro</dt><dd className="font-medium text-petrol-deep">{neighborhood} · {fields.city}</dd></div>
                     <div><dt className="text-[13px] text-ink-soft">Quando</dt><dd className="font-medium text-petrol-deep">{formatDate(fields.date)} · {fields.shift.split(" (")[0]}</dd></div>

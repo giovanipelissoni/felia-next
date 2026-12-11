@@ -91,6 +91,45 @@
         "https://21st.dev/@laziekiki/components/morphing-scroll-navbar"
       ],
       "notes": "Sobre a abertura: faixa petróleo, logo oficial (logo-medicina-felina.png) em branco via filtro brightness-0 + invert e botão branco. Depois: fundo transparente, logo na cor original e botão petróleo (pedido do dono). No celular o botão do cabeçalho some e a barra WhatsApp + Agendar só entra depois da abertura: a abertura fica com 2 botões. Risco aceito: com o fundo invisível, a logo passa por cima dos títulos ao rolar."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Depoimentos (#depoimentos)",
+      "chosen": "B · Recados recebidos (src/components/deploy/testimonials.tsx)",
+      "discarded": [
+        "A · Uma voz por vez (abas com o nome do gato + retratos de quem foi citada)",
+        "C · O gato em primeiro plano (cartões com nome do gato e bairro, deslizar no celular)",
+        "Anterior: cartão grande em destaque + dois cartões brancos sobre blush"
+      ],
+      "references": [
+        "https://21st.dev/@shaban/components/testimonials-section",
+        "https://21st.dev/@uvain/components/pastel-testimonial-section"
+      ],
+      "notes": "Depoimentos como mensagens numa conversa (cabeçalho petróleo 'FELIA · Recados dos tutores', balões blush-soft) ao lado do título e do botão Agendar, fundo aqua-soft. Balões alinhados à esquerda e com a mesma largura (pedido do dono: sem zigue-zague). Visual genérico de conversa, sem marca do WhatsApp."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Paleta e hierarquia de cores (página inteira)",
+      "chosen": "Fundos só petróleo #183240 e creme, alternando; destaque petróleo #28536B em fundo claro e água #A8DADC em fundo petróleo; rosa só na abertura",
+      "discarded": [
+        "7 fundos diferentes (rosa bebê, azul bebê, areia, três petróleos)",
+        "Depoimentos em rosa bebê ou azul bebê",
+        "Rosa como destaque em todas as seções"
+      ],
+      "references": [],
+      "notes": "Regras completas em DESIGN.md. Depoimentos e Agendamento passaram para petróleo; balões dos recados em creme (sand); faixas petróleo levam data-surface=\"dark\" para o cabeçalho ficar branco sobre elas."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Sobre nós · fotos dos cartões",
+      "chosen": "C · Avatar e assinatura (src/components/deploy/about.tsx)",
+      "discarded": [
+        "A · Foto de capa (foto de ponta a ponta no topo do cartão)",
+        "B · Retrato ao lado (foto retangular numa coluna, texto ao lado)",
+        "Arco com moldura grossa (rosa/água e depois petróleo)"
+      ],
+      "references": ["https://21st.dev/@olewandowski1/components/team-1"],
+      "notes": "Foto redonda de 88px com anel fino petróleo ao lado do nome e do cargo; linha fina e bio alinhada à esquerda. As fotos grandes ficam só na polaroid das duas."
     }
   ]
 }

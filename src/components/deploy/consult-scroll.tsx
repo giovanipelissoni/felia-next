@@ -92,7 +92,7 @@ export function ConsultScroll() {
                   i === active ? "lg:opacity-100" : "lg:opacity-30",
                 )}
               >
-                <span className="font-serif text-[clamp(3rem,2.4rem+2vw,4.5rem)] leading-none font-semibold text-rose" aria-hidden>
+                <span className="font-serif text-[clamp(3rem,2.4rem+2vw,4.5rem)] leading-none font-semibold text-petrol" aria-hidden>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 font-serif text-[clamp(1.6rem,1.3rem+1vw,2.2rem)] leading-tight font-semibold text-petrol-deep">

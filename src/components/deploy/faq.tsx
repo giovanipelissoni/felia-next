@@ -4,7 +4,7 @@ import { faq, whatsappLink } from "@/content/site";
 
 export function Faq() {
   return (
-    <Section id="duvidas" className="bg-sand">
+    <Section id="duvidas">
       <Container className="grid items-start gap-[clamp(32px,6vw,96px)] lg:grid-cols-[0.8fr_1.2fr]">
         <header>
           <Eyebrow>Dúvidas frequentes</Eyebrow>
