@@ -60,6 +60,21 @@
       ],
       "references": ["21st Creative Team Showcase (retratos sobre formas coloridas)"],
       "notes": "Polaroid da dupla ao lado do título e da citação; abaixo, cartões iguais com retrato em arco (blush para a Dra. Gabriella, água para a Giovana). Sem forma de nuvem e sem mix-blend multiply (deixava a pele rosada). Fotos ainda sem retoque de pele/dentes: trocar pelas versões tratadas no Canva com o mesmo nome em src/assets/."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Nossos serviços (#servicos)",
+      "chosen": "B · Destaque + mosaico (src/components/deploy/services.tsx)",
+      "discarded": [
+        "A · Por necessidade (abas Prevenir / Tratar / Orientar)",
+        "C · Lista + painel de detalhes com foto de quem atende",
+        "Layout anterior (lista numerada em duas colunas com selo de quem atende)"
+      ],
+      "references": [
+        "https://21st.dev/@kokonutd/components/bento-grid",
+        "https://21st.dev/@my/components/bento-grid"
+      ],
+      "notes": "Consulta clínica em cartão grande petróleo com foto e selo 'Comece por aqui'; 6 serviços em cartões com ícone lucide (blush-soft, aqua-soft, branco); consultoria online em faixa larga água. A grade conta com 8 serviços: ao mudar a lista, rever. Saiu o selo Veterinária/Equipe de cada serviço."
     }
   ]
 }

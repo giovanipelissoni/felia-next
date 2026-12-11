@@ -22,6 +22,7 @@ const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
  * `consult` recebe a seção "Como é uma consulta em casa" (hoje, a direção C: ConsultScroll).
  * O agendamento é a ficha em 3 etapas (BookingWizard), escolhida em dez/2026.
  * O "Sobre nós" é o modelo Polaroid + vitrine (about.tsx), escolhido em dez/2026.
+ * "Nossos serviços" é o Destaque + mosaico (services.tsx), escolhido em dez/2026.
  */
 export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
   return (

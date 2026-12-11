@@ -30,6 +30,18 @@ export const services = [
 
 export type ServiceId = (typeof services)[number]["id"];
 
+/**
+ * Textos da seção "Nossos serviços" (src/components/deploy/services.tsx). O primeiro serviço
+ * de `services` vira o cartão grande em destaque e o último, a faixa larga.
+ */
+export const servicesUi = {
+  eyebrow: "Nossos serviços",
+  title: "Do check-up ao acompanhamento contínuo.",
+  lead: "Toque em um serviço para começar o agendamento já com ele selecionado.",
+  cta: "Agendar este serviço",
+  featuredBadge: "Comece por aqui",
+} as const;
+
 export const team = [
   {
     initials: "GP",
