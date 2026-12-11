@@ -145,6 +145,18 @@
         "https://21st.dev/@solaceui/components/footer-section-5"
       ],
       "notes": "Título 'No tempo dele, / no lugar dele, / *do jeito dele.*' (itálico rosa) em Instrument Serif, com o título pequeno 'Pronto para agendar?'. O dono não quis repetir a mensagem da abertura: a abertura promete, o fechamento convida. Logo oficial em branco no lugar do emblema. Rosa passa a valer na abertura e no fechamento."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Por que atender o seu gato em casa? (#veterinaria)",
+      "chosen": "C · Foto + motivos (src/components/deploy/vet-at-home.tsx)",
+      "discarded": [
+        "A · Clínica × Casa (dois quadros comparando)",
+        "B · Grade 2×2 com ícones",
+        "Anterior: título fixo à esquerda + lista numerada 01–04"
+      ],
+      "references": ["https://21st.dev/@ziegfiroyt/components/reveal2"],
+      "notes": "Foto grande de dois gatos dormindo abraçados no sofá (gatos-sofa.jpg, enviada pelo dono) ao lado do título, 4 motivos com ícone rosa e botão branco."
     }
   ]
 }

@@ -71,6 +71,14 @@ export const aboutUi = {
   quote: "Seu gato atendido por quem realmente entende de saúde felina, no lugar onde ele se sente seguro.",
 } as const;
 
+/** Seção "Por que atender o seu gato em casa?" (src/components/deploy/vet-at-home.tsx). */
+export const vetAtHomeUi = {
+  eyebrow: "Veterinária a domicílio",
+  title: "Por que atender o seu gato em casa?",
+  lead: "Porque ele é atendido de acordo com as necessidades dele, no lugar onde se sente mais seguro, sem traumas desnecessários.",
+  cta: "Agendar consulta em casa",
+} as const;
+
 export const reasons = [
   { title: "Sem caixa de transporte", text: "Nada de trânsito nem caixa. A consulta acontece no território dele, onde ele dita o ritmo." },
   { title: "Sem latidos nem cheiros de cães", text: "A sala de espera de uma clínica eleva o estresse do felino. Em casa, o ambiente segue calmo." },

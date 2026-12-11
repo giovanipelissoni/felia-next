@@ -29,7 +29,6 @@ Editorial e com respiro, sem cara de "template de pet shop".
 | `white` | `#FFFFFF` | **Só dentro de cartões** (ficha, recados, serviços, Sobre nós) |
 | `rose` | `#D9829B` | **Rótulos e assinatura**, em qualquer fundo: eyebrows (inclusive o da abertura), cargos das profissionais, "Etapa X de 5", "Campos com *…", link "Chame no WhatsApp", títulos do rodapé, etapa atual da ficha, nomes e cabeçalho da conversa dos Depoimentos, ícones e setas dos Serviços e o itálico dos títulos da abertura e do fechamento |
 | `petrol` | `#28536B` | **Destaque em fundo claro**: botões, números da consulta, citação, anel dos avatares |
-| `white` (números) | `#FFFFFF` | Números 01–04 do "Por que em casa" |
 | `aqua` | `#A8DADC` | Fora de uso como destaque |
 | `sand` | `#F3F0EA` | Detalhe neutro dentro de cartões (balões dos recados). Nunca fundo de seção |
 | `ink` / `ink-soft` | `#1D3442` / `#536977` | Texto principal e secundário em fundo claro |
@@ -102,7 +101,7 @@ Toda faixa petróleo leva `data-surface="dark"`: é assim que o cabeçalho sabe 
 
 ### Seções
 - **Sobre nós**: polaroid das duas + um cartão para cada uma com avatar redondo e assinatura (nome e cargo), bio alinhada à esquerda; citação com linha petróleo.
-- **Por que em casa**: título fixo à esquerda, lista numerada (números em água) à direita.
+- **Por que em casa**: foto grande de um gato tranquilo em casa de um lado; do outro, título, os 4 motivos com ícone rosa e o botão branco.
 - **Consulta em casa**: foto fixa + etapas que rolam, números em petróleo (validar o texto com a Dra. Gabriella).
 - **Depoimentos**: "celular" branco com os recados em balões creme (`sand`), nomes e ícone em petróleo, como chegam pelo WhatsApp.
 - **Serviços**: mosaico. Consulta clínica em cartão petróleo grande com foto; demais em cartões brancos com ícone petróleo; consultoria online em faixa larga. Cada cartão abre a ficha com o serviço já marcado.
