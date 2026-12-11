@@ -177,6 +177,17 @@
       "discarded": ["B · Ponto rosa/petróleo que expande + seta"],
       "references": ["https://21st.dev/@henriquegpb/components/microkit-magnetic-fill-button"],
       "notes": "Unificado src/components/deploy/button.tsx para reexportar de src/components/ui/button.tsx. Preenchimento bottom-to-top em 380ms com curva editorial (cubic-bezier(0.22, 1, 0.36, 1)) respeitando prefers-reduced-motion: default preenche com petrol-deep (#183240), outline-brand preenche com petrol (#28536B) e texto branco, light (branco) preenche com sand (#F3F0EA) e outline-light preenche com cream (#FAF9F6) e texto petrol-deep."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Boxes interativas (Serviços, Sobre nós, Depoimentos e Agendamento)",
+      "chosen": "B · Inversão elegante para petróleo escuro (#183240) com texto creme (#FAF9F6) e ícone/realce rosa claro (#D9829B)",
+      "discarded": [
+        "A · Mudança suave para creme/areia + destaque no ícone",
+        "C · Spotlight sutil que segue o mouse (@kevingirelli/spotlight)"
+      ],
+      "references": [],
+      "notes": "Comparado em /boxes (#a, #b, #c, rota já removida). Aplicado em src/components/deploy/services.tsx, about.tsx (com wrapper data-reveal separado da transição de hover), testimonials.tsx (balões de recado), booking/ui.tsx (Chip) e booking/booking-wizard.tsx (opções de serviço)."
     }
   ]
 }

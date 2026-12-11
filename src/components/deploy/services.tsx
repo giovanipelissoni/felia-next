@@ -38,11 +38,12 @@ const last = rest[rest.length - 1];
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
 
 /**
- * Resposta ao mouse e ao toque dos cartões brancos: sobem um pouco, ganham sombra e contorno
- * mais marcado; ao clicar, "afundam" levemente. Sem movimento para quem pediu menos animação.
+ * Resposta ao mouse e ao toque dos cartões brancos (opção B, dez/2026): sobem levemente e
+ * invertem para petróleo escuro (#183240) com texto creme e ícone/seta em rosa claro (#D9829B).
+ * Ao clicar, "afundam" levemente. Sem movimento para quem pediu menos animação.
  */
 const cardInteraction =
-  "ring-1 ring-petrol/8 transition-[translate,scale,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-soft hover:ring-petrol/18 active:translate-y-0 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100";
+  "cursor-pointer ring-1 ring-petrol/10 transition-[background-color,color,border-color,translate,scale,box-shadow] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-petrol-deep hover:shadow-[0_18px_40px_-16px_rgb(24_50_64/0.35)] hover:ring-petrol-deep focus-visible:bg-petrol-deep focus-visible:ring-petrol-deep active:translate-y-0 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100";
 
 /**
  * Nossos serviços (opção B · "Destaque + mosaico", escolhida em dez/2026): o primeiro
@@ -73,17 +74,20 @@ export function Services() {
           <li data-reveal style={delay(100)} className="sm:col-span-2 lg:row-span-2">
             <ChooseServiceButton
               service={featured.id}
-              className="group relative isolate flex h-full min-h-[360px] w-full flex-col justify-end overflow-hidden rounded-[28px] bg-petrol-deep p-[clamp(24px,3vw,36px)] text-left text-cream transition-[scale,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-soft active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:active:scale-100 sm:min-h-[420px]"
+              className="group relative isolate flex h-full min-h-[360px] w-full cursor-pointer flex-col justify-end overflow-hidden rounded-[28px] bg-petrol-deep p-[clamp(24px,3vw,36px)] text-left text-cream ring-1 ring-petrol-deep transition-[translate,scale,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_22px_48px_-18px_rgb(24_50_64/0.55)] active:translate-y-0 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:min-h-[420px]"
             >
               <Image
                 src={heroCatHome}
                 alt=""
                 fill
                 sizes="(max-width: 1024px) 100vw, 600px"
-                className="-z-10 object-cover opacity-55 transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+                className="-z-10 object-cover opacity-55 transition-opacity duration-300 group-hover:opacity-65 motion-reduce:transition-none"
               />
-              <span aria-hidden className="absolute inset-0 -z-10 bg-petrol-deep/45" />
-              <span className="mb-auto inline-flex w-fit items-center gap-2 rounded-full bg-cream/15 px-3 py-1.5 text-[13px] font-medium">
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 bg-petrol-deep/45 transition-colors duration-300 group-hover:bg-petrol-deep/30"
+              />
+              <span className="mb-auto inline-flex w-fit items-center gap-2 rounded-full bg-cream/15 px-3 py-1.5 text-[13px] font-medium transition-colors duration-300 group-hover:bg-cream/22">
                 <FeaturedIcon aria-hidden strokeWidth={1.5} className="size-4 text-rose" />
                 {servicesUi.featuredBadge}
               </span>
@@ -110,16 +114,20 @@ export function Services() {
                   )}
                 >
                   <span className="flex items-start justify-between">
-                    <Icon aria-hidden strokeWidth={1.5} className="size-7 text-rose-text" />
+                    <Icon
+                      aria-hidden
+                      strokeWidth={1.5}
+                      className="size-7 text-rose-text transition-colors duration-300 group-hover:text-rose group-focus-visible:text-rose"
+                    />
                     <ArrowRightIcon
                       aria-hidden
-                      className="size-4 text-rose-text transition-[opacity,translate] duration-300 sm:opacity-0 sm:group-hover:translate-x-0.5 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+                      className="size-4 text-rose-text transition-[opacity,translate,color] duration-300 group-hover:text-rose group-focus-visible:text-rose sm:opacity-0 sm:group-hover:translate-x-0.5 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
                     />
                   </span>
-                  <strong className="mt-auto block pt-4 font-serif text-[22px] leading-tight font-medium text-petrol-deep sm:pt-6">
+                  <strong className="mt-auto block pt-4 font-serif text-[22px] leading-tight font-medium text-petrol-deep transition-colors duration-300 group-hover:text-cream group-focus-visible:text-cream sm:pt-6">
                     {service.label}
                   </strong>
-                  <span className="mt-1.5 block text-base leading-[1.55] text-pretty text-ink-soft sm:text-[15px]">
+                  <span className="mt-1.5 block text-base leading-[1.55] text-pretty text-ink-soft transition-colors duration-300 group-hover:text-cream/80 group-focus-visible:text-cream/80 sm:text-[15px]">
                     {service.desc}
                   </span>
                 </ChooseServiceButton>
@@ -135,20 +143,20 @@ export function Services() {
                 cardInteraction,
               )}
             >
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-sand text-rose-text ring-1 ring-petrol/10">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-sand text-rose-text ring-1 ring-petrol/10 transition-colors duration-300 group-hover:bg-cream/12 group-hover:text-rose group-hover:ring-cream/20 group-focus-visible:bg-cream/12 group-focus-visible:text-rose">
                 <LastIcon aria-hidden strokeWidth={1.5} className="size-6" />
               </span>
               <span className="flex-1">
-                <strong className="block font-serif text-[22px] leading-tight font-medium text-petrol-deep">
+                <strong className="block font-serif text-[22px] leading-tight font-medium text-petrol-deep transition-colors duration-300 group-hover:text-cream group-focus-visible:text-cream">
                   {last.label}
                 </strong>
-                <span className="mt-1.5 block text-base leading-[1.55] text-pretty text-ink-soft sm:text-[15px]">
+                <span className="mt-1.5 block text-base leading-[1.55] text-pretty text-ink-soft transition-colors duration-300 group-hover:text-cream/80 group-focus-visible:text-cream/80 sm:text-[15px]">
                   {last.desc}
                 </span>
               </span>
               <ArrowRightIcon
                 aria-hidden
-                className="size-5 shrink-0 text-rose-text transition-transform duration-300 group-hover:translate-x-1 max-sm:hidden"
+                className="size-5 shrink-0 text-rose-text transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-rose group-focus-visible:text-rose max-sm:hidden"
               />
             </ChooseServiceButton>
           </li>

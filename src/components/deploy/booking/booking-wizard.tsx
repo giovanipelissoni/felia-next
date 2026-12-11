@@ -184,8 +184,10 @@ export function BookingWizard() {
                           <label
                             key={s.id}
                             className={cn(
-                              "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-[15px] transition-colors has-focus-visible:ring-4 has-focus-visible:ring-petrol/15",
-                              checked ? "border-petrol bg-petrol/8 text-petrol-deep" : "border-petrol/30 bg-cream hover:border-petrol",
+                              "group flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-[15px] transition-[background-color,color,border-color,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] has-focus-visible:ring-4 has-focus-visible:ring-petrol/15 motion-reduce:hover:translate-y-0",
+                              checked
+                                ? "border-petrol-deep bg-petrol-deep text-cream"
+                                : "border-petrol/25 bg-cream text-ink hover:-translate-y-px hover:border-petrol-deep hover:bg-petrol-deep hover:text-cream",
                             )}
                           >
                             <input
@@ -196,7 +198,10 @@ export function BookingWizard() {
                               checked={checked}
                               aria-describedby={errors.service ? "wizard-service-error" : undefined}
                               onChange={() => { setService(s.id as ServiceId); clearError("service"); }}
-                              className="size-4 shrink-0 accent-petrol"
+                              className={cn(
+                                "size-4 shrink-0",
+                                checked ? "accent-rose" : "accent-petrol group-hover:accent-rose",
+                              )}
                             />
                             {s.label}
                           </label>

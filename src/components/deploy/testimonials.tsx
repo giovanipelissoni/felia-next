@@ -54,11 +54,11 @@ export function Testimonials() {
             {testimonials.map((t, i) => (
               // Os recados chegam um a um, como mensagens novas.
               <li key={t.quote} data-reveal style={delay(320 + i * 220)}>
-                <figure>
-                  <figcaption className="mb-1.5 ml-5 text-[13px] text-ink-soft">
+                <figure className="group">
+                  <figcaption className="mb-1.5 ml-5 text-[13px] text-ink-soft transition-colors duration-300 group-hover:text-petrol-deep">
                     <strong className="font-semibold text-rose-text">{t.name}</strong> · {t.detail}
                   </figcaption>
-                  <blockquote className="rounded-[20px] rounded-tl-[6px] bg-sand px-5 py-4 text-[16px] leading-[1.55] text-pretty text-ink">
+                  <blockquote className="rounded-[20px] rounded-tl-[6px] bg-sand px-5 py-4 text-[16px] leading-[1.55] text-pretty text-ink transition-[background-color,color,translate,box-shadow] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:bg-petrol-deep group-hover:text-cream group-hover:shadow-[0_14px_30px_-14px_rgb(24_50_64/0.4)] motion-reduce:group-hover:translate-x-0">
                     {t.quote}
                   </blockquote>
                 </figure>

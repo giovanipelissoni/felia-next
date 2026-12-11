@@ -63,9 +63,11 @@ export function Chip({
       type="button"
       aria-pressed={active}
       className={cn(
-        // 44px de altura (toque no celular); leve "afundar" ao tocar, sem movimento para quem pediu menos animação.
-        "min-h-11 rounded-full border px-3.5 text-[14px] font-medium transition-[color,background-color,border-color,scale] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:active:scale-100",
-        active ? "border-petrol bg-petrol text-white" : "border-petrol/30 bg-cream text-ink hover:border-petrol",
+        // 44px de altura (toque no celular); no hover inverte para petróleo escuro (opção B) e "afunda" ao tocar.
+        "min-h-11 cursor-pointer rounded-full border px-3.5 text-[14px] font-medium transition-[color,background-color,border-color,translate,scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px active:translate-y-0 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
+        active
+          ? "border-petrol bg-petrol text-white hover:border-petrol-deep hover:bg-petrol-deep"
+          : "border-petrol/25 bg-cream text-ink hover:border-petrol-deep hover:bg-petrol-deep hover:text-cream focus-visible:border-petrol-deep focus-visible:bg-petrol-deep focus-visible:text-cream",
         className,
       )}
       {...props}
