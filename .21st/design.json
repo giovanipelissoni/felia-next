@@ -130,6 +130,21 @@
       ],
       "references": ["https://21st.dev/@olewandowski1/components/team-1"],
       "notes": "Foto redonda de 88px com anel fino petróleo ao lado do nome e do cargo; linha fina e bio alinhada à esquerda. As fotos grandes ficam só na polaroid das duas."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Fechamento + rodapé",
+      "chosen": "A · Espelho da abertura (src/components/deploy/site-footer.tsx)",
+      "discarded": [
+        "B · Logo gigante ocupando a largura toda",
+        "C · Contato em destaque (duas colunas, contatos em letra grande)",
+        "Anterior: faixa de CTA em petróleo claro + rodapé com emblema"
+      ],
+      "references": [
+        "https://21st.dev/@kedhareswer/components/kiln-wordmark-footer",
+        "https://21st.dev/@solaceui/components/footer-section-5"
+      ],
+      "notes": "Título 'No tempo dele, / no lugar dele, / *do jeito dele.*' (itálico rosa) em Instrument Serif, com o título pequeno 'Pronto para agendar?'. O dono não quis repetir a mensagem da abertura: a abertura promete, o fechamento convida. Logo oficial em branco no lugar do emblema. Rosa passa a valer na abertura e no fechamento."
     }
   ]
 }

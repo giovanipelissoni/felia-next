@@ -11,7 +11,8 @@ Onde fica cada coisa no código: `CLAUDE.md`.
 Calma, acolhedora e clinicamente confiável: uma clínica boutique que vai até a casa do gato.
 Editorial e com respiro, sem cara de "template de pet shop".
 
-- O petróleo transmite segurança médica. O rosa é a assinatura da abertura e só aparece ali.
+- O petróleo transmite segurança médica. O rosa é a assinatura da abertura e do fechamento, e só aparece ali.
+- A página começa e termina igual, como capa e contracapa: a abertura promete, o fechamento convida.
 - A página alterna faixas escuras e claras, como capítulos.
 - Nada de ruído: poucos elementos por tela, um destaque por vez.
 
@@ -29,7 +30,7 @@ Editorial e com respiro, sem cara de "template de pet shop".
 | `petrol` | `#28536B` | **Destaque em fundo claro**: botões, links, eyebrows, números, ícones, nomes, citação, anel dos avatares |
 | `aqua` | `#A8DADC` | **Destaque em fundo petróleo**: eyebrows, números, etapa atual da ficha, títulos do rodapé |
 | `sand` | `#F3F0EA` | Detalhe neutro dentro de cartões (balões dos recados). Nunca fundo de seção |
-| `rose` | `#D9829B` | **Só na abertura** ("*sair de casa.*"). Não usar em nenhuma outra seção |
+| `rose` | `#D9829B` | **Só na abertura e no fechamento** (o itálico "*sair de casa.*" e "*do jeito dele.*"). Não usar em nenhuma outra seção |
 | `ink` / `ink-soft` | `#1D3442` / `#536977` | Texto principal e secundário em fundo claro |
 
 `blush`, `blush-soft`, `rose-text` e `aqua-soft` continuam no `globals.css` mas estão **fora de uso**.
@@ -40,8 +41,8 @@ Editorial e com respiro, sem cara de "template de pet shop".
 2. **Um petróleo escuro só** (`#183240`). Não criar outro tom de petróleo para fundo.
 3. **Alternar escuro e claro.** Duas seções vizinhas não repetem o mesmo fundo.
 4. **Branco só em cartões**, nunca como fundo de seção.
-5. **Uma cor de destaque por tipo de fundo:** abertura = rosa · fundo claro = petróleo `#28536B` · fundo petróleo = água `#A8DADC`.
-6. **Rosa e rosa bebê só na abertura.** Em nenhuma outra seção, nem em detalhes.
+5. **Uma cor de destaque por tipo de fundo:** abertura e fechamento = rosa (só no itálico do título) · fundo claro = petróleo `#28536B` · fundo petróleo = água `#A8DADC`.
+6. **Rosa e rosa bebê só na abertura e no fechamento.** Em nenhuma outra seção, nem em detalhes.
 7. Sobre o petróleo: títulos em branco, texto em `white/80`, eyebrow e números em `aqua`, botão `light`.
 8. Sem gradientes decorativos, glassmorphism, sombras pesadas ou preto puro.
 
@@ -66,11 +67,11 @@ Toda faixa petróleo leva `data-surface="dark"`: é assim que o cabeçalho sabe 
 
 ## 3. Tipografia (tudo via `next/font`)
 
-- **Instrument Serif**: só no título gigante da abertura ("Seu gato / não precisa / *sair de casa.*").
+- **Instrument Serif**: só nos dois títulos gigantes, o da abertura ("Seu gato / não precisa / *sair de casa.*") e o do fechamento ("No tempo dele, / no lugar dele, / *do jeito dele.*"). Os dois ficam fora do `DeployTheme`.
 - **Cormorant Garamond**: títulos das seções e cartões (`font-serif` dentro de `.felia-deploy`), peso 600.
 - **Outfit**: todo o resto (texto, botões, formulário). Corpo 17px no desktop, nunca abaixo de 16px no celular.
 - Eyebrows: Outfit 13px, caixa alta, espaçamento 0.14em, em `petrol` (fundo claro) ou `aqua` (fundo petróleo).
-- Itálico em rosa: só no título da abertura.
+- Itálico em rosa: só na última linha dos títulos da abertura e do fechamento.
 
 ---
 
@@ -105,6 +106,7 @@ Toda faixa petróleo leva `data-surface="dark"`: é assim que o cabeçalho sabe 
 - **Serviços**: mosaico. Consulta clínica em cartão petróleo grande com foto; demais em cartões brancos com ícone petróleo; consultoria online em faixa larga. Cada cartão abre a ficha com o serviço já marcado.
 - **Agendamento**: ficha branca em 3 etapas sobre o petróleo; à esquerda, os passos (etapa atual em água) e o link do WhatsApp. Na ficha, a opção marcada fica em petróleo bem suave.
 - **Dúvidas**: acordeão com linhas finas.
+- **Fechamento + rodapé** (`site-footer.tsx`): espelho da abertura. Título pequeno "Pronto para agendar?", título gigante em 3 linhas com a última em itálico rosa, linha fina, texto + os dois botões; embaixo, a logo oficial em branco (a mesma do cabeçalho), contatos, horários e créditos.
 
 ### Ícones
 - Só `lucide-react`, traço 1.5. Nada de emoji como ícone.
@@ -131,7 +133,8 @@ Toda faixa petróleo leva `data-surface="dark"`: é assim que o cabeçalho sabe 
 ## 7. Nunca fazer
 
 - Fundos de seção em rosa bebê, azul bebê, areia ou um segundo tom de petróleo.
-- Rosa ou rosa bebê fora da abertura (nem em ícones, números, molduras ou hover).
+- Rosa ou rosa bebê fora da abertura e do fechamento (nem em ícones, números, molduras ou hover).
+- Repetir no fechamento a mensagem da abertura: o fechamento convida, não repete.
 - Padrão ilustrado de gatos (retirado a pedido do dono, dez/2026).
 - Emojis como ícones, gradientes decorativos, glassmorphism, cards demais.
 - Números, estatísticas ou depoimentos inventados: só o que está em `src/content/site.ts`.

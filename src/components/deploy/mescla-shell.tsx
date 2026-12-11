@@ -3,7 +3,6 @@ import { BookingProvider } from "@/components/booking-context";
 import { About } from "@/components/deploy/about";
 import { BookingWizard } from "@/components/deploy/booking/booking-wizard";
 import { Faq } from "@/components/deploy/faq";
-import { FinalCta } from "@/components/deploy/final-cta";
 import { Services } from "@/components/deploy/services";
 import { SiteFooter } from "@/components/deploy/site-footer";
 import { SiteHeader } from "@/components/deploy/site-header";
@@ -24,6 +23,7 @@ const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
  * "Nossos serviços" é o Destaque + mosaico (services.tsx), escolhido em dez/2026.
  * Cabeçalho e barra do celular: site-header.tsx (opção A · Troca de cor, dez/2026).
  * Depoimentos: testimonials.tsx (opção B · Recados recebidos, dez/2026).
+ * Fechamento + rodapé: site-footer.tsx (opção A · Espelho da abertura, dez/2026).
  */
 export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
   return (
@@ -47,12 +47,10 @@ export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
           <Services />
           <BookingWizard />
           <Faq />
-          <FinalCta />
         </DeployTheme>
       </main>
-      <DeployTheme>
-        <SiteFooter />
-      </DeployTheme>
+      {/* Fora do DeployTheme: o fechamento usa a fonte da abertura (Instrument Serif). */}
+      <SiteFooter />
     </BookingProvider>
   );
 }

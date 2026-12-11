@@ -184,7 +184,22 @@ export const poster = {
   heroText:
     "Consultas, vacinas, exames e acompanhamento com olhar clínico, feitos por uma médica veterinária especializada em felinos e uma pós-graduanda em medicina felina.",
   heroCta: "Agendar atendimento",
-  heroWhatsapp: "Falar no WhatsApp",} as const;
+  heroWhatsapp: "Falar no WhatsApp",
+} as const;
+
+/**
+ * Fechamento + rodapé (no estilo da abertura). A abertura promete ("não precisa sair de
+ * casa"); o fechamento convida, sem repetir. A última linha do título vai em itálico rosa.
+ */
+export const closingUi = {
+  kicker: "Pronto para agendar?",
+  titleLines: ["No tempo dele,", "no lugar dele,", "do jeito dele."],
+  text: "Preencha a ficha, a gente confirma pelo WhatsApp e atende na sua casa.",
+  tagline: "Medicina felina em casa, em Guarulhos e São Paulo.",
+  hours: ["Consultas: segunda a sexta", "Mediante disponibilidade"],
+  credits: "M.V. Gabriella Paiva · Giovana Madureira",
+  whatsappHello: "Olá! Gostaria de agendar um atendimento para o meu gato.",
+} as const;
 
 export const faq = [
   { q: "Como funciona a consulta veterinária em casa?", a: "A Dra. Gabriella vai até o seu endereço no horário marcado e conduz a consulta no ritmo do gato, onde ele se sentir mais confortável, sem contenção inadequada." },
