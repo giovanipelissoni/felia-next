@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/deploy/reveal";
-import { Container, Eyebrow, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faq, faqUi, whatsappLink } from "@/content/site";
 
@@ -16,7 +16,6 @@ export function Faq() {
       <Reveal />
       <Container className="grid items-start gap-[clamp(32px,6vw,96px)] lg:grid-cols-[0.8fr_1.2fr]">
         <header data-reveal>
-          <Eyebrow className="text-rose-text">{faqUi.eyebrow}</Eyebrow>
           <SectionTitle className="text-balance">{faqUi.title}</SectionTitle>
           <SectionLead className="text-pretty">
             {faqUi.leadQuestion}{" "}

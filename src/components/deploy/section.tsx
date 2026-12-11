@@ -8,11 +8,14 @@ export function Section({ className, ...props }: React.ComponentProps<"section">
   return <section className={cn("py-[clamp(72px,8vw,120px)]", className)} {...props} />;
 }
 
-/** Título pequeno acima do título da seção. Sempre em rosa #D9829B, em fundo claro ou petróleo. */
+/** Título pequeno acima do título da seção: rosa escuro (#A4506A) em fundo claro e rosa claro (#D9829B) sobre faixas escuras. */
 export function Eyebrow({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn("mb-3.5 text-[13px] font-semibold tracking-[0.14em] text-rose uppercase", className)}
+      className={cn(
+        "mb-3.5 text-[13px] font-semibold tracking-[0.14em] text-rose-text uppercase [[data-surface=dark]_&]:text-rose",
+        className,
+      )}
       {...props}
     />
   );

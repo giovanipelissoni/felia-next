@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronDownIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, ChevronDownIcon } from "lucide-react";
 import { Button, buttonVariants } from "@/components/deploy/button";
 import { Label } from "@/components/ui/label";
 import { bookingUi, onRequestRegions, priorityNeighborhoods } from "@/content/site";
@@ -32,7 +32,11 @@ export function Field({
     <div className={cn("grid gap-1.5", className)}>
       <Label htmlFor={id} className={cn("text-sm font-medium text-ink", labelClassName)}>{label}</Label>
       {children({ id, ...(error ? { "aria-invalid": true, "aria-describedby": errorId } : {}) })}
-      {error && <p id={errorId} className="text-[13px] font-medium text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="text-[13px] font-medium text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -139,18 +143,29 @@ export function SuccessCard({
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus(), []);
   return (
-    <div className="felia-step-in grid gap-3.5 text-center" role="status">
+    <div className="felia-step-in grid justify-items-center gap-3.5 text-center" role="status">
+      <span
+        aria-hidden
+        className="grid size-12 place-items-center rounded-full bg-petrol-deep text-rose"
+      >
+        <CheckIcon className="size-6" strokeWidth={2} />
+      </span>
       <h3 ref={ref} tabIndex={-1} className="font-serif text-[32px] font-medium text-petrol-deep outline-none">
         Ficha pronta!
       </h3>
-      <p className="text-ink-soft">
+      <p className="max-w-[44ch] text-pretty text-ink-soft">
         Obrigado, <strong className="text-ink">{tutorName}</strong>! Toque abaixo para enviar a ficha de{" "}
         <strong className="text-ink">{catName}</strong> ({service}) no WhatsApp das profissionais.
       </p>
-      <a href={link} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "pill-lg" }), "w-full")}>
+      <a href={link} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: "pill-lg" }), "mt-2 w-full")}>
         Confirmar no WhatsApp
+        <ArrowRightIcon
+          aria-hidden
+          strokeWidth={1.5}
+          className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/button:translate-x-1 motion-reduce:transition-none"
+        />
       </a>
-      <Button type="button" variant="ghost" size="pill" className="w-full text-ink-soft" onClick={onReset}>
+      <Button type="button" variant="ghost" size="pill" className="w-full text-ink-soft hover:text-petrol-deep" onClick={onReset}>
         Preencher outra ficha
       </Button>
     </div>

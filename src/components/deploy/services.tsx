@@ -14,7 +14,7 @@ import {
 import heroCatHome from "@/assets/hero-cat-home.jpg";
 import { ChooseServiceButton } from "@/components/booking-context";
 import { Reveal } from "@/components/deploy/reveal";
-import { Container, Eyebrow, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
 import { buttonVariants } from "@/components/ui/button";
 import { services, servicesUi, type ServiceId } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -64,7 +64,6 @@ export function Services() {
       <Container className="grid gap-3 sm:gap-4 lg:gap-5">
         <header data-reveal className="mb-4 flex flex-wrap items-end justify-between gap-8 lg:mb-5">
           <div>
-            <Eyebrow className="text-rose-text">{servicesUi.eyebrow}</Eyebrow>
             <SectionTitle className="text-balance">{servicesUi.title}</SectionTitle>
           </div>
           <SectionLead className="mt-0 max-w-[36ch] text-pretty">{servicesUi.lead}</SectionLead>
@@ -96,7 +95,11 @@ export function Services() {
                 )}
               >
                 {servicesUi.cta}
-                <ArrowRightIcon aria-hidden strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRightIcon
+                  aria-hidden
+                  strokeWidth={1.5}
+                  className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none"
+                />
               </span>
             </span>
 
@@ -134,12 +137,12 @@ export function Services() {
                     <span className="grid size-12 place-items-center rounded-full bg-sand text-rose-text ring-1 ring-petrol/10 transition-colors duration-300 group-hover:bg-cream/12 group-hover:text-rose group-hover:ring-cream/20 group-focus-visible:bg-cream/12 group-focus-visible:text-rose group-active:bg-cream/12 group-active:text-rose group-data-[selected]:bg-cream/12 group-data-[selected]:text-rose group-data-[selected]:ring-cream/20">
                       <Icon aria-hidden strokeWidth={1.5} className="size-5" />
                     </span>
-                    <span className="font-serif text-base font-medium text-rose-text transition-colors duration-300 group-hover:text-rose group-focus-visible:text-rose group-active:text-rose group-data-[selected]:text-rose">
+                    <span className="font-serif text-base font-medium text-rose-text tabular-nums transition-colors duration-300 group-hover:text-rose group-focus-visible:text-rose group-active:text-rose group-data-[selected]:text-rose">
                       {number}
                     </span>
                   </span>
 
-                  <strong className="mt-6 block font-serif text-[23px] leading-tight font-medium text-petrol-deep transition-colors duration-300 group-hover:text-cream group-focus-visible:text-cream group-active:text-cream group-data-[selected]:text-cream">
+                  <strong className="mt-6 block font-serif text-[23px] leading-tight font-medium text-balance text-petrol-deep transition-colors duration-300 group-hover:text-cream group-focus-visible:text-cream group-active:text-cream group-data-[selected]:text-cream">
                     {service.label}
                   </strong>
                   <span className="mt-2 block pb-5 text-base leading-[1.55] text-pretty text-ink-soft transition-colors duration-300 group-hover:text-cream/80 group-focus-visible:text-cream/80 group-active:text-cream/80 group-data-[selected]:text-cream/80 sm:text-[15px]">
@@ -147,11 +150,11 @@ export function Services() {
                   </span>
 
                   <span className="mt-auto flex items-center justify-between border-t border-petrol/10 pt-4 text-sm font-medium text-petrol transition-colors duration-300 group-hover:border-cream/15 group-hover:text-rose group-focus-visible:border-cream/15 group-focus-visible:text-rose group-active:border-cream/15 group-active:text-rose group-data-[selected]:border-cream/15 group-data-[selected]:text-rose">
-                    <span>Selecionar serviço</span>
+                    <span>{servicesUi.selectCta}</span>
                     <ArrowRightIcon
                       aria-hidden
                       strokeWidth={1.5}
-                      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                      className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none"
                     />
                   </span>
                 </ChooseServiceButton>
@@ -175,7 +178,7 @@ export function Services() {
               </span>
               <span>
                 <span className="mb-1 inline-block text-xs font-semibold tracking-[0.14em] text-rose-text uppercase transition-colors duration-300 group-hover:text-rose group-focus-visible:text-rose group-active:text-rose group-data-[selected]:text-rose">
-                  Atendimento à distância
+                  {servicesUi.remoteBadge}
                 </span>
                 <strong className="block font-serif text-[23px] leading-tight font-medium text-petrol-deep transition-colors duration-300 group-hover:text-cream group-focus-visible:text-cream group-active:text-cream group-data-[selected]:text-cream">
                   {last.label}
@@ -187,11 +190,11 @@ export function Services() {
             </span>
 
             <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-petrol/30 px-5 py-2.5 text-sm font-medium text-petrol transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-petrol-deep group-focus-visible:border-white group-focus-visible:bg-white group-focus-visible:text-petrol-deep group-active:border-white group-active:bg-white group-active:text-petrol-deep group-data-[selected]:border-white group-data-[selected]:bg-white group-data-[selected]:text-petrol-deep sm:self-center">
-              Agendar online
+              {servicesUi.remoteCta}
               <ArrowRightIcon
                 aria-hidden
                 strokeWidth={1.5}
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 motion-reduce:transition-none"
               />
             </span>
           </ChooseServiceButton>

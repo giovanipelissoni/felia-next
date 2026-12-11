@@ -5,8 +5,7 @@
 /*
   FELIA — tokens de cor (regras de uso em DESIGN.md)
   Fundos de seção: só petróleo escuro #183240 e creme #FAF9F6. Branco só em cartões.
-  Destaque: petróleo #28536B em fundo claro, água #A8DADC em fundo petróleo.
-  Rosa #D9829B só na abertura (o "sair de casa." do título).
+  Destaque: petróleo #28536B em fundo claro; rosa #A4506A em fundo claro e #D9829B em fundo petróleo.
 */
 
 @theme inline {
@@ -106,16 +105,34 @@
   }
   html {
     @apply font-sans;
+    color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    scrollbar-color: rgb(40 83 107 / 0.28) transparent;
   }
   body {
     @apply bg-background text-foreground antialiased;
     overflow-x: clip;
   }
+  ::selection {
+    background-color: rgb(217 130 155 / 0.28);
+    color: var(--felia-petrol-deep);
+  }
+  [data-surface="dark"] ::selection {
+    background-color: rgb(217 130 155 / 0.35);
+    color: var(--felia-cream);
+  }
+  input,
+  textarea,
+  select {
+    caret-color: var(--felia-petrol);
+  }
   :focus-visible {
     outline: 2px solid var(--felia-petrol);
     outline-offset: 3px;
+  }
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--felia-cream);
   }
   @media (prefers-reduced-motion: reduce) {
     html {

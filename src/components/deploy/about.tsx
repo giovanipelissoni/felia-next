@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Container, Eyebrow, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
 import { TeamPhoto, duoPhoto } from "@/components/deploy/team-photo";
 import { Reveal } from "@/components/deploy/reveal";
 import { aboutUi, team } from "@/content/site";
@@ -23,7 +23,6 @@ export function About() {
       <Container>
         <div className="grid items-center gap-[clamp(40px,6vw,96px)] lg:grid-cols-[1.1fr_0.9fr]">
           <div data-reveal>
-            <Eyebrow className="text-rose-text">{aboutUi.eyebrow}</Eyebrow>
             <SectionTitle className="text-balance">{aboutUi.title}</SectionTitle>
             <SectionLead className="text-pretty">{aboutUi.lead}</SectionLead>
             <blockquote className="mt-8 border-l-2 border-petrol pl-5 font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.6rem)] leading-snug font-normal text-pretty text-petrol italic">
@@ -71,7 +70,7 @@ export function About() {
                     </p>
                   </div>
                 </div>
-                <p className="mt-6 border-t border-petrol/12 pt-6 text-[15.5px] leading-[1.65] text-pretty text-ink-soft transition-colors duration-300 group-hover:border-cream/15 group-hover:text-cream/80">
+                <p className="mt-6 border-t border-petrol/12 pt-6 text-base leading-[1.65] text-pretty text-ink-soft transition-colors duration-300 group-hover:border-cream/15 group-hover:text-cream/80 sm:text-[15.5px]">
                   {person.bio}
                 </p>
                 {/* mt-auto: as pílulas ficam no pé do cartão, alinhadas entre os dois cartões. */}

@@ -6,7 +6,7 @@ import { ArrowRightIcon, MenuIcon } from "lucide-react";
 import wordmark from "@/assets/logo-medicina-felina.png";
 import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { whatsappLink } from "@/content/site";
+import { poster, whatsappLink } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
@@ -149,7 +149,7 @@ export function SiteHeader() {
             <Image
               src={wordmark}
               alt=""
-              priority
+              loading="eager"
               sizes="112px"
               className={cn(
                 "h-auto w-[96px] transition-[filter] duration-300 motion-reduce:transition-none sm:w-[112px]",
@@ -279,7 +279,7 @@ function SectionDrawer({
                       isActive ? "bg-petrol-deep text-cream" : "text-petrol-deep hover:bg-sand/80",
                     )}
                   >
-                    <span className={cn("w-6 font-serif text-sm font-medium", isActive ? "text-rose" : "text-rose-text")}>
+                    <span className={cn("w-6 font-serif text-sm font-medium tabular-nums", isActive ? "text-rose" : "text-rose-text")}>
                       {num}
                     </span>
                     <span className="font-serif text-[19px] font-medium">{item.fullLabel}</span>
@@ -301,13 +301,13 @@ function SectionDrawer({
             <ArrowRightIcon aria-hidden strokeWidth={1.5} />
           </a>
           <a
-            href={whatsappLink("Olá! Vim pelo site da FELIA.")}
+            href={whatsappLink(poster.heroWhatsappHello)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => onOpenChange(false)}
             className={cn(buttonVariants({ variant: "outline-brand", size: "pill" }), "w-full")}
           >
-            Falar no WhatsApp
+            {poster.heroWhatsapp}
           </a>
         </SheetFooter>
       </SheetContent>
@@ -324,12 +324,12 @@ function MobileDock({ visible }: { visible: boolean }) {
       aria-hidden={!visible}
       inert={!visible}
       className={cn(
-        "fixed inset-x-3 bottom-3 z-30 grid grid-cols-2 gap-2.5 rounded-full bg-white p-2.5 shadow-soft transition-[translate,opacity] duration-300 sm:hidden motion-reduce:transition-none",
+        "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 grid grid-cols-2 gap-2.5 rounded-full bg-white p-2.5 ring-1 ring-petrol/12 shadow-[0_6px_24px_-4px_rgb(24_50_64/0.18)] transition-[translate,opacity] duration-300 sm:hidden motion-reduce:transition-none",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[calc(100%+16px)] opacity-0",
       )}
     >
       <a
-        href={whatsappLink("Olá! Vim pelo site da FELIA.")}
+        href={whatsappLink(poster.heroWhatsappHello)}
         target="_blank"
         rel="noopener noreferrer"
         className={cn(buttonVariants({ variant: "outline-brand", size: "pill" }), "px-3")}

@@ -37,7 +37,7 @@ export function VetAtHome() {
         <header data-reveal className="max-w-[54rem]">
           <h2 className="font-display text-[clamp(2.6rem,1.4rem+4.3vw,5rem)] leading-[0.98] font-light tracking-[-0.025em] text-balance text-cream">
             {vetAtHomeUi.displayLead}{" "}
-            <span className="block text-rose italic">{vetAtHomeUi.displayAccent}</span>
+            <span className="block text-rose">{vetAtHomeUi.displayAccent}</span>
           </h2>
           <p className="mt-6 max-w-[54ch] text-lg leading-[1.6] text-pretty text-cream/80">
             {vetAtHomeUi.lead}

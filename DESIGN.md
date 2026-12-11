@@ -11,7 +11,7 @@ Onde fica cada coisa no código: `CLAUDE.md`.
 Calma, acolhedora e clinicamente confiável: uma clínica boutique que vai até a casa do gato.
 Editorial e com respiro, sem cara de "template de pet shop".
 
-- O petróleo transmite segurança médica. O rosa é a cor de assinatura: o itálico dos títulos da abertura e do fechamento e os rótulos pequenos de todas as seções.
+- O petróleo transmite segurança médica. O rosa é a cor de assinatura: o realce da última linha nos títulos display, os cargos, legendas e ícones.
 - A página começa e termina igual, como capa e contracapa: a abertura promete, o fechamento convida.
 - A página alterna faixas escuras e claras, como capítulos.
 - Nada de ruído: poucos elementos por tela, um destaque por vez.
@@ -27,8 +27,8 @@ Editorial e com respiro, sem cara de "template de pet shop".
 | `petrol-deep` | `#183240` | **Fundo escuro único** (abertura, faixas escuras, rodapé) |
 | `cream` | `#FAF9F6` | **Fundo claro padrão** das seções |
 | `white` | `#FFFFFF` | **Só dentro de cartões** (ficha, recados, serviços, Sobre nós) |
-| `rose-text` | `#A4506A` | **Rosa da marca em fundo claro** (creme e branco): eyebrows, cargos, legendas, links, nomes e ícones. Substitui o `#D9829B` nesses fundos (regra de dez/2026) |
-| `rose` | `#D9829B` | **Rosa da marca em fundo petróleo**: eyebrows das faixas escuras, títulos do rodapé, etapa atual da ficha, o itálico dos títulos da abertura e do fechamento. No petróleo o `#A4506A` some (≈2,4:1), por isso o claro fica só ali |
+| `rose-text` | `#A4506A` | **Rosa da marca em fundo claro** (creme e branco): cargos, legendas, links, nomes e ícones. Substitui o `#D9829B` nesses fundos (regra de dez/2026) |
+| `rose` | `#D9829B` | **Rosa da marca em fundo petróleo**: títulos do rodapé, etapa atual da ficha e o realce dos títulos display (abertura, Por que em casa e fechamento). No petróleo o `#A4506A` some (≈2,4:1), por isso o claro fica só ali |
 | `petrol` | `#28536B` | **Destaque em fundo claro**: botões, números da consulta, citação, anel dos avatares |
 | `aqua` | `#A8DADC` | Fora de uso como destaque |
 | `sand` | `#F3F0EA` | Detalhe neutro dentro de cartões (balões dos recados). Nunca fundo de seção |
@@ -44,9 +44,9 @@ Editorial e com respiro, sem cara de "template de pet shop".
 2. **Um petróleo escuro só** (`#183240`). Não criar outro tom de petróleo para fundo.
 3. **Alternar escuro e claro.** Duas seções vizinhas não repetem o mesmo fundo.
 4. **Branco só em cartões**, nunca como fundo de seção.
-5. **Rosa = cor de destaque da marca**: rótulos (títulos pequenos, cargos, legendas), ícones de serviço e o itálico dos títulos gigantes. **Em fundo claro, `#A4506A`; em fundo petróleo, `#D9829B`.** Não usar rosa em botões, fundos de seção ou molduras.
+5. **Rosa = cor de destaque da marca**: rótulos de função (cargos, legendas), ícones de serviço e a linha de destaque dos títulos display. **Em fundo claro, `#A4506A`; em fundo petróleo, `#D9829B`.** Não usar rosa em botões, fundos de seção ou molduras.
 6. **Botões e links de ação em petróleo `#28536B`** (fundo claro) ou brancos (fundo petróleo). Rosa bebê (`blush`) fora de uso.
-7. Sobre o petróleo: títulos e números em branco, texto em `white/80`, eyebrow em rosa, botão `light`.
+7. Sobre o petróleo: títulos e números em branco, texto em `cream/80`, botão `light`.
 8. **Contraste:** texto pequeno precisa de 4,5:1. Por isso o rosa claro `#D9829B` não é usado em fundo claro (2,6:1); lá vale o `#A4506A`.
 9. Sem gradientes decorativos, glassmorphism, sombras pesadas ou preto puro.
 
@@ -77,17 +77,17 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 - **Fraunces** (variável, com os eixos `SOFT` e `opsz`): todos os títulos. Serifa de livro com curvas
   macias: acolhedora sem ser infantil. O tamanho óptico (`opsz`) se ajusta sozinho: fina no tamanho
   gigante, firme nos títulos pequenos. `WONK 0` sempre (sem as letras "tortas" do itálico).
-  - **Títulos gigantes** da abertura ("Seu gato / não precisa / *sair de casa.*") e do fechamento
-    ("No tempo dele, / no lugar dele, / *do jeito dele.*"): classe `font-display`, peso 300 (`font-light`),
-    `SOFT 100`, entrelinha 0.95, espaçamento -0.025em.
+  - **Títulos gigantes** da abertura ("Seu gato / não precisa / sair de casa.") e do fechamento
+    ("No tempo dele, / no lugar dele, / do jeito dele."): classe `font-display`, peso 300 (`font-light`),
+    `SOFT 100`, entrelinha 0.95, espaçamento -0.025em, sem itálico (romano puro).
   - **Títulos das seções, cartões, perguntas e números**: classe `font-serif`, peso 500 (`font-medium`),
     `SOFT 50`. Citações e legendas em itálico, peso 400.
   - Os valores de `SOFT`/`WONK` ficam em `globals.css` (`.font-serif` e `.font-display`): não repetir nos componentes.
   - Não usar peso 600 ou mais: a Fraunces fica pesada e perde a calma.
 - **Figtree**: todo o resto (texto, botões, formulário). Corpo 17px no desktop, nunca abaixo de 16px no celular.
 - Acentos e ç: os dois arquivos usam o subconjunto `latin`, que já cobre o português.
-- Eyebrows: Figtree 13px, caixa alta, espaçamento 0.14em, sempre em rosa `#D9829B` (componente `Eyebrow`).
-- Itálico em rosa: na última linha dos títulos display da abertura, da seção **Por que em casa** (*"Em casa, ele se mostra."*) e do fechamento.
+- Sem kickers/eyebrows acima dos títulos de seção: os títulos carregam seu próprio peso sem rótulos em caixa alta acima deles. Na abertura, a localização ("Medicina felina em casa · Guarulhos e SP") aparece abaixo da linha fina, junto ao texto introdutório.
+- Realce rosa em romano (`text-rose`, sem itálico): na última linha dos títulos display da abertura, da seção **Por que em casa** ("Em casa, ele se mostra.") e do fechamento.
 
 ---
 
@@ -116,13 +116,13 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 
 ### Seções
 - **Sobre nós**: polaroid das duas + um cartão para cada uma com avatar redondo e assinatura (nome e cargo), bio alinhada à esquerda; citação com linha petróleo.
-- **Por que em casa** (`#veterinaria`): manchete display em Fraunces (*"Na clínica, ele se defende. / Em casa, ele se mostra."* em itálico rosa) abrindo o contraste em 2 colunas — à esquerda, bloco contido sobre o petróleo com as 4 dores na clínica comum (`XIcon`) e frase de fechamento na base; à direita, cartão branco elevado com foto dos gatos no sofá (`gatos-sofa.jpg`, enquadramento `object-[center_35%]`), selo de `Check`, os 4 benefícios em casa e botão `Agendar consulta em casa`.
+- **Por que em casa** (`#veterinaria`): manchete display em Fraunces romano ("Na clínica, ele se defende. / Em casa, ele se mostra." com segunda linha em rosa `#D9829B`) abrindo o contraste em 2 colunas — à esquerda, bloco contido sobre o petróleo com as 4 dores na clínica comum (`XIcon`) e frase de fechamento na base; à direita, cartão branco elevado com foto dos gatos no sofá (`gatos-sofa.jpg`, enquadramento `object-[center_35%]`), selo de `Check`, os 4 benefícios em casa e botão `Agendar consulta em casa`.
 - **Consulta em casa**: foto fixa + etapas que rolam, números em petróleo (validar o texto com a Dra. Gabriella).
 - **Depoimentos**: "celular" branco com os recados em balões creme (`sand`), nomes e ícone em petróleo, como chegam pelo WhatsApp.
 - **Serviços** (`#servicos`): estrutura em 3 andares (Rota D). Consulta clínica no topo (imagem sobreposta com véu petróleo no celular; banner em 2 colunas com foto à direita no desktop), 6 serviços presenciais em grade `3×2` e Consultoria online em faixa cheia. Os cartões brancos mantêm cápsula `sand` + `#A4506A` e invertem para `#183240` com `#D9829B` no hover, foco, clique ou serviço selecionado (`data-selected`). Cada cartão abre a ficha com o serviço já marcado.
 - **Agendamento**: ficha branca em 3 etapas sobre o petróleo; à esquerda, os passos (etapa atual em rosa) e o link do WhatsApp. Na ficha, a opção marcada fica em petróleo bem suave.
 - **Dúvidas**: acordeão com linhas finas.
-- **Fechamento + rodapé** (`site-footer.tsx`): espelho da abertura. Título pequeno "Pronto para agendar?", título gigante em 3 linhas com a última em itálico rosa, linha fina, texto + os dois botões; embaixo, a logo oficial em branco (a mesma do cabeçalho), contatos, horários e créditos.
+- **Fechamento + rodapé** (`site-footer.tsx`): espelho da abertura. Título gigante em 3 linhas com a última em rosa romano (sem kicker nem itálico), linha fina, texto + os dois botões; embaixo, a logo oficial em branco (a mesma do cabeçalho), contatos, horários e créditos.
 
 ### Ícones
 - Só `lucide-react`, traço 1.5. Nada de emoji como ícone.

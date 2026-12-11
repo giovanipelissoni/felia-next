@@ -40,6 +40,9 @@ export const servicesUi = {
   lead: "Toque em um serviço para começar o agendamento já com ele selecionado.",
   cta: "Agendar este serviço",
   featuredBadge: "Comece por aqui",
+  selectCta: "Selecionar serviço",
+  remoteBadge: "Atendimento à distância",
+  remoteCta: "Agendar online",
 } as const;
 
 export const team = [
@@ -239,7 +242,7 @@ export const closingUi = {
 /** Textos da seção "Dúvidas frequentes" (src/components/deploy/faq.tsx). As perguntas ficam em `faq`. */
 export const faqUi = {
   eyebrow: "Dúvidas frequentes",
-  title: "Antes de agendar.",
+  title: "Dúvidas antes de agendar.",
   leadQuestion: "Não encontrou sua pergunta?",
   whatsappCta: "Chame no WhatsApp",
 } as const;

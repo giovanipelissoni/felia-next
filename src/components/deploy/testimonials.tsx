@@ -1,8 +1,8 @@
-import { MessageCircleHeartIcon } from "lucide-react";
+import { ArrowRightIcon, MessageCircleHeartIcon } from "lucide-react";
 import { ChooseServiceButton } from "@/components/booking-context";
 import { buttonVariants } from "@/components/deploy/button";
 import { Reveal } from "@/components/deploy/reveal";
-import { Container, Eyebrow, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
 import { testimonials, testimonialsCopy } from "@/content/site";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
@@ -20,18 +20,22 @@ const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProp
  */
 export function Testimonials() {
   return (
-    <Section id="depoimentos" data-surface="dark" className="bg-petrol-deep text-white">
+    <Section id="depoimentos" data-surface="dark" className="bg-petrol-deep text-cream">
       <Reveal />
       <Container className="grid items-center gap-[clamp(40px,6vw,96px)] lg:grid-cols-[0.85fr_1.15fr]">
         <header data-reveal>
-          <Eyebrow>{testimonialsCopy.eyebrow}</Eyebrow>
-          <SectionTitle className="text-balance text-white">{testimonialsCopy.title}</SectionTitle>
-          <SectionLead className="text-pretty text-white/80">{testimonialsCopy.lead}</SectionLead>
+          <SectionTitle className="text-balance text-cream">{testimonialsCopy.title}</SectionTitle>
+          <SectionLead className="text-pretty text-cream/80">{testimonialsCopy.lead}</SectionLead>
           <ChooseServiceButton
             service="Consulta Clínica Domiciliar"
             className={buttonVariants({ variant: "light", size: "pill", className: "mt-8 max-sm:w-full" })}
           >
             {testimonialsCopy.cta}
+            <ArrowRightIcon
+              aria-hidden
+              strokeWidth={1.5}
+              className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/button:translate-x-1 motion-reduce:transition-none"
+            />
           </ChooseServiceButton>
         </header>
 
@@ -55,7 +59,7 @@ export function Testimonials() {
               // Os recados chegam um a um, como mensagens novas.
               <li key={t.quote} data-reveal style={delay(320 + i * 220)}>
                 <figure className="group">
-                  <figcaption className="mb-1.5 ml-5 text-[13px] text-ink-soft transition-colors duration-300 group-hover:text-petrol-deep">
+                  <figcaption className="mb-1.5 ml-5 text-sm text-ink-soft transition-colors duration-300 group-hover:text-petrol-deep">
                     <strong className="font-semibold text-rose-text">{t.name}</strong> · {t.detail}
                   </figcaption>
                   <blockquote className="rounded-[20px] rounded-tl-[6px] bg-sand px-5 py-4 text-[16px] leading-[1.55] text-pretty text-ink transition-[background-color,color,translate,box-shadow] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:bg-petrol-deep group-hover:text-cream group-hover:shadow-[0_14px_30px_-14px_rgb(24_50_64/0.4)] motion-reduce:group-hover:translate-x-0">

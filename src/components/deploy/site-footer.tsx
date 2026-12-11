@@ -27,16 +27,15 @@ export async function SiteFooter() {
   return (
     <footer data-surface="dark" className="bg-petrol-deep pt-[clamp(80px,10vw,140px)] pb-7 text-cream max-sm:pb-28">
       <div className={wrap}>
-        {/* Entrada ao rolar, como uma cortina: rótulo, as 3 linhas do título, texto + botões e, por fim, o rodapé. */}
+        {/* Entrada ao rolar, como uma cortina: as 3 linhas do título, texto + botões e, por fim, o rodapé. */}
         <Reveal />
-        <p data-reveal className="mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">{closingUi.kicker}</p>
         <h2 className="font-display text-[clamp(2.65rem,1.25rem+6.15vw,7.5rem)] leading-[0.95] font-light tracking-[-0.025em]">
           {closingUi.titleLines.map((line, i) => (
             <span
               key={line}
               data-reveal
               style={delay(100 + i * 120)}
-              className={cn("block", i === closingUi.titleLines.length - 1 && "text-rose italic")}
+              className={cn("block", i === closingUi.titleLines.length - 1 && "text-rose")}
             >
               {line}
             </span>
@@ -81,7 +80,7 @@ export async function SiteFooter() {
               sizes="170px"
               className="h-auto w-[150px] brightness-0 invert sm:w-[170px]"
             />
-            <p className="mt-4 text-[15px] text-cream/70">{closingUi.tagline}</p>
+            <p className="mt-4 text-base text-cream/75 sm:text-[15px]">{closingUi.tagline}</p>
           </div>
           {/* No celular cada contato ocupa 44px de altura (toque confortável); no computador, lista compacta. */}
           <FooterList title={closingUi.contactTitle} listClassName="max-sm:gap-0">
@@ -103,11 +102,11 @@ export async function SiteFooter() {
           </FooterList>
           <FooterList title={closingUi.hoursTitle}>
             <li className="text-cream">{closingUi.hours[0]}</li>
-            <li className="text-[15px] text-cream/60">{closingUi.hours[1]}</li>
+            <li className="text-base text-cream/72 sm:text-[15px]">{closingUi.hours[1]}</li>
           </FooterList>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-cream/20 pt-5 text-[13px] text-cream/60">
+        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-cream/20 pt-5 text-[13px] text-cream/72">
           <p>
             © {year} {closingUi.brand}
           </p>

@@ -16,15 +16,12 @@ import { cn } from "@/lib/utils";
 const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
 
 /**
- * Página /mescla: a abertura do Poster seguida das seções da versão em deploy.
- * `consult` recebe a seção "Como é uma consulta em casa" (hoje, a direção C: ConsultScroll).
- * O agendamento é a ficha em 3 etapas (BookingWizard), escolhida em dez/2026.
- * O "Sobre nós" é o modelo Polaroid + vitrine (about.tsx), escolhido em dez/2026.
- * "Nossos serviços" é o Destaque + mosaico (services.tsx), escolhido em dez/2026.
- * Cabeçalho e barra do celular: site-header.tsx (opção A · Troca de cor, dez/2026).
- * Depoimentos: testimonials.tsx (opção B · Recados recebidos, dez/2026).
- * "Por que em casa": vet-at-home.tsx (opção C · Foto + motivos, dez/2026).
- * Fechamento + rodapé: site-footer.tsx (opção A · Espelho da abertura, dez/2026).
+ * Página principal da FELIA: abertura do Poster seguida das seções de produção.
+ * `consult` recebe "Como é uma consulta em casa" (ConsultScroll, direção C).
+ * Demais seções: Sobre nós (about.tsx), Por que em casa (vet-at-home.tsx · Rota A),
+ * Depoimentos (testimonials.tsx · Recados), Serviços (services.tsx · Rota D),
+ * Agendamento (booking-wizard.tsx · 3 etapas), Dúvidas (faq.tsx),
+ * Cabeçalho (site-header.tsx · barra editorial sólida) e Fechamento/rodapé (site-footer.tsx).
  */
 export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
   return (
@@ -76,21 +73,12 @@ function PosterHero() {
       className="relative isolate flex min-h-dvh items-end overflow-hidden bg-petrol-deep pt-28 pb-14 text-cream sm:pb-20"
     >
       <div className={wrap}>
-        {/* No celular o rótulo quebra em duas linhas limpas, sem o "·" sobrando no fim da primeira. */}
-        <p className="felia-hero-in mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">
-          {poster.heroKicker.split(" · ").map((part, i) => (
-            <span key={part} className="max-sm:block">
-              {i > 0 && <span aria-hidden className="max-sm:hidden"> · </span>}
-              {part}
-            </span>
-          ))}
-        </p>
         <h1 className="font-display text-[clamp(3rem,1.4rem+7.9vw,9.25rem)] leading-[0.95] font-light tracking-[-0.025em]">
           {poster.heroLines.map((line, i) => (
             <span
               key={line}
               style={heroDelay(100 + i * 110)}
-              className={cn("felia-hero-in felia-hero-line block", i === 2 && "text-rose italic")}
+              className={cn("felia-hero-in felia-hero-line block", i === 2 && "text-rose")}
             >
               {line}
             </span>
@@ -101,9 +89,12 @@ function PosterHero() {
           style={heroDelay(420)}
           className="felia-hero-rule relative mt-10 grid gap-8 pt-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-cream/20 md:grid-cols-[1fr_auto] md:items-end"
         >
-          <p style={heroDelay(540)} className="felia-hero-in max-w-[46ch] text-[17px] leading-[1.6] text-cream/80 sm:text-[19px]">
-            {poster.heroText}
-          </p>
+          <div style={heroDelay(540)} className="felia-hero-in max-w-[46ch]">
+            <p className="text-[15px] font-medium text-rose">{poster.heroKicker}</p>
+            <p className="mt-2 text-[17px] leading-[1.6] text-cream/80 sm:text-[19px]">
+              {poster.heroText}
+            </p>
+          </div>
           <div style={heroDelay(640)} className="felia-hero-in flex flex-wrap gap-3">
             <a
               href="#agendamento"

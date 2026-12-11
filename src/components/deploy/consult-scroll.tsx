@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ArrowRightIcon } from "lucide-react";
 import heroCatHome from "@/assets/hero-cat-home.jpg";
 import heroCatPill from "@/assets/hero-cat-pill.jpg";
 import { ChooseServiceButton } from "@/components/booking-context";
 import { buttonVariants } from "@/components/deploy/button";
 import { Reveal } from "@/components/deploy/reveal";
-import { Container, Eyebrow, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
 import { consultation } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -61,7 +62,7 @@ export function ConsultScroll() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className={cn(
-                  "object-cover transition-opacity duration-700",
+                  "object-cover transition-opacity duration-700 motion-reduce:transition-none",
                   i === active % photos.length ? "opacity-100" : "opacity-0",
                 )}
               />
@@ -72,11 +73,14 @@ export function ConsultScroll() {
               {steps.map((step, i) => (
                 <span
                   key={step.title}
-                  className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= active ? "bg-petrol" : "bg-petrol/15")}
+                  className={cn(
+                    "h-1 flex-1 rounded-full transition-colors duration-500 motion-reduce:transition-none",
+                    i <= active ? "bg-petrol" : "bg-petrol/15",
+                  )}
                 />
               ))}
             </div>
-            <p className="mt-3 text-[14px] text-rose-text">
+            <p className="mt-3 text-[14px] text-rose-text tabular-nums">
               Etapa {active + 1} de {steps.length} · <span className="font-medium">{steps[active].short}</span>
             </p>
           </div>
@@ -84,38 +88,65 @@ export function ConsultScroll() {
 
         <div>
           <header data-reveal style={delay(100)}>
-            <Eyebrow className="text-rose-text">{consultation.eyebrow}</Eyebrow>
             <SectionTitle className="text-balance">{consultation.title}</SectionTitle>
             <SectionLead className="text-pretty">{consultation.lead}</SectionLead>
           </header>
 
           <ol className="mt-10 border-b border-petrol/15 lg:mt-16">
-            {steps.map((step, i) => (
-              <li
-                key={step.title}
-                ref={(el) => { itemsRef.current[i] = el; }}
-                data-index={i}
-                data-reveal
-                className="border-t border-petrol/15 py-8 lg:flex lg:min-h-[42vh] lg:flex-col lg:justify-center lg:py-10"
-              >
-                {/* O "acende/apaga" fica num bloco interno, separado da entrada ao rolar do <li>.
-                    50%: as etapas fora de foco continuam legíveis para quem lê adiantado. */}
-                <div
+            {steps.map((step, i) => {
+              const isActive = i === active;
+              return (
+                <li
+                  key={step.title}
+                  ref={(el) => { itemsRef.current[i] = el; }}
+                  data-index={i}
+                  data-reveal
                   className={cn(
-                    "transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    i === active ? "lg:opacity-100" : "lg:opacity-50",
+                    "border-t py-8 transition-colors duration-500 motion-reduce:transition-none lg:flex lg:min-h-[42vh] lg:flex-col lg:justify-center lg:py-10",
+                    isActive ? "border-petrol/45" : "border-petrol/15",
                   )}
                 >
-                <span className="font-serif text-[clamp(3rem,2.4rem+2vw,4.5rem)] leading-none font-medium text-petrol" aria-hidden>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-serif text-[clamp(1.6rem,1.3rem+1vw,2.2rem)] leading-tight font-medium text-petrol-deep">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-[48ch] text-[17px] leading-[1.65] text-pretty text-ink-soft">{step.text}</p>
-                </div>
-              </li>
-            ))}
+                  {/* Contraste WCAG AA preservado em todas as etapas (sem opacity-50); a etapa ativa
+                      se destaca pela cor cheia do número, indicador rosa e leve deslocamento. */}
+                  <div
+                    className={cn(
+                      "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                      isActive && "lg:translate-x-1.5",
+                    )}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={cn(
+                          "font-serif text-[clamp(3rem,2.4rem+2vw,4.5rem)] leading-none font-medium tabular-nums transition-colors duration-500 motion-reduce:transition-none",
+                          isActive ? "text-petrol" : "text-petrol/72",
+                        )}
+                        aria-hidden
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "hidden size-2 rounded-full bg-rose-text transition-opacity duration-500 motion-reduce:transition-none lg:inline-block",
+                          isActive ? "opacity-100" : "opacity-0",
+                        )}
+                      />
+                    </div>
+                    <h3
+                      className={cn(
+                        "mt-3 font-serif text-[clamp(1.6rem,1.3rem+1vw,2.2rem)] leading-tight font-medium text-balance transition-colors duration-500 motion-reduce:transition-none",
+                        isActive ? "text-petrol-deep" : "text-petrol-deep/80",
+                      )}
+                    >
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 max-w-[48ch] text-base leading-[1.65] text-pretty text-ink-soft sm:text-[17px]">
+                      {step.text}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
 
           <ChooseServiceButton
@@ -123,6 +154,11 @@ export function ConsultScroll() {
             className={buttonVariants({ size: "pill", className: "mt-10 max-sm:w-full" })}
           >
             {consultation.cta}
+            <ArrowRightIcon
+              aria-hidden
+              strokeWidth={1.5}
+              className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/button:translate-x-1 motion-reduce:transition-none"
+            />
           </ChooseServiceButton>
         </div>
       </Container>
