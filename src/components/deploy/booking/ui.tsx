@@ -8,7 +8,7 @@ import { bookingUi, onRequestRegions, priorityNeighborhoods } from "@/content/si
 import { cn } from "@/lib/utils";
 
 export const fieldClass =
-  "h-12 rounded-xl border-input bg-cream px-3.5 text-base md:text-base focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15";
+  "h-12 rounded-xl border-petrol/30 bg-cream px-3.5 text-base transition-colors hover:border-petrol/60 md:text-base focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15";
 
 export type FieldA11yProps = { id: string; "aria-invalid"?: true; "aria-describedby"?: string };
 
@@ -42,7 +42,7 @@ export function NativeSelect({ className, ...props }: React.ComponentProps<"sele
     <div className="relative">
       <select
         className={cn(
-          "h-12 w-full appearance-none rounded-xl border border-input bg-cream pr-10 pl-3.5 text-base text-ink outline-none transition-colors focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15 aria-invalid:border-destructive",
+          "h-12 w-full appearance-none rounded-xl border border-petrol/30 bg-cream pr-10 pl-3.5 text-base text-ink outline-none transition-colors hover:border-petrol/60 focus-visible:border-petrol focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-petrol/15 aria-invalid:border-destructive",
           className,
         )}
         {...props}
@@ -63,8 +63,9 @@ export function Chip({
       type="button"
       aria-pressed={active}
       className={cn(
-        "min-h-10 rounded-full border px-3.5 text-[14px] font-medium transition-colors",
-        active ? "border-petrol bg-petrol text-white" : "border-border bg-cream text-ink hover:border-petrol",
+        // 44px de altura (toque no celular); leve "afundar" ao tocar, sem movimento para quem pediu menos animação.
+        "min-h-11 rounded-full border px-3.5 text-[14px] font-medium transition-[color,background-color,border-color,scale] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol motion-reduce:active:scale-100",
+        active ? "border-petrol bg-petrol text-white" : "border-petrol/30 bg-cream text-ink hover:border-petrol",
         className,
       )}
       {...props}
@@ -136,8 +137,8 @@ export function SuccessCard({
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus(), []);
   return (
-    <div className="grid gap-3.5 text-center" role="status">
-      <h3 ref={ref} tabIndex={-1} className="font-serif text-[32px] font-semibold text-petrol-deep outline-none">
+    <div className="felia-step-in grid gap-3.5 text-center" role="status">
+      <h3 ref={ref} tabIndex={-1} className="font-serif text-[32px] font-medium text-petrol-deep outline-none">
         Ficha pronta!
       </h3>
       <p className="text-ink-soft">

@@ -50,7 +50,7 @@ export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
           <Faq />
         </DeployTheme>
       </main>
-      {/* Fora do DeployTheme: o fechamento usa a fonte da abertura (Instrument Serif). */}
+      {/* Fora do DeployTheme: o fechamento repete a composição da abertura (font-display). */}
       <SiteFooter />
     </BookingProvider>
   );
@@ -68,7 +68,7 @@ function PosterHero() {
         <p className="mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">
           {poster.heroKicker}
         </p>
-        <h1 className="font-serif text-[clamp(3.4rem,1.6rem+9vw,10.5rem)] leading-[0.92] font-normal tracking-[-0.02em]">
+        <h1 className="font-display text-[clamp(3rem,1.4rem+7.9vw,9.25rem)] leading-[0.95] font-light tracking-[-0.025em]">
           {poster.heroLines.map((line, i) => (
             <span key={line} className={cn("block", i === 2 && "text-rose italic")}>
               {line}

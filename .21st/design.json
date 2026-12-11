@@ -2,7 +2,7 @@
   "project": "FELIA landing page (Next.js 16, Tailwind v4, shadcn/Base UI)",
   "context": {
     "page": "/mescla (src/components/deploy/mescla-shell.tsx)",
-    "fonts": { "headings": "Cormorant Garamond", "body": "Outfit", "posterHero": "Instrument Serif" },
+    "fonts": { "headings": "Fraunces (500, SOFT 50)", "body": "Figtree", "posterHero": "Fraunces (300, SOFT 100)" },
     "colors": {
       "petrol": "#28536B",
       "petrolDeep": "#1B3A4B",
@@ -157,6 +157,18 @@
       ],
       "references": ["https://21st.dev/@ziegfiroyt/components/reveal2"],
       "notes": "Foto grande de dois gatos dormindo abraçados no sofá (gatos-sofa.jpg, enviada pelo dono) ao lado do título, 4 motivos com ícone rosa e botão branco."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Tipografia (site inteiro)",
+      "chosen": "A · Acolhedora: Fraunces nos títulos (abertura, fechamento e seções) + Figtree no texto",
+      "discarded": [
+        "B · Editorial calma: Newsreader + Source Sans 3",
+        "C · Contemporânea: DM Serif Display + DM Sans",
+        "Anterior: Instrument Serif (títulos gigantes) + Cormorant Garamond (seções) + Outfit (texto)"
+      ],
+      "references": ["https://fonts.google.com/specimen/Fraunces", "https://fonts.google.com/specimen/Figtree"],
+      "notes": "Comparação feita numa rota de teste (/fontes/[opcao], já apagada) em 1280px e 375px. Fraunces variável com SOFT e opsz: títulos gigantes em peso 300 com SOFT 100 (classe font-display), títulos das seções em 500 com SOFT 50 (font-serif); WONK 0. Figtree no texto, botões e formulário. Passa de 3 para 2 famílias; o arquivo da Fraunces é mais pesado (~260 KB latin, normal + itálico) que o conjunto anterior (~146 KB)."
     }
   ]
 }

@@ -26,7 +26,7 @@ export function About() {
             <Eyebrow className="text-rose-text">{aboutUi.eyebrow}</Eyebrow>
             <SectionTitle className="text-balance">{aboutUi.title}</SectionTitle>
             <SectionLead className="text-pretty">{aboutUi.lead}</SectionLead>
-            <blockquote className="mt-8 border-l-2 border-petrol pl-5 font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.6rem)] leading-snug font-medium text-pretty text-petrol italic">
+            <blockquote className="mt-8 border-l-2 border-petrol pl-5 font-serif text-[clamp(1.3rem,1.1rem+0.7vw,1.6rem)] leading-snug font-normal text-pretty text-petrol italic">
               “{aboutUi.quote}”
             </blockquote>
           </div>
@@ -62,7 +62,7 @@ export function About() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-serif text-[clamp(1.5rem,1.2rem+1.1vw,2.1rem)] leading-[1.1] font-semibold text-balance text-petrol-deep">
+                  <h3 className="font-serif text-[clamp(1.5rem,1.2rem+1.1vw,2.1rem)] leading-[1.1] font-medium text-balance text-petrol-deep">
                     {person.name}
                   </h3>
                   <p className="mt-1.5 text-[12px] leading-snug font-semibold tracking-[0.08em] text-rose-text uppercase sm:text-[13px]">

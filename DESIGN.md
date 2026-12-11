@@ -71,10 +71,22 @@ Toda faixa petróleo leva `data-surface="dark"`: é assim que o cabeçalho sabe 
 
 ## 3. Tipografia (tudo via `next/font`)
 
-- **Instrument Serif**: só nos dois títulos gigantes, o da abertura ("Seu gato / não precisa / *sair de casa.*") e o do fechamento ("No tempo dele, / no lugar dele, / *do jeito dele.*"). Os dois ficam fora do `DeployTheme`.
-- **Cormorant Garamond**: títulos das seções e cartões (`font-serif` dentro de `.felia-deploy`), peso 600.
-- **Outfit**: todo o resto (texto, botões, formulário). Corpo 17px no desktop, nunca abaixo de 16px no celular.
-- Eyebrows: Outfit 13px, caixa alta, espaçamento 0.14em, sempre em rosa `#D9829B` (componente `Eyebrow`).
+Duas famílias, escolhidas em dez/2026 (opção A · Acolhedora, comparada com Newsreader + Source Sans 3
+e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `src/app/globals.css`.
+
+- **Fraunces** (variável, com os eixos `SOFT` e `opsz`): todos os títulos. Serifa de livro com curvas
+  macias: acolhedora sem ser infantil. O tamanho óptico (`opsz`) se ajusta sozinho: fina no tamanho
+  gigante, firme nos títulos pequenos. `WONK 0` sempre (sem as letras "tortas" do itálico).
+  - **Títulos gigantes** da abertura ("Seu gato / não precisa / *sair de casa.*") e do fechamento
+    ("No tempo dele, / no lugar dele, / *do jeito dele.*"): classe `font-display`, peso 300 (`font-light`),
+    `SOFT 100`, entrelinha 0.95, espaçamento -0.025em.
+  - **Títulos das seções, cartões, perguntas e números**: classe `font-serif`, peso 500 (`font-medium`),
+    `SOFT 50`. Citações e legendas em itálico, peso 400.
+  - Os valores de `SOFT`/`WONK` ficam em `globals.css` (`.font-serif` e `.font-display`): não repetir nos componentes.
+  - Não usar peso 600 ou mais: a Fraunces fica pesada e perde a calma.
+- **Figtree**: todo o resto (texto, botões, formulário). Corpo 17px no desktop, nunca abaixo de 16px no celular.
+- Acentos e ç: os dois arquivos usam o subconjunto `latin`, que já cobre o português.
+- Eyebrows: Figtree 13px, caixa alta, espaçamento 0.14em, sempre em rosa `#D9829B` (componente `Eyebrow`).
 - Itálico em rosa: só na última linha dos títulos da abertura e do fechamento.
 
 ---

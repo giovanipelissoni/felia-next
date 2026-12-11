@@ -16,10 +16,10 @@ async function getCurrentYear() {
 
 /**
  * Fechamento + rodapé (opção A · "Espelho da abertura", escolhida em dez/2026): repete a
- * composição da abertura, como capa e contracapa. Título gigante em Instrument Serif com a
+ * composição da abertura, como capa e contracapa. Título gigante em Fraunces (font-display) com a
  * última linha em itálico rosa, linha fina, texto + os dois botões; embaixo, a logo oficial
  * em branco (a mesma do cabeçalho), contatos, horários e créditos.
- * Fica fora do `DeployTheme` para usar a mesma fonte da abertura. Textos: `closingUi`.
+ * Fica fora do `DeployTheme`, como a abertura. Textos: `closingUi`.
  */
 export async function SiteFooter() {
   const year = await getCurrentYear();
@@ -27,7 +27,7 @@ export async function SiteFooter() {
     <footer data-surface="dark" className="bg-petrol-deep pt-[clamp(80px,10vw,140px)] pb-7 text-cream max-sm:pb-28">
       <div className={wrap}>
         <p className="mb-5 text-[13px] font-medium tracking-[0.18em] text-rose uppercase">{closingUi.kicker}</p>
-        <h2 className="font-serif text-[clamp(3rem,1.4rem+7vw,8.5rem)] leading-[0.92] font-normal tracking-[-0.02em]">
+        <h2 className="font-display text-[clamp(2.65rem,1.25rem+6.15vw,7.5rem)] leading-[0.95] font-light tracking-[-0.025em]">
           {closingUi.titleLines.map((line, i) => (
             <span key={line} className={cn("block", i === closingUi.titleLines.length - 1 && "text-rose italic")}>
               {line}

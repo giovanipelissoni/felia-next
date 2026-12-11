@@ -22,7 +22,7 @@ export function SectionTitle({ className, ...props }: React.ComponentProps<"h2">
   return (
     <h2
       className={cn(
-        "font-serif text-[clamp(2rem,1.4rem+2.2vw,3rem)] leading-[1.08] font-semibold tracking-[-0.01em] text-petrol-deep",
+        "font-serif text-[clamp(2rem,1.4rem+2.2vw,3rem)] leading-[1.08] font-medium tracking-[-0.01em] text-petrol-deep",
         className,
       )}
       {...props}

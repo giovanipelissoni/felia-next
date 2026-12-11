@@ -54,7 +54,7 @@ export function VetAtHome() {
                   {/* mt-0.5: centraliza o ícone (24px) com a primeira linha do título (27,5px). */}
                   <Icon aria-hidden strokeWidth={1.5} className="mt-0.5 size-6 shrink-0 text-rose" />
                   <span>
-                    <strong className="block font-serif text-[22px] leading-tight font-semibold">{reason.title}</strong>
+                    <strong className="block font-serif text-[22px] leading-tight font-medium">{reason.title}</strong>
                     <span className="mt-1 block text-base leading-[1.6] text-pretty text-white/80">{reason.text}</span>
                   </span>
                 </li>

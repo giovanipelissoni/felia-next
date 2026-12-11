@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Outfit } from "next/font/google";
+import { Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+// Títulos (abertura, fechamento e seções). Variável, com os eixos SOFT (maciez) e
+// opsz (tamanho óptico: fina e delicada no tamanho gigante, firme nos títulos menores).
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: "400",
+  axes: ["SOFT", "opsz"],
   style: ["normal", "italic"],
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+// Texto, botões e formulário.
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -42,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${instrumentSerif.variable} ${outfit.variable}`}
+      className={`${fraunces.variable} ${figtree.variable}`}
     >
       <body className="min-h-dvh text-[16px] leading-[1.65] sm:text-[17px]">{children}</body>
     </html>

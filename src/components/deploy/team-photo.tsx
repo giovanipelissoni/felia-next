@@ -47,7 +47,7 @@ export function TeamPhoto({
   return (
     <span
       aria-hidden
-      className={cn("absolute inset-0 grid place-items-center font-serif font-semibold text-petrol", monogramClassName)}
+      className={cn("absolute inset-0 grid place-items-center font-serif font-medium text-petrol", monogramClassName)}
     >
       {initials}
     </span>
@@ -111,7 +111,7 @@ export function Portrait({
       ) : (
         <span
           aria-hidden
-          className={cn("absolute inset-0 grid place-items-center font-serif font-semibold text-petrol", monogramClassName)}
+          className={cn("absolute inset-0 grid place-items-center font-serif font-medium text-petrol", monogramClassName)}
         >
           {initials}
         </span>

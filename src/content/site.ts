@@ -212,6 +212,14 @@ export const closingUi = {
   whatsappHello: "Olá! Gostaria de agendar um atendimento para o meu gato.",
 } as const;
 
+/** Textos da seção "Dúvidas frequentes" (src/components/deploy/faq.tsx). As perguntas ficam em `faq`. */
+export const faqUi = {
+  eyebrow: "Dúvidas frequentes",
+  title: "Antes de agendar.",
+  leadQuestion: "Não encontrou sua pergunta?",
+  whatsappCta: "Chame no WhatsApp",
+} as const;
+
 export const faq = [
   { q: "Como funciona a consulta veterinária em casa?", a: "A Dra. Gabriella vai até o seu endereço no horário marcado e conduz a consulta no ritmo do gato, onde ele se sentir mais confortável, sem contenção inadequada." },
   { q: "E se o meu gato for arisco ou tiver medo de estranhos?", a: "Somos treinadas no manejo Cat Friendly. Não usamos força nem imobilizações agressivas: usamos aproximação progressiva, petiscos e feromônios sintéticos para que ele entenda que está seguro." },

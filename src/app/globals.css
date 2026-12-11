@@ -26,9 +26,10 @@
   --color-sand: var(--felia-sand);
 
   /* Tipografia */
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), serif;
-  --font-heading: var(--font-instrument-serif), serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-heading: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
 
   /* shadcn */
   --color-background: var(--background);
@@ -146,11 +147,36 @@
     opacity: 0;
     translate: 0 24px;
   }
+
+  /* Troca de etapa da ficha de agendamento: o conteúdo novo entra com fade curto. */
+  .felia-step-in {
+    animation: felia-step-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
-/* Seções abaixo da abertura: fonte Cormorant. As cores vêm de :root (um petróleo só). */
+@keyframes felia-step-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/*
+  Fraunces: títulos das seções e cartões (font-serif, peso 500) com maciez média;
+  títulos gigantes da abertura e do fechamento (font-display, peso 300) com maciez máxima.
+  WONK 0 desliga as letras "tortas" do itálico, para o tom ficar calmo.
+*/
+@layer base {
+  .font-serif {
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+  .font-display {
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+  }
+}
+
+/* Seções abaixo da abertura. As cores vêm de :root (um petróleo só). */
 .felia-deploy {
-  --font-instrument-serif: var(--font-cormorant), Georgia;
   --felia-ink: #1d3442;
   --felia-ink-soft: #536977;
   --background: var(--felia-cream);

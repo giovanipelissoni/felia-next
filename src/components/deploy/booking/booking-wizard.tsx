@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, MessageCircleIcon, SendIcon } from "lucide-react";
 import { SERVICE_FIELD_ID } from "@/components/booking-context";
 import { Button } from "@/components/deploy/button";
+import { Reveal } from "@/components/deploy/reveal";
 import { Container, Eyebrow, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +18,8 @@ const stepKeys: ("catName" | "service" | "neighborhood" | "tutorName" | "whatsap
   ["neighborhood"],
   ["tutorName", "whatsapp"],
 ];
+
+const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
 
 /**
  * Agendamento do /mescla · "Ficha em 3 etapas" (opção A, escolhida em dez/2026).
@@ -55,59 +58,70 @@ export function BookingWizard() {
   return (
     // Fundo petróleo (dez/2026): o momento de decisão da página, com a ficha branca em destaque.
     <Section id="agendamento" data-surface="dark" className="bg-petrol-deep text-white">
+      <Reveal />
       <Container className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-24">
-          <Eyebrow>{bookingUi.eyebrow}</Eyebrow>
-          <SectionTitle className="text-white">{bookingUi.title}</SectionTitle>
-          <SectionLead className="text-white/80">{bookingUi.lead}</SectionLead>
+          <div data-reveal>
+            <Eyebrow>{bookingUi.eyebrow}</Eyebrow>
+            <SectionTitle className="text-balance text-white">{bookingUi.title}</SectionTitle>
+            <SectionLead className="text-pretty text-white/80">{bookingUi.lead}</SectionLead>
+          </div>
 
           <ol className="mt-8 grid gap-1 max-lg:hidden">
             {bookingUi.wizardSteps.map((s, i) => {
               const done = form.sentLink ? true : i < step;
               const current = !form.sentLink && i === step;
               return (
-                <li
-                  key={s.title}
-                  aria-current={current ? "step" : undefined}
-                  className={cn(
-                    "flex items-start gap-4 rounded-2xl px-4 py-3.5 transition-colors",
-                    current && "bg-white/10",
-                  )}
-                >
-                  <span
-                    aria-hidden
+                // O fundo da etapa atual fica num div interno: o data-reveal usa a transição do próprio li.
+                <li key={s.title} data-reveal style={delay(150 + i * 90)} aria-current={current ? "step" : undefined}>
+                  <div
                     className={cn(
-                      "grid size-9 shrink-0 place-items-center rounded-full font-serif text-lg font-semibold",
-                      done
-                        ? "bg-white text-petrol-deep"
-                        : current
-                          ? "bg-rose text-white"
-                          : "text-white ring-1 ring-white/35",
+                      "flex items-start gap-4 rounded-2xl px-4 py-3.5 transition-colors duration-300",
+                      current && "bg-white/10",
                     )}
                   >
-                    {done ? <CheckIcon className="size-4" strokeWidth={2.5} /> : i + 1}
-                  </span>
-                  <span>
-                    <strong className="block font-serif text-[22px] leading-tight font-semibold text-white">{s.title}</strong>
-                    <span className="text-[15px] text-white/70">{s.text}</span>
-                  </span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "grid size-9 shrink-0 place-items-center rounded-full font-serif text-lg font-medium transition-colors duration-300",
+                        done
+                          ? "bg-white text-petrol-deep"
+                          : current
+                            ? "bg-rose text-petrol-deep"
+                            : "text-white ring-1 ring-white/35",
+                      )}
+                    >
+                      {done ? <CheckIcon className="size-4" strokeWidth={2.5} /> : i + 1}
+                    </span>
+                    <span>
+                      <strong className="block font-serif text-[22px] leading-tight font-medium text-white">{s.title}</strong>
+                      <span className="text-[15px] text-pretty text-white/70">{s.text}</span>
+                    </span>
+                  </div>
                 </li>
               );
             })}
           </ol>
 
-          <a
-            href={whatsappLink(bookingUi.whatsappHello)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-          >
-            <MessageCircleIcon aria-hidden className="size-[18px]" />
-            {bookingUi.whatsappTitle} {bookingUi.whatsappCta}
-          </a>
+          <div data-reveal style={delay(450)}>
+            <a
+              href={whatsappLink(bookingUi.whatsappHello)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm text-[15px] font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream focus-visible:outline-solid"
+            >
+              <MessageCircleIcon aria-hidden className="size-[18px]" />
+              {bookingUi.whatsappTitle} {bookingUi.whatsappCta}
+            </a>
+          </div>
         </div>
 
-        <div id="agendamento-form" className="scroll-mt-24 rounded-[24px] bg-white text-ink p-[clamp(22px,4vw,44px)] shadow-soft">
+        <div
+          id="agendamento-form"
+          data-reveal
+          style={delay(200)}
+          className="scroll-mt-24 rounded-[24px] bg-white text-ink p-[clamp(22px,4vw,44px)] shadow-soft"
+        >
           {form.sentLink ? (
             <SuccessCard
               link={form.sentLink}
@@ -121,17 +135,19 @@ export function BookingWizard() {
               <div>
                 <div className="flex items-center justify-between text-[13px] font-medium text-ink-soft">
                   <span>Etapa {step + 1} de 3</span>
-                  <span className="text-rose">{bookingUi.required}</span>
+                  <span className="text-rose-text">{bookingUi.required}</span>
                 </div>
                 <div className="mt-2.5 flex gap-1.5" aria-hidden>
                   {[0, 1, 2].map((i) => (
                     <span key={i} className={cn("h-1.5 flex-1 rounded-full transition-colors", i <= step ? "bg-petrol" : "bg-petrol/15")} />
                   ))}
                 </div>
-                <h3 ref={headingRef} tabIndex={-1} className="mt-5 font-serif text-[30px] leading-tight font-semibold text-petrol-deep outline-none">
-                  {bookingUi.wizardSteps[step].title}
-                </h3>
-                <p className="text-[15px] text-ink-soft">{bookingUi.wizardSteps[step].text}</p>
+                <div key={step} className="felia-step-in">
+                  <h3 ref={headingRef} tabIndex={-1} className="mt-5 font-serif text-[30px] leading-tight font-medium text-petrol-deep outline-none">
+                    {bookingUi.wizardSteps[step].title}
+                  </h3>
+                  <p className="text-[15px] text-ink-soft">{bookingUi.wizardSteps[step].text}</p>
+                </div>
               </div>
 
               {step > 0 && (
@@ -143,7 +159,7 @@ export function BookingWizard() {
                     type="button"
                     id={SERVICE_FIELD_ID}
                     onClick={() => setStep(0)}
-                    className="ml-auto min-h-9 text-[14px] font-medium text-petrol underline underline-offset-4"
+                    className="ml-auto min-h-11 rounded-sm px-1 text-[14px] font-medium text-petrol underline decoration-petrol/40 underline-offset-4 transition-colors hover:decoration-petrol focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
                   >
                     Alterar
                   </button>
@@ -151,7 +167,7 @@ export function BookingWizard() {
               )}
 
               {step === 0 && (
-                <>
+                <div className="felia-step-in grid gap-5">
                   <Field label="Nome do(s) gato(s) *" id={fieldId("catName")} error={errors.catName}>
                     {(p) => (
                       <Input {...p} className={fieldClass} placeholder="Ex: Mingau e Nina"
@@ -169,7 +185,7 @@ export function BookingWizard() {
                             key={s.id}
                             className={cn(
                               "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-[15px] transition-colors has-focus-visible:ring-4 has-focus-visible:ring-petrol/15",
-                              checked ? "border-petrol bg-petrol/8 text-petrol-deep" : "border-border bg-cream hover:border-petrol",
+                              checked ? "border-petrol bg-petrol/8 text-petrol-deep" : "border-petrol/30 bg-cream hover:border-petrol",
                             )}
                           >
                             <input
@@ -189,11 +205,11 @@ export function BookingWizard() {
                     </div>
                     {errors.service && <p id="wizard-service-error" className="text-[13px] font-medium text-destructive">{errors.service}</p>}
                   </fieldset>
-                </>
+                </div>
               )}
 
               {step === 1 && (
-                <>
+                <div className="felia-step-in grid gap-5">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field label="Cidade *" id={fieldId("city")}>
                       {(p) => (
@@ -231,11 +247,11 @@ export function BookingWizard() {
                       )}
                     </Field>
                   </div>
-                </>
+                </div>
               )}
 
               {step === 2 && (
-                <>
+                <div className="felia-step-in grid gap-5">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field label="Seu nome *" id={fieldId("tutorName")} error={errors.tutorName}>
                       {(p) => (
@@ -262,7 +278,7 @@ export function BookingWizard() {
                     <div><dt className="text-[13px] text-ink-soft">Bairro</dt><dd className="font-medium text-petrol-deep">{neighborhood} · {fields.city}</dd></div>
                     <div><dt className="text-[13px] text-ink-soft">Quando</dt><dd className="font-medium text-petrol-deep">{formatDate(fields.date)} · {fields.shift.split(" (")[0]}</dd></div>
                   </dl>
-                </>
+                </div>
               )}
 
               <div className="flex items-center gap-3 pt-1">
