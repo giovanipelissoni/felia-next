@@ -91,7 +91,7 @@ export function Services() {
                 {featured.label}
               </strong>
               <span className="mt-3 block max-w-[40ch] text-[16px] leading-[1.6] text-cream/85">{featured.desc}</span>
-              <span className={cn(buttonVariants({ variant: "light", size: "pill" }), "mt-6 w-fit")}>
+              <span className={cn(buttonVariants({ variant: "light", size: "pill" }), "mt-6 w-fit group-hover:border-sand group-hover:before:h-full")}>
                 {servicesUi.cta}
                 <ArrowRightIcon aria-hidden strokeWidth={1.5} className="transition-transform group-hover:translate-x-1" />
               </span>

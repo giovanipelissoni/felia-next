@@ -169,6 +169,14 @@
       ],
       "references": ["https://fonts.google.com/specimen/Fraunces", "https://fonts.google.com/specimen/Figtree"],
       "notes": "Comparação feita numa rota de teste (/fontes/[opcao], já apagada) em 1280px e 375px. Fraunces variável com SOFT e opsz: títulos gigantes em peso 300 com SOFT 100 (classe font-display), títulos das seções em 500 com SOFT 50 (font-serif); WONK 0. Figtree no texto, botões e formulário. Passa de 3 para 2 famílias; o arquivo da Fraunces é mais pesado (~260 KB latin, normal + itálico) que o conjunto anterior (~146 KB)."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Botões (pílulas da página inteira)",
+      "chosen": "A · Preenchimento deslizante de baixo para cima via pseudo-elemento ::before (src/components/ui/button.tsx)",
+      "discarded": ["B · Ponto rosa/petróleo que expande + seta"],
+      "references": ["https://21st.dev/@henriquegpb/components/microkit-magnetic-fill-button"],
+      "notes": "Unificado src/components/deploy/button.tsx para reexportar de src/components/ui/button.tsx. Preenchimento bottom-to-top em 380ms com curva editorial (cubic-bezier(0.22, 1, 0.36, 1)) respeitando prefers-reduced-motion: default preenche com petrol-deep (#183240), outline-brand preenche com petrol (#28536B) e texto branco, light (branco) preenche com sand (#F3F0EA) e outline-light preenche com cream (#FAF9F6) e texto petrol-deep."
     }
   ]
 }
