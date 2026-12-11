@@ -75,6 +75,22 @@
         "https://21st.dev/@my/components/bento-grid"
       ],
       "notes": "Consulta clínica em cartão grande petróleo com foto e selo 'Comece por aqui'; 6 serviços em cartões com ícone lucide (blush-soft, aqua-soft, branco); consultoria online em faixa larga água. A grade conta com 8 serviços: ao mudar a lista, rever. Saiu o selo Veterinária/Equipe de cada serviço."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Cabeçalho fixo + barra do celular",
+      "chosen": "A · Troca de cor (src/components/deploy/site-header.tsx)",
+      "discarded": [
+        "B · Some ao descer, volta ao subir com fundo creme (sem barra no celular)",
+        "C · Logo grande que vira emblema + barra única no celular",
+        "Anterior: emblema em círculo creme + botão Agendar, sempre iguais"
+      ],
+      "references": [
+        "https://21st.dev/@ddoemonn/components/sticky-header",
+        "https://21st.dev/@motiondotdev/components/motion-scroll-hide-header",
+        "https://21st.dev/@laziekiki/components/morphing-scroll-navbar"
+      ],
+      "notes": "Sobre a abertura: faixa petróleo, logo oficial (logo-medicina-felina.png) em branco via filtro brightness-0 + invert e botão branco. Depois: fundo transparente, logo na cor original e botão petróleo (pedido do dono). No celular o botão do cabeçalho some e a barra WhatsApp + Agendar só entra depois da abertura: a abertura fica com 2 botões. Risco aceito: com o fundo invisível, a logo passa por cima dos títulos ao rolar."
     }
   ]
 }

@@ -1,13 +1,12 @@
-import Image from "next/image";
 import { ArrowRightIcon } from "lucide-react";
-import emblem from "@/assets/logo-felia-emblem.png";
 import { BookingProvider } from "@/components/booking-context";
 import { About } from "@/components/deploy/about";
 import { BookingWizard } from "@/components/deploy/booking/booking-wizard";
 import { Faq } from "@/components/deploy/faq";
 import { FinalCta } from "@/components/deploy/final-cta";
 import { Services } from "@/components/deploy/services";
-import { MobileDock, SiteFooter } from "@/components/deploy/site-footer";
+import { SiteFooter } from "@/components/deploy/site-footer";
+import { SiteHeader } from "@/components/deploy/site-header";
 import { Testimonials } from "@/components/deploy/testimonials";
 import { DeployTheme } from "@/components/deploy/theme";
 import { VetAtHome } from "@/components/deploy/vet-at-home";
@@ -23,6 +22,7 @@ const wrap = "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12";
  * O agendamento é a ficha em 3 etapas (BookingWizard), escolhida em dez/2026.
  * O "Sobre nós" é o modelo Polaroid + vitrine (about.tsx), escolhido em dez/2026.
  * "Nossos serviços" é o Destaque + mosaico (services.tsx), escolhido em dez/2026.
+ * Cabeçalho e barra do celular: site-header.tsx (opção A · Troca de cor, dez/2026).
  */
 export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
   return (
@@ -34,24 +34,7 @@ export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
         Pular para o conteúdo
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-30">
-        <div className={cn(wrap, "flex items-center justify-between py-4")}>
-          <a
-            href="#inicio"
-            aria-label="FELIA, início"
-            className="grid size-12 place-items-center rounded-full bg-cream shadow-soft"
-          >
-            <Image src={emblem} alt="" sizes="48px" className="h-auto w-[70%]" priority />
-          </a>
-          <a
-            href="#agendamento"
-            className={cn(buttonVariants({ variant: "light", size: "pill-sm" }), "shadow-soft")}
-          >
-            Agendar
-            <ArrowRightIcon aria-hidden strokeWidth={1.5} />
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="conteudo">
         <PosterHero />
@@ -68,7 +51,6 @@ export function MesclaShell({ consult }: { consult?: React.ReactNode }) {
       </main>
       <DeployTheme>
         <SiteFooter />
-        <MobileDock />
       </DeployTheme>
     </BookingProvider>
   );

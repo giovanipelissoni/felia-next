@@ -1,9 +1,7 @@
 import Image from "next/image";
 import { cacheLife } from "next/cache";
 import emblem from "@/assets/logo-felia-emblem.png";
-import { buttonVariants } from "@/components/deploy/button";
 import { EMAIL, INSTAGRAM, WHATSAPP_DISPLAY, whatsappLink } from "@/content/site";
-import { cn } from "@/lib/utils";
 
 async function getCurrentYear() {
   "use cache";
@@ -44,27 +42,5 @@ function FooterList({ title, children }: { title: string; children: React.ReactN
       <h3 className="mb-3.5 text-[13px] font-semibold tracking-[0.12em] text-aqua uppercase">{title}</h3>
       <ul className="grid gap-2">{children}</ul>
     </div>
-  );
-}
-
-/** Barra fixa no celular com as duas ações principais. */
-export function MobileDock() {
-  return (
-    <nav
-      aria-label="Ações rápidas"
-      className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-2 gap-2.5 rounded-full bg-white p-2.5 shadow-soft sm:hidden"
-    >
-      <a
-        href={whatsappLink("Olá! Vim pelo site da FELIA.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn(buttonVariants({ variant: "outline-brand", size: "pill" }), "px-3")}
-      >
-        WhatsApp
-      </a>
-      <a href="#agendamento" className={cn(buttonVariants({ size: "pill" }), "px-3")}>
-        Agendar
-      </a>
-    </nav>
   );
 }

@@ -175,8 +175,7 @@ export const poster = {
   heroText:
     "Consultas, vacinas, exames e acompanhamento com olhar clínico, feitos por uma médica veterinária especializada em felinos e uma pós-graduanda em medicina felina.",
   heroCta: "Agendar atendimento",
-  heroWhatsapp: "Falar no WhatsApp",
-} as const;
+  heroWhatsapp: "Falar no WhatsApp",} as const;
 
 export const faq = [
   { q: "Como funciona a consulta veterinária em casa?", a: "A Dra. Gabriella vai até o seu endereço no horário marcado e conduz a consulta no ritmo do gato, onde ele se sentir mais confortável, sem contenção inadequada." },
