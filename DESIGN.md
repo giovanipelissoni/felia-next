@@ -87,7 +87,7 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 - **Figtree**: todo o resto (texto, botões, formulário). Corpo 17px no desktop, nunca abaixo de 16px no celular.
 - Acentos e ç: os dois arquivos usam o subconjunto `latin`, que já cobre o português.
 - Sem kickers/eyebrows acima dos títulos de seção: os títulos carregam seu próprio peso sem rótulos em caixa alta acima deles. Na abertura, a localização ("Medicina felina em casa · Guarulhos e SP") aparece abaixo da linha fina, junto ao texto introdutório.
-- Realce rosa em romano (`text-rose`, sem itálico): na última linha dos títulos display da abertura, da seção **Por que em casa** ("Em casa, ele se mostra.") e do fechamento.
+- Realce rosa em romano (`text-rose`, sem itálico): na última linha dos títulos display da abertura, da seção **Por que atendimento em casa?** ("em casa?") e do fechamento.
 
 ---
 
@@ -116,7 +116,7 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 
 ### Seções
 - **Sobre nós**: polaroid das duas + um cartão para cada uma com avatar redondo e assinatura (nome e cargo), bio alinhada à esquerda; citação com linha petróleo.
-- **Por que em casa** (`#veterinaria`): manchete display em Fraunces romano ("Na clínica, ele se defende. / Em casa, ele se mostra." com segunda linha em rosa `#D9829B`) abrindo o contraste em 2 colunas — à esquerda, bloco contido sobre o petróleo com as 4 dores na clínica comum (`XIcon`) e frase de fechamento na base; à direita, cartão branco elevado com foto dos gatos no sofá (`gatos-sofa.jpg`, enquadramento `object-[center_35%]`), selo de `Check`, os 4 benefícios em casa e botão `Agendar consulta em casa`.
+- **Por que atendimento em casa?** (`#veterinaria`): editorial dividido em 2 colunas — à esquerda (fixa no desktop), título display em Fraunces romano ("Por que atendimento / em casa?" com "em casa?" em rosa `#D9829B`), introdução, foto dos gatos no sofá (`gatos-sofa.jpg`, enquadramento `object-[center_35%]`) e botão `Agendar consulta em casa`; à direita, 4 motivos diretos separados por linhas finas (ícone + título + número `01–04` à direita em rosa + resposta clínica direta), sem subtítulos em aspas e sem repetição ao empilhar no mobile.
 - **Consulta em casa**: foto fixa + etapas que rolam, números em petróleo (validar o texto com a Dra. Gabriella).
 - **Depoimentos**: "celular" branco com os recados em balões creme (`sand`), nomes e ícone em petróleo, como chegam pelo WhatsApp.
 - **Serviços** (`#servicos`): estrutura em 3 andares (Rota D). Consulta clínica no topo (imagem sobreposta com véu petróleo no celular; banner em 2 colunas com foto à direita no desktop), 6 serviços presenciais em grade `3×2` e Consultoria online em faixa cheia. Os cartões brancos mantêm cápsula `sand` + `#A4506A` e invertem para `#183240` com `#D9829B` no hover, foco, clique ou serviço selecionado (`data-selected`). Cada cartão abre a ficha com o serviço já marcado.

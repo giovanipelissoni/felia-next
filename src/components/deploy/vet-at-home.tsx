@@ -1,12 +1,10 @@
 import Image from "next/image";
 import {
   ArrowRightIcon,
-  CheckIcon,
   DogIcon,
   HourglassIcon,
   PackageXIcon,
   SearchCheckIcon,
-  XIcon,
   type LucideIcon,
 } from "lucide-react";
 import catPhoto from "@/assets/gatos-sofa.jpg";
@@ -14,160 +12,110 @@ import { ChooseServiceButton } from "@/components/booking-context";
 import { Reveal } from "@/components/deploy/reveal";
 import { Container, Section } from "@/components/deploy/section";
 import { buttonVariants } from "@/components/ui/button";
-import { clinicPains, reasons, vetAtHomeUi } from "@/content/site";
+import { vetAtHomeUi, vetObjections } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Ícone de cada benefício, na ordem de `reasons`. */
-const reasonIcon: readonly LucideIcon[] = [PackageXIcon, DogIcon, SearchCheckIcon, HourglassIcon];
+/** Ícone de cada objeção quebrada, na ordem de `vetObjections`. */
+const objectionIcon: readonly LucideIcon[] = [PackageXIcon, DogIcon, SearchCheckIcon, HourglassIcon];
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
 
+const arrowNudge =
+  "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/button:translate-x-1 motion-reduce:transition-none";
+
 /**
- * Por que atender o seu gato em casa? (Rota A · Contraste editorial lado a lado, dez/2026):
- * manchete em Fraunces display com itálico rosa confrontando dores da clínica tradicional
- * (bloco contido sobre o petróleo à esquerda) com os benefícios em casa (cartão branco
- * luminoso com foto real dos gatos no sofá e CTA que pré-seleciona a Consulta Clínica).
- * Referências 21st: Comparison Section (@mohammadshehadeh) e Us vs Them (@olewandowski1).
+ * "Por que atendimento em casa?" (Rota A · Editorial dividido, dez/2026):
+ * coluna esquerda fixa no desktop (título display romano, introdução, foto dos gatos no sofá
+ * e CTA) + coluna direita com 4 objeções reais do tutor quebradas uma a uma em sequência limpa,
+ * eliminando a repetição que ocorria no empilhamento mobile.
+ * Referência 21st: Split Image Blog List (@ziegfiroyt/blog25).
  */
 export function VetAtHome() {
   return (
     <Section id="veterinaria" data-surface="dark" className="bg-petrol-deep text-cream">
       <Reveal />
-      <Container>
-        <header data-reveal className="max-w-[54rem]">
-          <h2 className="font-display text-[clamp(2.6rem,1.4rem+4.3vw,5rem)] leading-[0.98] font-light tracking-[-0.025em] text-balance text-cream">
-            {vetAtHomeUi.displayLead}{" "}
-            <span className="block text-rose">{vetAtHomeUi.displayAccent}</span>
-          </h2>
-          <p className="mt-6 max-w-[54ch] text-lg leading-[1.6] text-pretty text-cream/80">
-            {vetAtHomeUi.lead}
-          </p>
-        </header>
+      <Container className="grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28">
+          <header data-reveal>
+            <h2 className="font-display text-[clamp(2.5rem,1.4rem+3.8vw,4.4rem)] leading-[1] font-light tracking-[-0.025em] text-balance text-cream">
+              {vetAtHomeUi.titleLead}{" "}
+              <span className="block text-rose">{vetAtHomeUi.titleAccent}</span>
+            </h2>
+            <p className="mt-5 max-w-[44ch] text-base leading-[1.6] text-pretty text-cream/80 sm:text-lg">
+              {vetAtHomeUi.lead}
+            </p>
+          </header>
 
-        <div className="mt-[clamp(40px,5vw,64px)] grid items-stretch gap-5 lg:grid-cols-[0.86fr_1.14fr] lg:gap-6">
-          {/* Coluna da Dor: contida sobre o petróleo, contraste WCAG AA (> 6:1) e ritmo natural */}
           <div
             data-reveal
-            style={delay(120)}
-            className="flex flex-col rounded-[28px] border border-cream/12 bg-cream/[0.03] p-6 sm:p-8 lg:p-9"
+            style={delay(100)}
+            className="relative mt-7 aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-sand shadow-[0_2px_6px_rgb(8_20_28/0.25),0_24px_50px_-20px_rgb(8_20_28/0.55)]"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-cream/12 pb-5">
-              <div className="min-w-0 flex-1">
-                <h3 className="font-serif text-[26px] leading-tight font-medium text-cream">
-                  {vetAtHomeUi.clinicTitle}
-                </h3>
-                <p className="mt-1 text-sm text-cream/75">{vetAtHomeUi.clinicSubtitle}</p>
-              </div>
-              <span
-                aria-hidden
-                className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full border border-cream/20 text-cream/70"
-              >
-                <XIcon strokeWidth={1.5} className="size-4" />
-              </span>
-            </div>
-
-            <ul className="mt-6 flex flex-col gap-6">
-              {clinicPains.map((pain) => (
-                <li key={pain.title} className="flex items-start gap-3.5">
-                  <span
-                    aria-hidden
-                    className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-cream/10 text-rose"
-                  >
-                    <XIcon strokeWidth={1.75} className="size-3.5" />
-                  </span>
-                  <div className="min-w-0">
-                    <strong className="block font-serif text-[20px] leading-snug font-medium text-balance text-cream/90">
-                      {pain.title}
-                    </strong>
-                    <p className="mt-1 text-base leading-[1.55] text-pretty text-cream/78 sm:text-[15px]">
-                      {pain.text}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-auto pt-7">
-              <span className="block border-t border-cream/12 pt-5 text-[15px] leading-relaxed text-pretty text-cream/75 italic">
-                {vetAtHomeUi.clinicClosing}
-              </span>
-            </p>
+            <Image
+              src={catPhoto}
+              alt={vetAtHomeUi.photoAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 520px"
+              className="object-cover object-[center_35%]"
+            />
           </div>
 
-          {/* Coluna do Benefício: cartão branco luminoso com foto enquadrada, benefícios e CTA */}
-          <div
-            data-reveal
-            style={delay(220)}
-            className="flex flex-col overflow-hidden rounded-[28px] bg-white text-ink shadow-[0_2px_6px_rgb(8_20_28/0.25),0_28px_60px_-20px_rgb(8_20_28/0.6)]"
-          >
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand sm:aspect-[2/1]">
-              <Image
-                src={catPhoto}
-                alt="Dois gatos, um escaminha e um laranja, dormindo abraçados no sofá de casa"
-                fill
-                sizes="(max-width: 1024px) 100vw, 680px"
-                className="object-cover object-[center_35%]"
-              />
-            </div>
+          <div data-reveal style={delay(180)} className="mt-8 hidden lg:block">
+            <ChooseServiceButton
+              service="Consulta Clínica Domiciliar"
+              className={buttonVariants({ variant: "light", size: "pill-lg" })}
+            >
+              {vetAtHomeUi.cta}
+              <ArrowRightIcon aria-hidden strokeWidth={1.5} className={arrowNudge} />
+            </ChooseServiceButton>
+          </div>
+        </div>
 
-            <div className="flex flex-1 flex-col p-6 sm:p-8 lg:p-9">
-              <div className="flex items-start justify-between gap-4 border-b border-petrol/12 pb-5">
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-serif text-[26px] leading-tight font-medium text-petrol-deep sm:text-[28px]">
-                    {vetAtHomeUi.homeTitle}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-pretty text-rose-text">
-                    {vetAtHomeUi.homeSubtitle}
-                  </p>
-                </div>
-                <span
-                  aria-hidden
-                  className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-petrol-deep text-rose"
-                >
-                  <CheckIcon strokeWidth={2} className="size-5" />
-                </span>
-              </div>
-
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-5">
-                {reasons.map((reason, i) => {
-                  const Icon = reasonIcon[i];
-                  return (
-                    <li key={reason.title} className="flex items-start gap-3">
-                      <span
-                        aria-hidden
-                        className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-sand text-rose-text ring-1 ring-petrol/10"
-                      >
-                        <Icon strokeWidth={1.5} className="size-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <strong className="block font-serif text-[20px] leading-snug font-medium text-balance text-petrol-deep">
-                          {reason.title}
-                        </strong>
-                        <p className="mt-1 text-base leading-[1.55] text-pretty text-ink-soft sm:text-[15px]">
-                          {reason.text}
-                        </p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="mt-auto pt-8">
-                <div className="border-t border-petrol/10 pt-6">
-                  <ChooseServiceButton
-                    service="Consulta Clínica Domiciliar"
-                    className={cn(buttonVariants({ variant: "default", size: "pill-lg" }), "w-full sm:w-fit")}
-                  >
-                    {vetAtHomeUi.cta}
-                    <ArrowRightIcon
+        <div>
+          <ol className="divide-y divide-cream/15 border-y border-cream/15">
+            {vetObjections.map((item, idx) => {
+              const Icon = objectionIcon[idx];
+              return (
+                <li key={item.id} data-reveal style={delay(120 + idx * 80)}>
+                  <div className="group flex items-start gap-4 py-7 sm:py-8">
+                    <span
                       aria-hidden
-                      strokeWidth={1.5}
-                      className="transition-transform duration-300 group-hover/button:translate-x-1 motion-reduce:transition-none"
-                    />
-                  </ChooseServiceButton>
-                </div>
-              </div>
-            </div>
+                      className="mt-0.5 grid size-11 shrink-0 place-items-center rounded-full bg-cream/10 text-rose ring-1 ring-cream/15 transition-colors duration-300 group-hover:bg-cream/15 group-hover:ring-rose/40 motion-reduce:transition-none"
+                    >
+                      <Icon strokeWidth={1.5} className="size-5" />
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <h3 className="font-serif text-[23px] leading-snug font-medium text-balance text-cream sm:text-[26px]">
+                          {item.answerTitle}
+                        </h3>
+                        <span
+                          aria-hidden
+                          className="shrink-0 font-serif text-sm font-medium text-rose tabular-nums"
+                        >
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <p className="mt-2 text-base leading-[1.6] text-pretty text-cream/80">
+                        {item.answerText}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div data-reveal style={delay(200)} className="mt-8 lg:hidden">
+            <ChooseServiceButton
+              service="Consulta Clínica Domiciliar"
+              className={cn(buttonVariants({ variant: "light", size: "pill-lg" }), "w-full sm:w-fit")}
+            >
+              {vetAtHomeUi.cta}
+              <ArrowRightIcon aria-hidden strokeWidth={1.5} className={arrowNudge} />
+            </ChooseServiceButton>
           </div>
         </div>
       </Container>

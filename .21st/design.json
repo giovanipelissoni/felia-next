@@ -231,6 +231,20 @@
         "https://21st.dev/@olewandowski1/components/comparison-2"
       ],
       "notes": "Comparado em /veterinaria/a, b e c (rotas já removidas). Título editorial em Fraunces display ('Na clínica, ele se defende. Em casa, ele se mostra.' com itálico rosa). Coluna esquerda escura lista 4 dores da clínica comum com contraste WCAG AA (sem line-through) e frase de fechamento na base (vetAtHomeUi.clinicClosing); coluna direita branca elevada traz a foto gatos-sofa.jpg com enquadramento seguro para as orelhas (aspect-[16/9] sm:aspect-[2/1] + object-[center_35%]), os 4 benefícios em casa, ícone Check alinhado no topo direito em mobile e desktop (flex sem wrap + min-w-0) e CTA de agendamento de Consulta Clínica Domiciliar."
+    },
+    {
+      "date": "2026-12-11",
+      "section": "Por que atendimento em casa? (#veterinaria) — reformulação por quebra de objeções",
+      "chosen": "Rota A · Editorial dividido: foto fixa + 4 objeções quebradas em sequência única (src/components/deploy/vet-at-home.tsx)",
+      "discarded": [
+        "Rota B · Destaque no topo + grade 2×2 de cartões brancos",
+        "Rota C · Lista interativa expansível de objeções (@felipemenezes098/feature-01, @boardui/accordion)",
+        "Anterior: contraste em 2 colunas (Clínica × FELIA), considerado redundante pela equipe da FELIA ao empilhar no mobile"
+      ],
+      "references": [
+        "https://21st.dev/@ziegfiroyt/components/blog25"
+      ],
+      "notes": "Comparado em /veterinaria/a, b e c (rotas já removidas). Abre direto com 'Por que atendimento em casa?' em Fraunces display romano ('em casa?' em rosa #D9829B), foto gatos-sofa.jpg enquadrada com object-[center_35%] e CTA fixos à esquerda no desktop; à direita, 4 motivos diretos em sequência única (sem subtítulos entre aspas e sem repetir dor e benefício em blocos separados), com divisórias finas de padding uniforme (py-7 sm:py-8) e numeração 01–04 em rosa alinhada à direita para manter o texto inteiro num único eixo esquerdo."
     }
   ]
 }

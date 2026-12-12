@@ -75,33 +75,40 @@ export const aboutUi = {
   duoCaption: "Dra. Gabriella e Giovana",
 } as const;
 
-/** Seção "Por que atender o seu gato em casa?" (src/components/deploy/vet-at-home.tsx). */
+/** Seção "Por que atendimento em casa?" (src/components/deploy/vet-at-home.tsx). */
 export const vetAtHomeUi = {
-  eyebrow: "Veterinária a domicílio",
-  title: "Por que atender o seu gato em casa?",
-  displayLead: "Na clínica, ele se defende.",
-  displayAccent: "Em casa, ele se mostra.",
-  lead: "Porque ele é atendido de acordo com as necessidades dele, no lugar onde se sente mais seguro, sem traumas desnecessários.",
-  clinicTitle: "Na clínica comum",
-  clinicSubtitle: "O que gera estresse antes e durante o exame",
-  clinicClosing: "Em casa, eliminamos cada uma dessas barreiras antes mesmo do exame começar.",
-  homeTitle: "Em casa, com a FELIA",
-  homeSubtitle: "Medicina felina no lugar onde ele se sente seguro",
+  titleLead: "Por que atendimento",
+  titleAccent: "em casa?",
+  lead: "Cada detalhe da visita existe para proteger o bem-estar do seu gato e tornar o exame mais tranquilo e fiel.",
+  photoAlt: "Dois gatos, um escaminha e um laranja, dormindo abraçados no sofá de casa",
   cta: "Agendar consulta em casa",
 } as const;
 
-export const clinicPains = [
-  { title: "Caixa de transporte e trânsito", text: "Luta para colocar o gato na caixa, estresse no carro e medo antes mesmo de chegar." },
-  { title: "Sala de espera com latidos e cheiros", text: "Contato com cães, outros animais e cheiros desconhecidos que colocam o felino em alerta." },
-  { title: "Estresse que mascara o quadro real", text: "Assustado, o gato esconde dor, trava na mesa e pode ter alterações em exames por estresse." },
-  { title: "Consulta corrida fora da rotina", text: "Pouco tempo na mesa clínica, sem enxergar onde ele dorme, come ou usa a caixa de areia." },
-] as const;
-
-export const reasons = [
-  { title: "Sem caixa de transporte", text: "Nada de trânsito nem caixa. A consulta acontece no território dele, onde ele dita o ritmo." },
-  { title: "Sem latidos nem cheiros de cães", text: "A sala de espera de uma clínica eleva o estresse do felino. Em casa, o ambiente segue calmo." },
-  { title: "Diagnóstico mais fiel", text: "O estresse altera exames e comportamento. Tranquilo, o gato mostra como realmente está." },
-  { title: "Tempo e atenção sem pressa", text: "Observamos comedouro, caixa de areia e a rotina da casa, detalhes que a clínica não vê." },
+export const vetObjections = [
+  {
+    id: "caixa",
+    answerTitle: "Sem caixa, sem carro e sem trauma",
+    answerText:
+      "Não precisa forçar seu gato para dentro da caixa nem enfrentar trânsito. A consulta acontece no sofá, na cama ou onde ele escolher ficar.",
+  },
+  {
+    id: "latidos",
+    answerTitle: "Ambiente calmo e 100% dele",
+    answerText:
+      "Sem sala de espera, sem cães e sem cheiros estranhos. No território dele, o manejo Cat Friendly começa com o felino relaxado.",
+  },
+  {
+    id: "diagnostico",
+    answerTitle: "Diagnóstico até mais fiel",
+    answerText:
+      "O estresse altera exames e faz o gato esconder dor. Tranquilo, ele mostra como realmente está, com avaliação física completa, vacinas e coleta na própria visita.",
+  },
+  {
+    id: "rotina",
+    answerTitle: "Tempo sem pressa e olhar para a casa",
+    answerText:
+      "Observamos comedouro, caixa de areia, esconderijos e comportamento no ambiente real, detalhes decisivos que a mesa clínica não vê.",
+  },
 ] as const;
 
 /**
