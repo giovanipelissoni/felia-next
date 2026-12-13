@@ -60,7 +60,7 @@ Editorial e com respiro, sem cara de "template de pet shop".
 | 4 | Como é uma consulta em casa (`#consulta`) | creme |
 | 5 | Depoimentos (`#depoimentos`) | petróleo |
 | 6 | Nossos serviços (`#servicos`) | creme |
-| 7 | Agendamento (`#agendamento`) | petróleo |
+| 7 | Agendamento (`#agendamento`): "Atendemos no seu bairro?" + ficha | petróleo |
 | 8 | Dúvidas frequentes (`#duvidas`) | creme |
 | 9 | Fechamento + rodapé | petróleo (um bloco só, separado por linha fina) |
 
@@ -94,9 +94,10 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 ## 4. Componentes
 
 ### Cabeçalho fixo (`site-header.tsx`)
-- Barra editorial sólida adaptativa: acompanha a seção abaixo (`bg-petrol-deep` com logo branca e botão **Agendar** branco sobre a abertura e demais faixas `data-surface="dark"`; `bg-cream` com logo na cor original e botão petróleo nas faixas claras), evitando sobreposição com títulos ao rolar.
-- Desktop (`>= lg`): links de navegação das seções (`Sobre`, `Em casa`, `Consulta`, `Depoimentos`, `Serviços`, `Dúvidas`) com sublinhado rosa acompanhando a seção ativa (scroll-spy) + linha fina de progresso de leitura (`2px`) na borda inferior.
-- Celular/tablet (`< lg`): botão **Seções** no topo direito abre uma gaveta lateral (`Sheet`) com os capítulos numerados (`01–07`); abaixo de `sm`, o botão **Agendar** do cabeçalho some e a barra de baixo (`WhatsApp + Agendar`) entra depois da abertura. A abertura no celular mostra no máximo 2 CTAs principais.
+- Escondido na abertura (`#inicio`): entra quando o `#sobre` chega ao topo. Só a logo (leva ao `#inicio`) e o botão **Agendar**.
+- Barra sólida adaptativa: acompanha a seção logo abaixo dela (`bg-petrol-deep` com logo e **Agendar** brancos sobre as faixas `data-surface="dark"`; `bg-cream` com logo na cor original e botão petróleo nas claras). Linha de progresso de leitura de `2px` na borda inferior.
+- Desktop (`>= lg`): trilho lateral de capítulos à direita (`chapter-rail.tsx`), com um traço por seção; o atual fica longo e rosa, e os nomes aparecem ao passar o mouse ou com o foco. Capítulos em `chapters` de `src/content/site.ts`.
+- Celular/tablet (`< lg`): pílula com o capítulo atual (ex.: "Serviços ▾") que abre a gaveta (`Sheet`) com os capítulos. Depois da abertura, entra a barra de baixo (`WhatsApp + Agendar`). A abertura no celular mostra no máximo 2 CTAs principais.
 
 ### Botões
 - Sempre em pílula: `buttonVariants({ size: "pill" | "pill-sm" | "pill-lg" })`.
@@ -115,12 +116,13 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 - Fotos com cores naturais. **Nunca** misturar a foto com a cor (`mix-blend-multiply`): deixa a pele rosada.
 
 ### Seções
-- **Sobre nós**: polaroid das duas + um cartão para cada uma com avatar redondo e assinatura (nome e cargo), bio alinhada à esquerda; citação com linha petróleo.
+- **Sobre nós**: polaroid das duas, reta (sem inclinação, dez/2026) + um cartão para cada uma com avatar redondo e assinatura (nome e cargo), bio alinhada à esquerda; citação com linha petróleo.
 - **Por que atendimento em casa?** (`#veterinaria`): editorial dividido em 2 colunas — à esquerda (fixa no desktop), título display em Fraunces romano ("Por que atendimento / em casa?" com "em casa?" em rosa `#D9829B`), introdução, foto dos gatos no sofá (`gatos-sofa.jpg`, enquadramento `object-[center_35%]`) e botão `Agendar consulta em casa`; à direita, 4 motivos diretos separados por linhas finas (ícone + título + número `01–04` à direita em rosa + resposta clínica direta), sem subtítulos em aspas e sem repetição ao empilhar no mobile.
 - **Consulta em casa**: foto fixa + etapas que rolam, números em petróleo (validar o texto com a Dra. Gabriella).
 - **Depoimentos**: "celular" branco com os recados em balões creme (`sand`), nomes e ícone em petróleo, como chegam pelo WhatsApp.
 - **Serviços** (`#servicos`): estrutura em 3 andares (Rota D). Consulta clínica no topo (imagem sobreposta com véu petróleo no celular; banner em 2 colunas com foto à direita no desktop), 6 serviços presenciais em grade `3×2` e Consultoria online em faixa cheia. Os cartões brancos mantêm cápsula `sand` + `#A4506A` e invertem para `#183240` com `#D9829B` no hover, foco, clique ou serviço selecionado (`data-selected`). Cada cartão abre a ficha com o serviço já marcado.
-- **Agendamento**: ficha branca em 3 etapas sobre o petróleo; à esquerda, os passos (etapa atual em rosa) e o link do WhatsApp. Na ficha, a opção marcada fica em petróleo bem suave.
+- **Agendamento**: abre com **"Atendemos no seu bairro?"** (`booking/coverage-check.tsx`): chips dos bairros da rota prioritária e das regiões sob consulta; o escolhido fica creme cheio e aparece a resposta (rota prioritária, sob consulta ou "conte o bairro na ficha") com o botão **Começar a ficha**. O bairro e a cidade vão pelo contexto da ficha (`booking-context.tsx`) e chegam preenchidos.
+  Depois, a ficha branca em 3 etapas, **contato primeiro** (dez/2026): 1. Seus dados (nome e WhatsApp, com o aviso de privacidade), 2. Seu gato (nome e serviço), 3. Onde e quando (cidade, bairro, data, período, observações e um resumo para conferir o telefone). À esquerda, os passos (etapa atual em rosa) e o link do WhatsApp. O serviço escolhido nos cartões de Serviços aparece como "Serviço: X · Alterar" fora da etapa 2.
 - **Dúvidas**: acordeão com linhas finas.
 - **Fechamento + rodapé** (`site-footer.tsx`): espelho da abertura. Título gigante em 3 linhas com a última em rosa romano (sem kicker nem itálico), linha fina, texto + os dois botões; embaixo, a logo oficial em branco (a mesma do cabeçalho), contatos, horários e créditos.
 
@@ -141,9 +143,35 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 ## 6. Movimento
 
 - Suave e curto (200–700ms), curva `cubic-bezier(0.22, 1, 0.36, 1)`.
-- Animar só `transform`, `opacity`, cor e filtro.
-- Exemplos: preenchimento deslizante dos botões, inversão para `#183240` nos cartões interativos, seta do serviço desliza 4px, polaroid desentorta no hover, sublinhado scroll-spy + barra de progresso e troca de superfície do cabeçalho conforme a seção.
-- Entrada ao rolar: `<Reveal />` dentro da seção + atributo `data-reveal` nos blocos (fade + subida de 24px em 0,7s quando entram na tela; atraso opcional com `--reveal-delay`). O que já está visível ao carregar não anima; sem JS ou com `prefers-reduced-motion`, tudo aparece pronto (nunca colocar transição de hover no mesmo elemento de `data-reveal`). Ativo em Sobre nós, Por que em casa e Serviços.
+- Animar só `transform`, `opacity`, `clip-path`, cor e filtro.
+- Motor: GSAP + ScrollTrigger, com a rolagem suave do Lenis (`smooth-scroll.tsx`, uma vez para a página). As peças ficam em `src/components/motion/`.
+
+### Regras de conversão (valem para tudo abaixo)
+- O movimento nunca atrasa um CTA: botões e ficha aparecem prontos ou entram em no máximo ~0,6s.
+- Nada de pin nem scrub dentro do Agendamento (`steady` na lâmina): a ficha fica parada e nítida.
+- Um momento assinatura por seção, ligado à função dela. Sem números ou selos inventados.
+- Com `prefers-reduced-motion`: sem lâmina, sem scrub e sem Lenis; tudo aparece pronto.
+
+### Transição entre seções: a Lâmina (`section-blade.tsx`)
+- Cada seção sobe por cima da anterior com o topo arredondado (`--blade-overlap`: 24px no celular, 40px a partir de `sm`), e o raio se aplaina até 0 enquanto o topo vai da base ao alto da tela (scrub).
+- O conteúdo da seção de cima recua de leve (`scale 1 → 0.97`, `opacity 1 → 0.55`). O recuo vai nos filhos, nunca no `<section>`: o fundo e o `position: sticky` das colunas fixas continuam intactos.
+- Na abertura, as 3 linhas do título derivam em velocidades diferentes (`HeroDrift`, atributo `data-hero-line`).
+
+### Entradas ao rolar
+- `<Reveal />` dentro da seção + `data-reveal` nos blocos: fade + subida de 24px em 0,7s quando entram na tela; atraso opcional com `--reveal-delay`. O que já está visível ao carregar não anima; nunca pôr transição de hover no mesmo elemento de `data-reveal`.
+- `SplitLines` (`split-lines.tsx`): as palavras do título sobem de uma máscara, como na abertura. O título leva `data-split`; se tiver `data-reveal` próprio, entra sozinho; senão, entra com o bloco `data-reveal` em volta.
+- `ImageReveal` (`image-reveal.tsx`): a foto abre por recorte (`clip-path`) com um leve zoom de 1,08 para 1.
+- `Scrub` (`scrub.tsx`): valores ligados à rolagem (a polaroid do Sobre nós que "pousa", a linha de progresso da Consulta).
+- `CenterSpy` (`center-spy.tsx`): marca com `data-active` o item que passa pelo centro da tela (motivos do Por que em casa).
+
+### Momentos por seção
+- **Sobre nós**: a polaroid reta "pousa" com a rolagem (sobe, sem girar); credenciais em faixa curta.
+- **Por que em casa**: cada motivo acende ao passar pelo centro; foto abre com `ImageReveal`.
+- **Consulta**: linha de progresso vertical ao lado das etapas; troca de foto em cortina.
+- **Depoimentos**: os recados chegam como no WhatsApp ("digitando…" e depois o balão).
+- **Serviços**: foto do destaque abre com `ImageReveal`.
+- **Fechamento**: título gigante com `SplitLines`, espelhando a abertura.
+- Pequenos: preenchimento deslizante dos botões, inversão para `#183240` nos cartões interativos, seta do serviço desliza 4px, troca de superfície do cabeçalho conforme a seção.
 
 ---
 
@@ -156,5 +184,5 @@ e DM Serif Display + DM Sans). Carregadas em `src/app/layout.tsx`; tokens em `sr
 - Emojis como ícones, gradientes decorativos, glassmorphism, cards demais.
 - Números, estatísticas ou depoimentos inventados: só o que está em `src/content/site.ts`.
 - Copy espalhada nos componentes: textos ficam em `src/content/site.ts`.
-- Tags de análise (GA4, Meta Pixel) no código: tudo pelo GTM.
+- Tags de análise (GA4, Meta Pixel) no código: tudo pelo GTM. Os CTAs levam só o atributo `data-cta` (e `data-cta-value`) para os acionadores do GTM.
 - Mencionar cat sitting: a FELIA não oferece mais o serviço.

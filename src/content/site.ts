@@ -73,6 +73,9 @@ export const aboutUi = {
   lead: "A FELIA leva a medicina felina até a sua casa, com duas profissionais dedicadas só a gatos: uma médica veterinária especializada e uma pós-graduanda em medicina felina.",
   quote: "Seu gato atendido por quem realmente entende de saúde felina, no lugar onde ele se sente seguro.",
   duoCaption: "Dra. Gabriella e Giovana",
+  /** Faixa curta de credenciais abaixo da citação: só fatos que já estão em `team`. */
+  credentials: ["CRMV ativo", "Protocolos da ISFM", "Manejo Cat Friendly", "4 anos em clínica só de gatos"],
+  credentialsLabel: "Credenciais da equipe",
 } as const;
 
 /** Seção "Por que atendimento em casa?" (src/components/deploy/vet-at-home.tsx). */
@@ -165,10 +168,22 @@ export const bookingUi = {
   priorityLabel: "Rota prioritária em Guarulhos",
   onRequestLabel: "Sob consulta de rota",
   wizardSteps: [
+    { title: "Seus dados", text: "Para a gente falar com você pelo WhatsApp." },
     { title: "Seu gato", text: "Quem vamos atender e do que ele precisa." },
     { title: "Onde e quando", text: "Bairro, data e o melhor período." },
-    { title: "Seus dados", text: "Para confirmarmos pelo WhatsApp." },
   ],
+} as const;
+
+/** Bloco "Atendemos no seu bairro?", no topo do agendamento (booking/coverage-check.tsx). */
+export const coverageUi = {
+  title: "Atendemos no seu bairro?",
+  lead: "Toque no seu bairro e confira antes de preencher a ficha.",
+  priority: (n: string) => `${n}: sim, está na nossa rota prioritária em Guarulhos.`,
+  priorityNote: "O bairro já vai preenchido na ficha.",
+  onRequest: (region: string) => `${region}: atendemos sob consulta de rota.`,
+  onRequestNote: "Na ficha, informe o seu bairro e a gente confirma pelo WhatsApp.",
+  other: "Conte o seu bairro na ficha: a gente avalia a rota e responde pelo WhatsApp.",
+  cta: "Começar a ficha",
 } as const;
 
 /** Bairros com rota prioritária em Guarulhos. */
@@ -210,6 +225,47 @@ export const testimonialsCopy = {
   lead: "Recados que os tutores mandaram pelo WhatsApp depois das visitas, do jeito que chegaram.",
   chatHeader: "Recados dos tutores",
   cta: "Agendar uma visita",
+} as const;
+
+/**
+ * Capítulos da página, na ordem em que aparecem. Alimentam o trilho lateral (desktop),
+ * a pílula do topo e a gaveta de capítulos (celular). `short` é o nome curto da pílula.
+ */
+export const chapters = [
+  { id: "inicio", label: "Início", short: "Início" },
+  { id: "sobre", label: "Sobre nós", short: "Sobre nós" },
+  { id: "veterinaria", label: "Por que em casa", short: "Em casa" },
+  { id: "consulta", label: "Como é a consulta", short: "Consulta" },
+  { id: "depoimentos", label: "Depoimentos", short: "Depoimentos" },
+  { id: "servicos", label: "Nossos serviços", short: "Serviços" },
+  { id: "agendamento", label: "Agendamento", short: "Agendamento" },
+  { id: "duvidas", label: "Dúvidas frequentes", short: "Dúvidas" },
+] as const;
+
+export type ChapterId = (typeof chapters)[number]["id"];
+
+export const chaptersUi = {
+  railLabel: "Capítulos da página",
+  drawerTitle: "Capítulos",
+  drawerText: "Escolha um capítulo para ir direto até ele.",
+  pillLabel: "Abrir capítulos. Capítulo atual:",
+  bookCta: "Agendar",
+  bookCtaFull: "Agendar atendimento",
+} as const;
+
+/** Paisagem em parallax acima da abertura: a logo no alto da montanha e um gatinho curioso espiando. */
+export const horizon = {
+  label: "FELIA Medicina Felina: um gatinho curioso espiando, com a logo da FELIA no alto da montanha",
+} as const;
+
+/** Variante da paisagem (rota /parallax): o gatinho na janela de casa, com o skyline de SP ao fundo. */
+export const windowScene = {
+  label: "FELIA Medicina Felina: um gatinho curioso na janela de casa, com a cidade de São Paulo ao fundo",
+} as const;
+
+/** Variante C da paisagem (rota /parallax/sofa): o gato no encosto do sofá, olhando a janela. */
+export const sofaScene = {
+  label: "FELIA Medicina Felina: um gato no encosto do sofá olhando pela janela, com a luz do fim da tarde entrando",
 } as const;
 
 /** Abertura da página (no estilo "pôster"): petróleo em tela cheia com o título gigante. */

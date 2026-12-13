@@ -15,6 +15,7 @@ import heroCatHome from "@/assets/hero-cat-home.jpg";
 import { ChooseServiceButton } from "@/components/booking-context";
 import { Reveal } from "@/components/deploy/reveal";
 import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { SplitLines } from "@/components/motion/split-lines";
 import { buttonVariants } from "@/components/ui/button";
 import { services, servicesUi, type ServiceId } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -64,7 +65,9 @@ export function Services() {
       <Container className="grid gap-3 sm:gap-4 lg:gap-5">
         <header data-reveal className="mb-4 flex flex-wrap items-end justify-between gap-8 lg:mb-5">
           <div>
-            <SectionTitle className="text-balance">{servicesUi.title}</SectionTitle>
+            <SectionTitle data-split className="text-balance">
+              <SplitLines text={servicesUi.title} />
+            </SectionTitle>
           </div>
           <SectionLead className="mt-0 max-w-[36ch] text-pretty">{servicesUi.lead}</SectionLead>
         </header>
@@ -103,7 +106,13 @@ export function Services() {
               </span>
             </span>
 
-            <span className="pointer-events-none absolute inset-0 lg:relative lg:inset-auto lg:min-h-[340px] lg:w-full lg:overflow-hidden lg:bg-petrol">
+            {/* A foto do destaque abre por recorte (data-image-reveal, globals.css). */}
+            <span
+              data-reveal
+              data-image-reveal
+              style={delay(260)}
+              className="pointer-events-none absolute inset-0 lg:relative lg:inset-auto lg:min-h-[340px] lg:w-full lg:overflow-hidden lg:bg-petrol"
+            >
               <Image
                 src={heroCatHome}
                 alt=""

@@ -6,18 +6,22 @@ import { SERVICE_FIELD_ID } from "@/components/booking-context";
 import { Button } from "@/components/deploy/button";
 import { Reveal } from "@/components/deploy/reveal";
 import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { SplitLines } from "@/components/motion/split-lines";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { bookingUi, cities, services, shifts, whatsappLink, type ServiceId } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { CoverageCheck } from "./coverage-check";
 import { Field, NativeSelect, NeighborhoodChips, SuccessCard, fieldClass } from "./ui";
-import { formatDate, formatPhone, useLeadForm, type FieldKey } from "./use-lead-form";
+import { formatPhone, useLeadForm, type FieldKey } from "./use-lead-form";
 
+// Contato primeiro (dez/2026): nome e WhatsApp são o lead; o resto detalha a visita.
 const stepKeys: ("catName" | "service" | "neighborhood" | "tutorName" | "whatsapp")[][] = [
+  ["tutorName", "whatsapp"],
   ["catName", "service"],
   ["neighborhood"],
-  ["tutorName", "whatsapp"],
 ];
+const SERVICE_STEP = 1;
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
 
@@ -52,17 +56,26 @@ export function BookingWizard() {
       setStep(step + 1);
       return;
     }
-    form.submit();
+    // Pelo "Alterar" do serviço dá para pular etapas: se faltar algo antes, volta até lá.
+    const { errors: missing } = form.submit();
+    const back = stepKeys.findIndex((keys) => keys.some((k) => missing[k]));
+    if (back >= 0) {
+      moved.current = true;
+      setStep(back);
+    }
   }
 
   return (
     // Fundo petróleo (dez/2026): o momento de decisão da página, com a ficha branca em destaque.
     <Section id="agendamento" data-surface="dark" className="bg-petrol-deep text-cream">
       <Reveal />
+      <CoverageCheck />
       <Container className="grid items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-24">
           <div data-reveal>
-            <SectionTitle className="text-balance text-cream">{bookingUi.title}</SectionTitle>
+            <SectionTitle data-split className="text-balance text-cream">
+              <SplitLines text={bookingUi.title} />
+            </SectionTitle>
             <SectionLead className="text-pretty text-cream/80">{bookingUi.lead}</SectionLead>
           </div>
 
@@ -105,6 +118,7 @@ export function BookingWizard() {
           <div data-reveal style={delay(450)}>
             <a
               href={whatsappLink(bookingUi.whatsappHello)}
+              data-cta="agendamento-whatsapp"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-sm text-[15px] font-medium text-cream underline decoration-cream/40 underline-offset-4 transition-colors hover:decoration-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream focus-visible:outline-solid"
@@ -149,15 +163,16 @@ export function BookingWizard() {
                 </div>
               </div>
 
-              {step > 0 && (
-                // Recebe o foco quando o tutor escolhe um serviço na lista de Serviços com a ficha já avançada.
+              {step !== SERVICE_STEP && service && (
+                // Confirma o serviço escolhido na lista de Serviços. Na última etapa, recebe o foco
+                // quando o tutor escolhe outro serviço com a ficha já avançada.
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-cream px-4 py-2.5 text-[15px] text-ink">
                   <span className="text-ink-soft">Serviço:</span>
                   <strong className="font-semibold text-petrol-deep">{services.find((s) => s.id === service)?.label}</strong>
                   <button
                     type="button"
-                    id={SERVICE_FIELD_ID}
-                    onClick={() => setStep(0)}
+                    id={step === 2 ? SERVICE_FIELD_ID : undefined}
+                    onClick={() => { moved.current = true; setStep(SERVICE_STEP); }}
                     className="ml-auto min-h-11 cursor-pointer rounded-sm px-1 text-[14px] font-medium text-petrol underline decoration-petrol/40 underline-offset-4 transition-colors hover:decoration-petrol focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
                   >
                     Alterar
@@ -166,6 +181,25 @@ export function BookingWizard() {
               )}
 
               {step === 0 && (
+                <div className="felia-step-in grid gap-5">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="Seu nome *" id={fieldId("tutorName")} error={errors.tutorName}>
+                      {(p) => (
+                        <Input {...p} className={fieldClass} autoComplete="name" placeholder="Ex: Ana Clara Rodrigues"
+                          value={fields.tutorName} onChange={(e) => set("tutorName", e.target.value)} />
+                      )}
+                    </Field>
+                    <Field label="WhatsApp *" id={fieldId("whatsapp")} error={errors.whatsapp}>
+                      {(p) => (
+                        <Input {...p} className={fieldClass} type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 98765-4321"
+                          value={fields.whatsapp} onChange={(e) => set("whatsapp", formatPhone(e.target.value))} />
+                      )}
+                    </Field>
+                  </div>
+                </div>
+              )}
+
+              {step === 1 && (
                 <div className="felia-step-in grid gap-5">
                   <Field label="Nome do(s) gato(s) *" id={fieldId("catName")} error={errors.catName}>
                     {(p) => (
@@ -216,7 +250,7 @@ export function BookingWizard() {
                 </div>
               )}
 
-              {step === 1 && (
+              {step === 2 && (
                 <div className="felia-step-in grid gap-5">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field label="Cidade *" id={fieldId("city")}>
@@ -255,25 +289,6 @@ export function BookingWizard() {
                       )}
                     </Field>
                   </div>
-                </div>
-              )}
-
-              {step === 2 && (
-                <div className="felia-step-in grid gap-5">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Seu nome *" id={fieldId("tutorName")} error={errors.tutorName}>
-                      {(p) => (
-                        <Input {...p} className={fieldClass} autoComplete="name" placeholder="Ex: Ana Clara Rodrigues"
-                          value={fields.tutorName} onChange={(e) => set("tutorName", e.target.value)} />
-                      )}
-                    </Field>
-                    <Field label="WhatsApp *" id={fieldId("whatsapp")} error={errors.whatsapp}>
-                      {(p) => (
-                        <Input {...p} className={fieldClass} type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 98765-4321"
-                          value={fields.whatsapp} onChange={(e) => set("whatsapp", formatPhone(e.target.value))} />
-                      )}
-                    </Field>
-                  </div>
                   <Field label="Conte mais sobre seu gato" id={fieldId("notes")}>
                     {(p) => (
                       <Textarea {...p} rows={3} className={cn(fieldClass, "h-auto min-h-24 py-3")}
@@ -282,9 +297,8 @@ export function BookingWizard() {
                     )}
                   </Field>
                   <dl className="grid gap-x-6 gap-y-2 rounded-2xl bg-cream px-5 py-4 text-[15px] sm:grid-cols-2">
+                    <div><dt className="text-[13px] text-ink-soft">Tutor(a)</dt><dd className="font-medium text-petrol-deep">{fields.tutorName} · {fields.whatsapp}</dd></div>
                     <div><dt className="text-[13px] text-ink-soft">Gato</dt><dd className="font-medium text-petrol-deep">{fields.catName}</dd></div>
-                    <div><dt className="text-[13px] text-ink-soft">Bairro</dt><dd className="font-medium text-petrol-deep">{neighborhood} · {fields.city}</dd></div>
-                    <div><dt className="text-[13px] text-ink-soft">Quando</dt><dd className="font-medium text-petrol-deep">{formatDate(fields.date)} · {fields.shift.split(" (")[0]}</dd></div>
                   </dl>
                 </div>
               )}
@@ -300,7 +314,7 @@ export function BookingWizard() {
                     <span className="max-sm:sr-only">Voltar</span>
                   </Button>
                 )}
-                <Button type="submit" size="pill" className="flex-1">
+                <Button type="submit" size="pill" className="flex-1" data-cta={step < 2 ? `ficha-etapa-${step + 1}` : "ficha-enviar"}>
                   {step < 2 ? (
                     <>
                       Continuar
@@ -317,7 +331,7 @@ export function BookingWizard() {
                   )}
                 </Button>
               </div>
-              {step === 2 && <p className="text-center text-[13px] text-ink-soft">{bookingUi.privacy}</p>}
+              {step === 0 && <p className="text-center text-[13px] text-ink-soft">{bookingUi.privacy}</p>}
             </form>
           )}
         </div>

@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/deploy/reveal";
 import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { SplitLines } from "@/components/motion/split-lines";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faq, faqUi, whatsappLink } from "@/content/site";
 
@@ -16,11 +17,13 @@ export function Faq() {
       <Reveal />
       <Container className="grid items-start gap-[clamp(32px,6vw,96px)] lg:grid-cols-[0.8fr_1.2fr]">
         <header data-reveal>
-          <SectionTitle className="text-balance">{faqUi.title}</SectionTitle>
+          <SectionTitle data-split className="text-balance">
+            <SplitLines text={faqUi.title} />
+          </SectionTitle>
           <SectionLead className="text-pretty">
             {faqUi.leadQuestion}{" "}
             <a
-              href={whatsappLink()}
+              data-cta="faq-whatsapp" href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-sm font-medium text-rose-text underline decoration-rose-text/40 underline-offset-4 transition-colors hover:decoration-rose-text"
