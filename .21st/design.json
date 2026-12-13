@@ -132,6 +132,18 @@
       "notes": "Foto redonda de 88px com anel fino petróleo ao lado do nome e do cargo; linha fina e bio alinhada à esquerda. As fotos grandes ficam só na polaroid das duas."
     },
     {
+      "date": "2026-12-13",
+      "section": "Sobre nós · polaroid da dupla",
+      "chosen": "A · Polaroid reta (src/components/deploy/about.tsx + about-parts.tsx)",
+      "discarded": [
+        "Polaroid inclinada (rotate-2, desentortando no hover e com a rolagem)",
+        "B · Faixa larga (foto das duas de ponta a ponta, credenciais em faixa de 4 colunas)",
+        "C · Quem cuida do seu gato (lista de nomes que troca a foto e abre a bio, sem os cartões)"
+      ],
+      "references": ["https://21st.dev/@makviesainte/components/team-showcase"],
+      "notes": "Polaroid 100% na vertical; ela só 'pousa' com a rolagem (sobe 10%, sem girar). Resto da seção igual: título, texto, citação, credenciais em linha e os dois cartões."
+    },
+    {
       "date": "2026-12-11",
       "section": "Fechamento + rodapé",
       "chosen": "A · Espelho da abertura (src/components/deploy/site-footer.tsx)",

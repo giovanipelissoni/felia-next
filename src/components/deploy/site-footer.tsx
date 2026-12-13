@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { cacheLife } from "next/cache";
 import { ArrowRightIcon } from "lucide-react";
-import wordmark from "@/assets/logo-medicina-felina.png";
+import wordmark from "@/assets/logo-felia-wordmark-light.svg";
 import { Reveal } from "@/components/deploy/reveal";
+import { SplitLines } from "@/components/motion/split-lines";
 import { buttonVariants } from "@/components/ui/button";
 import { closingUi, EMAIL, INSTAGRAM, poster, WHATSAPP_DISPLAY, whatsappLink } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ async function getCurrentYear() {
 export async function SiteFooter() {
   const year = await getCurrentYear();
   return (
-    <footer data-surface="dark" className="bg-petrol-deep pt-[clamp(80px,10vw,140px)] pb-7 text-cream max-sm:pb-28">
+    <footer data-surface="dark" className="felia-blade-footer bg-petrol-deep pt-[clamp(80px,10vw,140px)] pb-7 text-cream max-sm:pb-28">
       <div className={wrap}>
         {/* Entrada ao rolar, como uma cortina: as 3 linhas do título, texto + botões e, por fim, o rodapé. */}
         <Reveal />
@@ -34,10 +35,12 @@ export async function SiteFooter() {
             <span
               key={line}
               data-reveal
-              style={delay(100 + i * 120)}
+              data-split
+              style={delay(100 + i * 160)}
               className={cn("block", i === closingUi.titleLines.length - 1 && "text-rose")}
             >
-              {line}
+              {/* Palavras subindo da máscara, linha a linha, espelhando a abertura. */}
+              <SplitLines text={line} />
             </span>
           ))}
         </h2>
@@ -49,7 +52,7 @@ export async function SiteFooter() {
         >
           <p className="max-w-[46ch] text-[17px] leading-[1.6] text-cream/80 sm:text-[19px]">{closingUi.text}</p>
           <div className="flex flex-wrap gap-3">
-            <a href="#agendamento" className={cn(buttonVariants({ variant: "light", size: "pill-lg" }), "max-sm:w-full")}>
+            <a data-cta="fechamento-agendar" href="#agendamento" className={cn(buttonVariants({ variant: "light", size: "pill-lg" }), "max-sm:w-full")}>
               {poster.heroCta}
               {/* Seta desliza 4px no hover, igual à abertura (espelho). */}
               <ArrowRightIcon
@@ -59,7 +62,7 @@ export async function SiteFooter() {
               />
             </a>
             <a
-              href={whatsappLink(closingUi.whatsappHello)}
+              data-cta="fechamento-whatsapp" href={whatsappLink(closingUi.whatsappHello)}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "outline-light", size: "pill-lg" }), "max-sm:w-full")}
@@ -77,15 +80,15 @@ export async function SiteFooter() {
             <Image
               src={wordmark}
               alt={closingUi.brand}
-              sizes="170px"
-              className="h-auto w-[150px] brightness-0 invert sm:w-[170px]"
+              unoptimized
+              className="h-auto w-[150px] sm:w-[170px]"
             />
             <p className="mt-4 text-base text-cream/75 sm:text-[15px]">{closingUi.tagline}</p>
           </div>
           {/* No celular cada contato ocupa 44px de altura (toque confortável); no computador, lista compacta. */}
           <FooterList title={closingUi.contactTitle} listClassName="max-sm:gap-0">
             <li>
-              <a className={contactLink} href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              <a className={contactLink} data-cta="rodape-whatsapp" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                 {closingUi.whatsappLabel} {WHATSAPP_DISPLAY}
               </a>
             </li>

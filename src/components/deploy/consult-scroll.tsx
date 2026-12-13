@@ -9,6 +9,8 @@ import { ChooseServiceButton } from "@/components/booking-context";
 import { buttonVariants } from "@/components/deploy/button";
 import { Reveal } from "@/components/deploy/reveal";
 import { Container, Section, SectionLead, SectionTitle } from "@/components/deploy/section";
+import { Scrub } from "@/components/motion/scrub";
+import { SplitLines } from "@/components/motion/split-lines";
 import { consultation } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -61,9 +63,12 @@ export function ConsultScroll() {
                 alt={i === 0 ? photo.alt : ""}
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
+                // Troca em cortina: a foto nova sobe por cima da anterior, que só sai depois de coberta.
                 className={cn(
-                  "object-cover transition-opacity duration-700 motion-reduce:transition-none",
-                  i === active % photos.length ? "opacity-100" : "opacity-0",
+                  "object-cover transition-[clip-path] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                  i === active % photos.length
+                    ? "z-[1] [clip-path:inset(0_0_0_0)]"
+                    : "z-0 [clip-path:inset(100%_0_0_0)] delay-[900ms]",
                 )}
               />
             ))}
@@ -88,11 +93,18 @@ export function ConsultScroll() {
 
         <div>
           <header data-reveal style={delay(100)}>
-            <SectionTitle className="text-balance">{consultation.title}</SectionTitle>
+            <SectionTitle data-split className="text-balance">
+              <SplitLines text={consultation.title} />
+            </SectionTitle>
             <SectionLead className="text-pretty">{consultation.lead}</SectionLead>
           </header>
 
-          <ol className="mt-10 border-b border-petrol/15 lg:mt-16">
+          <div className="relative mt-10 lg:mt-16 lg:pl-10">
+          {/* Linha de progresso (desktop): se desenha conforme as etapas passam pelo meio da tela. */}
+          <div aria-hidden className="absolute inset-y-0 left-0 hidden w-0.5 overflow-hidden rounded-full bg-petrol/12 lg:block">
+            <Scrub className="size-full origin-top bg-petrol" from={{ scaleY: 0 }} to={{ scaleY: 1 }} start="top 55%" end="bottom 55%" />
+          </div>
+          <ol className="border-b border-petrol/15">
             {steps.map((step, i) => {
               const isActive = i === active;
               return (
@@ -148,6 +160,7 @@ export function ConsultScroll() {
               );
             })}
           </ol>
+          </div>
 
           <ChooseServiceButton
             service="Consulta Clínica Domiciliar"

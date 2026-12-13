@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useBooking } from "@/components/booking-context";
-import { cities, priorityNeighborhoods, shifts, whatsappLink } from "@/content/site";
+import { cities, shifts, whatsappLink } from "@/content/site";
 
 /**
  * Lógica da ficha de pré-agendamento do /mescla: campos, validação e a mensagem
@@ -21,10 +21,11 @@ export type Fields = {
 export type FieldKey = keyof Fields | "neighborhood" | "service";
 export type Errors = Partial<Record<FieldKey, string>>;
 
-const initialFields: Fields = {
+// A cidade mora no contexto da ficha (booking-context), junto do bairro: o bloco
+// "Atendemos no seu bairro?" também a preenche.
+const initialFields: Omit<Fields, "city"> = {
   tutorName: "",
   whatsapp: "",
-  city: cities[0],
   catName: "",
   date: "",
   shift: shifts[0].value,
@@ -54,8 +55,9 @@ const rules: Record<Exclude<FieldKey, "city" | "date" | "shift" | "notes">, stri
 };
 
 export function useLeadForm() {
-  const { service, setService, neighborhood, setNeighborhood } = useBooking();
-  const [fields, setFields] = useState<Fields>(initialFields);
+  const { service, setService, neighborhood, setNeighborhood, city, setCity, pickArea } = useBooking();
+  const [rest, setRest] = useState(initialFields);
+  const fields: Fields = { ...rest, city };
   const [errors, setErrors] = useState<Errors>({});
   const [sentLink, setSentLink] = useState<string | null>(null);
 
@@ -67,7 +69,8 @@ export function useLeadForm() {
   };
 
   const set = <K extends keyof Fields>(key: K, value: Fields[K]) => {
-    setFields((f) => ({ ...f, [key]: value }));
+    if (key === "city") setCity(value);
+    else setRest((f) => ({ ...f, [key]: value }));
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
@@ -122,29 +125,15 @@ export function useLeadForm() {
     return { link, errors: {} };
   }
 
-  /**
-   * Atalho de bairro. Bairro de Guarulhos: preenche o bairro e a cidade.
-   * Zona Norte/Leste de SP ou "Outro bairro": acerta a cidade e deixa o bairro para o
-   * tutor digitar. Devolve true quando o campo de bairro precisa ser preenchido à mão.
-   */
+  /** Atalho de bairro dentro da ficha: ver pickArea em booking-context. */
   function pickNeighborhood(value: string): boolean {
     clearError("neighborhood");
-    if ((priorityNeighborhoods as readonly string[]).includes(value)) {
-      setNeighborhood(value);
-      setFields((f) => ({ ...f, city: "Guarulhos" }));
-      return false;
-    }
-    const city =
-      value === "Zona Norte SP" ? "São Paulo - Zona Norte"
-      : value === "Zona Leste SP" ? "São Paulo - Zona Leste"
-      : null;
-    if (city) setFields((f) => ({ ...f, city }));
-    setNeighborhood("");
-    return true;
+    return pickArea(value);
   }
 
   function reset() {
-    setFields(initialFields);
+    setRest(initialFields);
+    setCity(cities[0]);
     setService("");
     setNeighborhood("");
     setErrors({});
